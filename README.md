@@ -30,11 +30,14 @@ snapshot is empty, so counts are omitted until a successful refresh. To update f
 
 ```bash
 python3 tools/update_openalex.py
+# Review data/openalex.candidate.json, then explicitly replace the published snapshot:
+cp data/openalex.candidate.json data/openalex.json
 python3 tools/build.py
 ```
 
 Optionally set `OPENALEX_API_KEY` in the environment running the update; do not commit the key. Review the generated
-snapshot and matched works before publishing. The refresh leaves an existing snapshot untouched on errors, matches
+candidate and matched works before replacing the published snapshot. The refresh never overwrites the published
+snapshot, matches
 only unique exact normalized titles, and records retrieval date rather than the source's last update date. There is
 no automatic scheduled refresh; repeat these commands on the desired cadence and publish the resulting changes.
 

@@ -28,9 +28,9 @@ ABOUT = (
 )
 
 FOCUS = [
-    ("01", "Efficiency", "Design compact restoration models with practical computation in mind."),
-    ("02", "Representation", "Use image priors and learned representations to understand degradation."),
-    ("03", "Restoration", "Explore faithful recovery from degraded images, including generative approaches."),
+    ("01", "Efficient restoration", "Reduce the computation needed to restore degraded images."),
+    ("02", "Degradation representation", "Represent degradation using image priors and learned features."),
+    ("03", "Controllable restoration", "Study how restoration and generation can balance fidelity and realism."),
 ]
 
 EDUCATION = [
@@ -344,10 +344,10 @@ PROJECTS = [
         "title": "Diffusion-based Real-World Super-Resolution",
         "title_zh": "基於擴散模型的真實世界超解析度",
         "year": "2025-2026", "short": "Diffusion SR",
-        "summary": "Adapting pretrained diffusion models to real-world super-resolution with degradation-aware "
-                   "representations and one-step restoration.",
+        "summary": "How can degradation representations and one-step diffusion support real-world super-resolution?",
         "chips": ["Diffusion Models", "Super-Resolution", "Degradation Representation", "arXiv 2025-2026"],
-        "thumb": "images/Diffusion SR/cover.svg", "fit": "cover",
+        "thumb": "images/Diffusion SR/concept.webp", "fit": "cover",
+        "thumb_note": "AI-generated conceptual illustration",
         "links": [("arXiv:2604.24136", "https://arxiv.org/abs/2604.24136"),
                   ("arXiv:2512.10340", "https://arxiv.org/abs/2512.10340")],
         "facts": [("Period", "2025-2026"),
@@ -392,7 +392,7 @@ fidelity-realism trade-off at inference.</li>
         "title": "Dynamic Illuminance Enhancement for Diverse Scenes",
         "title_zh": "面對不同亮度場景的動態照明影像增強",
         "year": "2024", "short": "Dynamic Illuminance Adjustment",
-        "summary": "Developing smart systems to handle extreme lighting variability in real-world environments.",
+        "summary": "Can a shared enhancement framework address both underexposure and overexposure?",
         "chips": ["Dynamic Illuminance Adjustment", "Exposure Correction", "NSTC-Research Project"],
         "card_chips": ["Illumination_Spectrum", "CPGADIA"],
         "thumb": "images/Dynamic Illuminance Enhancement/CPGADIA.webp", "fit": "contain",
@@ -410,7 +410,7 @@ lighting environments. From under-exposed night scenes to over-exposed daytime s
 balanced visibility. This work is supported by the NSTC-Research Project "Lightweight Multi-Task Learning for
 Dynamic Illuminance Enhancement in ADAS".</p>"""},
             {"id": "cpga-dia", "title": "Dynamic Illuminance Adjustment (CPGA-DIA)", "figures": [
-                ("images/Dynamic Illuminance Enhancement/CPGADIA.webp", "Dynamic Illuminance Results")], "html": """
+                ("images/Dynamic Illuminance Enhancement/CPGADIA.webp", "CPGA-DIA architecture diagram")], "html": """
 <p>Published in <em>Signal, Image and Video Processing</em>, this work proposes <strong>CPGA-DIA</strong>
 (Channel Prior Gamma Adjustment for Dynamic Illuminance Adjustment), a multi-task framework designed for
 <strong>Simultaneous Exposure Correction</strong>.</p>
@@ -440,10 +440,10 @@ preservation.</li>
         "title": "Lightweight Deep Learning for Image Enhancement",
         "title_zh": "基於深度學習的輕量級影像增強方法",
         "year": "2024-2025", "short": "Lightweight enhancement",
-        "summary": "Highly efficient neural networks designed for mobile devices and edge computing.",
+        "summary": "How can channel and illumination priors reduce the computation needed for low-light enhancement?",
         "chips": ["Edge AI", "Knowledge Distillation", "Explainable AI"],
         "card_chips": ["CPGA-Net", "CPGA-Net+"],
-        "thumb": "images/Lightweight Image Enhancement/exposure.webp", "fit": "cover",
+        "thumb": "images/Lightweight Image Enhancement/exposure.webp", "fit": "contain",
         "links": [("GitHub: CPGA-Net", "https://github.com/Shyandram/CPGA-Net-Pytorch.git"),
                   ("GitHub: CPGA-Net+", "https://github.com/Shyandram/CPGA-Net_Plus")],
         "facts": [("Period", "2024-2025"), ("Models", "CPGA-Net, CPGA-Net+"),
@@ -452,7 +452,7 @@ preservation.</li>
                      "Model Compression", "Embedded Vision Systems"],
         "sections": [
             {"id": "overview", "title": "Project overview", "figures": [
-                ("images/Lightweight Image Enhancement/exposure.webp", "Exposure Correction Results")], "html": """
+                ("images/Lightweight Image Enhancement/exposure.webp", "Examples of different image exposures")], "html": """
 <p>This research project focuses on developing <strong>Lightweight Low-Light Image Enhancement (LLIE)</strong>
 algorithms designed for resource-constrained devices. The core innovation lies in the
 <strong>CPGA-Net</strong> (Channel Prior and Gamma Estimation Network) and its advanced variant
@@ -499,7 +499,8 @@ object detection accuracy in challenging lighting, from tunnel exits to night dr
         "summary": "End-to-End deep learning network using Triplet Content Loss for weather synthesis.",
         "chips": ["Master's Thesis", "Weakly Supervised Learning", "Triplet Content Loss"],
         "card_chips": ["Masters Thesis"],
-        "thumb": "images/Weather Image Generation/master_thiesis.webp", "fit": "contain",
+        "thumb": "images/Weather Image Generation/concept.webp", "fit": "cover",
+        "thumb_note": "AI-generated conceptual illustration",
         "links": [("Master's Thesis (Chinese)", "https://hdl.handle.net/11296/xjgq5j"),
                   ("English Version", "https://dx.doi.org/10.2139/ssrn.4591716")],
         "facts": [("Type", "Master's Thesis, CYCU"),
@@ -528,7 +529,8 @@ bridging the gap between clear and adverse weather performance.</p>"""},
         "summary": "Joint training of dehazing and super-resolution models to reduce computation.",
         "chips": ["Best Paper Award", "Image Dehazing", "Super-Resolution"],
         "card_chips": ["Best Paper", "IS3C"],
-        "thumb": "images/DHSR/DHSR.webp", "fit": "contain",
+        "thumb": "images/DHSR/concept.webp", "fit": "cover",
+        "thumb_note": "AI-generated conceptual illustration",
         "links": [("IEEE IS3C Paper", "https://ieeexplore.ieee.org/document/10219494")],
         "facts": [("Project type", "Undergraduate Research Excellence"), ("Period", "2023")],
         "keywords": ["Joint Model Training", "Feature Preservation", "Optimized Computation"],
@@ -587,13 +589,13 @@ realistically.</li>
         "summary": "Improving the resolution of drone-based aerial images for better object detection.",
         "chips": ["Super-Resolution", "Drone Imaging", "Survey"],
         "card_chips": ["Survey", "UAV"],
-        "thumb": "images/SR for Drone-based Aerial Images.webp", "fit": "contain",
+        "thumb": "images/aerial-concept.webp", "fit": "cover",
+        "thumb_note": "AI-generated conceptual illustration",
         "links": [],
         "facts": [("Role", "Undergraduate Project Leader"), ("Period", "2022-2023")],
         "keywords": ["Drone-based Aerial Images", "Super-Resolution", "Object Detection", "UAV"],
         "sections": [
-            {"id": "overview", "title": "Project overview", "figures": [
-                ("images/SR for Drone-based Aerial Images.webp", "Drone SR Survey")], "html": """
+            {"id": "overview", "title": "Project overview", "html": """
 <p>This project was a comprehensive survey and investigation into improving the resolution of drone-based aerial
 images using super-resolution techniques. It served as a subproject of the NSTC-Research Project titled
 "Deep Learning-based Multi-Task Super-Resolution Imaging Technology."</p>"""},
@@ -653,17 +655,26 @@ CPGA_PROJECT = {
     "short": "CPGA-Net", "title_zh": "輕量化低光影像增強", "year": "2025",
     "summary": "Prior-driven lightweight low-light image enhancement using channel priors and gamma correction.",
     "chips": ["Low-light enhancement", "Lightweight models", "IJPRAI 2025"],
-    "facts": [("Publication", "IJPRAI, 2025"), ("Model", "CPGA-Net")],
+    "facts": [("Publication", "IJPRAI, 2025"), ("Model", "CPGA-Net"), ("Parameters", "0.025 million (reported)")],
     "keywords": ["Low-light enhancement", "Channel prior", "Gamma correction"],
     "thumb": "images/Lightweight Image Enhancement/CPGAnet.webp",
     "links": [("Paper", "https://www.worldscientific.com/doi/full/10.1142/S0218001425540138"),
               ("Code", "https://github.com/Shyandram/CPGA-Net-Pytorch")],
     "publication_ids": ["ijprai-2025"],
+    "bibtex": """@article{weng2025cpganet,
+  title = {A Lightweight Low-Light Image Enhancement Network via Channel Prior and Gamma Correction},
+  author = {Weng, Shyang-En and Miaou, Shaou-Gang and Christanto, Ricky},
+  journal = {International Journal of Pattern Recognition and Artificial Intelligence},
+  volume = {39},
+  number = {12},
+  year = {2025},
+  doi = {10.1142/S0218001425540138}
+}""",
     "sections": [
         {"id": "question", "title": "Research question", "html": "<p>How can image priors support lightweight enhancement of low-light images?</p>"},
         {"id": "approach", "title": "Core idea", "html": "<p>CPGA-Net combines channel priors with learned gamma correction to enhance low-light images using a compact network. See the paper for the full method and evaluation.</p>",
          "figures": [("images/Lightweight Image Enhancement/CPGAnet.webp", "CPGA-Net architecture")]},
-        {"id": "evidence", "title": "Evaluation and scope", "html": "<p>The <a href=\"https://arxiv.org/html/2402.18147\" target=\"_blank\" rel=\"noopener\">preprint</a> reports 0.025 million parameters for CPGA-Net and evaluates enhancement quality and computational efficiency. Runtime depends on the resolution, hardware and implementation; see the paper for the test conditions and full comparisons.</p>"},
+        {"id": "evidence", "title": "Evaluation and scope", "html": "<p>The <a href=\"https://arxiv.org/html/2402.18147\" target=\"_blank\" rel=\"noopener\">preprint</a> reports 0.025 million parameters and evaluates image quality on LOLv1 and LOLv2. It reports FLOPs for 600 × 400 images and lists an NVIDIA GeForce RTX 3090 among its evaluation equipment. Its abstract and efficiency table report different inference times; consult the paper before comparing latency across implementations.</p><p>The authors also report an SSIM gap relative to a lightweight comparison method. Results depend on data and evaluation conditions; see the paper for the full comparison.</p>"},
     ],
 }
 IDAS_PROJECT = {
@@ -675,9 +686,16 @@ IDAS_PROJECT = {
     "keywords": ["Image restoration", "Diffusion models", "Super-resolution"],
     "links": [("Read the preprint", "https://arxiv.org/abs/2604.24136")],
     "publication_ids": ["osdiff-2026"],
+    "bibtex": """@article{weng2026idassr,
+  title = {Bridging Restoration and Generation in One-step Diffusion for Real-World Image Super-Resolution},
+  author = {Weng, Shyang-En and Liao, Yi-Cheng and Xu, Yu-Syuan and Yuan, Chia-Hung and Chiu, Wei-Chen and Huang, Ching-Chun},
+  journal = {arXiv preprint arXiv:2604.24136},
+  year = {2026},
+  doi = {10.48550/arXiv.2604.24136}
+}""",
     "sections": [
         {"id": "question", "title": "Research question", "html": "<p>How can one-step diffusion for real-world super-resolution retain control over the balance between restoration fidelity and generative variation?</p>"},
         {"id": "approach", "title": "Core idea", "html": "<p>IDaS-SR uses manifold anchoring to align the low-quality latent with the pretrained diffusion trajectory. Its sampling strategy reintroduces controlled stochasticity, allowing a single parameter to navigate the fidelity–realism trade-off.</p>"},
-        {"id": "evidence", "title": "Evaluation and limitations", "html": "<p>The <a href=\"https://arxiv.org/html/2604.24136v3\" target=\"_blank\" rel=\"noopener\">preprint</a> evaluates real-world super-resolution and controllability. Its limitations section notes that the auxiliary modules add parameters and inference cost compared with minimal one-step methods. See the paper for the full experiments and evaluation conditions.</p>"},
+        {"id": "evidence", "title": "Evaluation and limitations", "html": "<p>The <a href=\"https://arxiv.org/html/2604.24136v3\" target=\"_blank\" rel=\"noopener\">preprint</a> evaluates on paired RealSR and DRealSR and unpaired RealPhoto60, using perceptual and fidelity metrics. Comparisons use a single diffusion sampling step and a default steering setting of 0.6. Its limitations section notes that auxiliary modules add parameters and inference cost compared with minimal one-step methods. See the preprint for the full experiments and evaluation conditions.</p>"},
     ],
 }
