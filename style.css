@@ -360,6 +360,10 @@ main { display: block; }
 }
 
 @media (max-width: 520px) {
+    /* Keep project previews compact while retaining the full figure in the lightbox. */
+    .card-grid .card-thumb, .card-grid.is-compact .card-thumb { aspect-ratio: 12 / 5; max-height: 150px; }
+    .figure-frame { padding: .55rem; }
+    .figure-frame img { max-height: min(36vh, 220px); max-width: 100%; }
     .stat-row { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
     .stat strong { font-size: 2.3rem; }
     .stat span { display: block; font-size: .74rem; line-height: 1.35; margin-top: .25rem; }
