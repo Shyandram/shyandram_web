@@ -349,6 +349,9 @@ main { display: block; }
     .about-grid { grid-template-columns: 1fr; }
     .timeline-item { gap: .4rem; grid-template-columns: 1fr; }
     .card-grid, .card-grid.is-3, .pub-grid { grid-template-columns: 1fr; }
+    .card-grid .card-thumb, .card-grid.is-compact .card-thumb { aspect-ratio: auto; height: 144px; }
+    .figure-frame { padding: .55rem; }
+    .figure-frame img { max-height: min(36vh, 220px); max-width: 100%; }
     .side-item { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: repeat(2, 1fr); }
     .year-group { grid-template-columns: 1fr; }
@@ -359,11 +362,12 @@ main { display: block; }
     .toolbar .container { overflow-x: auto; }
 }
 
+@media (min-width: 601px) and (max-width: 860px) {
+    .card-grid, .card-grid.is-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 520px) {
-    /* Keep project previews compact while retaining the full figure in the lightbox. */
-    .card-grid .card-thumb, .card-grid.is-compact .card-thumb { aspect-ratio: 12 / 5; max-height: 150px; }
-    .figure-frame { padding: .55rem; }
-    .figure-frame img { max-height: min(36vh, 220px); max-width: 100%; }
+    .card-grid .card-thumb, .card-grid.is-compact .card-thumb { height: 110px; }
     .stat-row { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
     .stat strong { font-size: 2.3rem; }
     .stat span { display: block; font-size: .74rem; line-height: 1.35; margin-top: .25rem; }
