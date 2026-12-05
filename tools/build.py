@@ -218,11 +218,12 @@ def card_html(pr, depth, *, fade=True, attrs=""):
     badge = f'<span class="badge">{esc(pr["award"])}</span>' if pr.get("award") else ""
     cover = " is-cover" if pr["fit"] == "cover" else ""
     cls = "project-card fade-in" if fade else "project-card"
+    thumb_note = f'\n                    <p class="card-image-note">{esc(pr["thumb_note"])}</p>' if pr.get("thumb_note") else ""
     return f"""            <article class="{cls}"{attrs}>
                 <a class="card-thumb{cover}" href="{href}" tabindex="-1" aria-hidden="true">
                     <img src="{thumb}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">{badge}
                 </a>
-                <div class="card-body">
+                <div class="card-body">{thumb_note}
                     <p class="card-meta">{pr["year"]} · {CATEGORY_LABEL[pr["category"]]}</p>
                     <h3><a href="{href}">{pr["title"]}</a></h3>
                     <p>{pr["summary"]}</p>
@@ -686,7 +687,7 @@ def build_project(i, pr):
         title=f"{pr['title']} | {C.NAME}",
         desc=f"{plain_title} — {pr['summary']}",
         path=f"projects/{pr['slug']}.html", depth=1, body=body, nav_active="research",
-        og_image=pr.get("thumb") if pr.get("thumb", "").lower().endswith((".png", ".jpg", ".jpeg", ".webp")) else None)
+        og_image=pr.get("thumb") if not pr.get("thumb_note") and pr.get("thumb", "").lower().endswith((".png", ".jpg", ".jpeg", ".webp")) else None)
 
 
 # ---------------------------------------------------------------------------

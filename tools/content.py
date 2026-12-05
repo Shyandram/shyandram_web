@@ -346,7 +346,8 @@ PROJECTS = [
         "year": "2025-2026", "short": "Diffusion SR",
         "summary": "How can degradation representations and one-step diffusion support real-world super-resolution?",
         "chips": ["Diffusion Models", "Super-Resolution", "Degradation Representation", "arXiv 2025-2026"],
-        "thumb": "images/Diffusion SR/cover.svg", "fit": "cover",
+        "thumb": "images/Diffusion SR/concept.webp", "fit": "cover",
+        "thumb_note": "AI-generated conceptual illustration",
         "links": [("arXiv:2604.24136", "https://arxiv.org/abs/2604.24136"),
                   ("arXiv:2512.10340", "https://arxiv.org/abs/2512.10340")],
         "facts": [("Period", "2025-2026"),
@@ -409,7 +410,7 @@ lighting environments. From under-exposed night scenes to over-exposed daytime s
 balanced visibility. This work is supported by the NSTC-Research Project "Lightweight Multi-Task Learning for
 Dynamic Illuminance Enhancement in ADAS".</p>"""},
             {"id": "cpga-dia", "title": "Dynamic Illuminance Adjustment (CPGA-DIA)", "figures": [
-                ("images/Dynamic Illuminance Enhancement/CPGADIA.webp", "Dynamic Illuminance Results")], "html": """
+                ("images/Dynamic Illuminance Enhancement/CPGADIA.webp", "CPGA-DIA architecture diagram")], "html": """
 <p>Published in <em>Signal, Image and Video Processing</em>, this work proposes <strong>CPGA-DIA</strong>
 (Channel Prior Gamma Adjustment for Dynamic Illuminance Adjustment), a multi-task framework designed for
 <strong>Simultaneous Exposure Correction</strong>.</p>
@@ -442,7 +443,7 @@ preservation.</li>
         "summary": "How can channel and illumination priors reduce the computation needed for low-light enhancement?",
         "chips": ["Edge AI", "Knowledge Distillation", "Explainable AI"],
         "card_chips": ["CPGA-Net", "CPGA-Net+"],
-        "thumb": "images/Lightweight Image Enhancement/exposure.webp", "fit": "cover",
+        "thumb": "images/Lightweight Image Enhancement/exposure.webp", "fit": "contain",
         "links": [("GitHub: CPGA-Net", "https://github.com/Shyandram/CPGA-Net-Pytorch.git"),
                   ("GitHub: CPGA-Net+", "https://github.com/Shyandram/CPGA-Net_Plus")],
         "facts": [("Period", "2024-2025"), ("Models", "CPGA-Net, CPGA-Net+"),
@@ -451,7 +452,7 @@ preservation.</li>
                      "Model Compression", "Embedded Vision Systems"],
         "sections": [
             {"id": "overview", "title": "Project overview", "figures": [
-                ("images/Lightweight Image Enhancement/exposure.webp", "Exposure Correction Results")], "html": """
+                ("images/Lightweight Image Enhancement/exposure.webp", "Examples of different image exposures")], "html": """
 <p>This research project focuses on developing <strong>Lightweight Low-Light Image Enhancement (LLIE)</strong>
 algorithms designed for resource-constrained devices. The core innovation lies in the
 <strong>CPGA-Net</strong> (Channel Prior and Gamma Estimation Network) and its advanced variant
@@ -498,7 +499,8 @@ object detection accuracy in challenging lighting, from tunnel exits to night dr
         "summary": "End-to-End deep learning network using Triplet Content Loss for weather synthesis.",
         "chips": ["Master's Thesis", "Weakly Supervised Learning", "Triplet Content Loss"],
         "card_chips": ["Masters Thesis"],
-        "thumb": "images/Weather Image Generation/master_thiesis.webp", "fit": "contain",
+        "thumb": "images/Weather Image Generation/concept.webp", "fit": "cover",
+        "thumb_note": "AI-generated conceptual illustration",
         "links": [("Master's Thesis (Chinese)", "https://hdl.handle.net/11296/xjgq5j"),
                   ("English Version", "https://dx.doi.org/10.2139/ssrn.4591716")],
         "facts": [("Type", "Master's Thesis, CYCU"),
@@ -527,7 +529,8 @@ bridging the gap between clear and adverse weather performance.</p>"""},
         "summary": "Joint training of dehazing and super-resolution models to reduce computation.",
         "chips": ["Best Paper Award", "Image Dehazing", "Super-Resolution"],
         "card_chips": ["Best Paper", "IS3C"],
-        "thumb": "images/DHSR/DHSR.webp", "fit": "contain",
+        "thumb": "images/DHSR/concept.webp", "fit": "cover",
+        "thumb_note": "AI-generated conceptual illustration",
         "links": [("IEEE IS3C Paper", "https://ieeexplore.ieee.org/document/10219494")],
         "facts": [("Project type", "Undergraduate Research Excellence"), ("Period", "2023")],
         "keywords": ["Joint Model Training", "Feature Preservation", "Optimized Computation"],
@@ -586,13 +589,13 @@ realistically.</li>
         "summary": "Improving the resolution of drone-based aerial images for better object detection.",
         "chips": ["Super-Resolution", "Drone Imaging", "Survey"],
         "card_chips": ["Survey", "UAV"],
-        "thumb": "images/SR for Drone-based Aerial Images.webp", "fit": "contain",
+        "thumb": "images/aerial-concept.webp", "fit": "cover",
+        "thumb_note": "AI-generated conceptual illustration",
         "links": [],
         "facts": [("Role", "Undergraduate Project Leader"), ("Period", "2022-2023")],
         "keywords": ["Drone-based Aerial Images", "Super-Resolution", "Object Detection", "UAV"],
         "sections": [
-            {"id": "overview", "title": "Project overview", "figures": [
-                ("images/SR for Drone-based Aerial Images.webp", "Drone SR Survey")], "html": """
+            {"id": "overview", "title": "Project overview", "html": """
 <p>This project was a comprehensive survey and investigation into improving the resolution of drone-based aerial
 images using super-resolution techniques. It served as a subproject of the NSTC-Research Project titled
 "Deep Learning-based Multi-Task Super-Resolution Imaging Technology."</p>"""},

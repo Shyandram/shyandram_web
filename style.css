@@ -166,6 +166,7 @@ main { display: block; }
 .card-thumb img { height: 100%; object-fit: contain; padding: .6rem; width: 100%; }
 .card-thumb.is-cover img { object-fit: cover; padding: 0; }
 .card-thumb .badge { left: .7rem; position: absolute; top: .7rem; }
+.card-image-note { color: var(--faint); font-size: .68rem; line-height: 1.4; }
 .card-body { display: flex; flex: 1; flex-direction: column; gap: .7rem; padding: 1.2rem 1.3rem 1.4rem; }
 .card-meta { color: var(--tan); font-size: .8rem; font-variant-numeric: tabular-nums; font-weight: 600; }
 .card-body h3 { color: var(--cream); font-size: 1.12rem; line-height: 1.3; }
