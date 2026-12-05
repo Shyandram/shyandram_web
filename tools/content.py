@@ -22,16 +22,15 @@ SLIDES_URL = "https://drive.google.com/file/d/1j0LcNTCM60v78FmR7VG5Dv24tpJnl4ON/
 # Home page
 # ----------------------------------------------------------------------------
 ABOUT = (
-    "Currently a PhD candidate in Computer Science at NYCU, I hold dual Master's degrees in ECE from UWM "
-    "and EL from CYCU. My research expertise lies in Image Processing, Pattern Recognition, and Deep Learning, "
-    "with a focus on Image Restoration and Object Detection. I care about the gap between a promising model "
-    "and a system that holds up in the real world."
+    "I am a PhD candidate in Computer Science at NYCU, with dual Master's degrees from UWM and CYCU. "
+    "My research explores image priors, learned representations, and efficient models for image restoration, "
+    "from low-light enhancement to real-world super-resolution."
 )
 
 FOCUS = [
-    ("01", "Restore", "Recover detail, color, and visibility from degraded imagery."),
-    ("02", "Recognize", "Turn visual signals into reliable, useful information."),
-    ("03", "Deploy", "Keep models efficient enough for practical environments."),
+    ("01", "Efficiency", "Design compact restoration models with practical computation in mind."),
+    ("02", "Representation", "Use image priors and learned representations to understand degradation."),
+    ("03", "Restoration", "Explore faithful recovery from degraded images, including generative approaches."),
 ]
 
 EDUCATION = [
@@ -137,7 +136,7 @@ EXPERIENCE = [
         "bullets": [
             "Guided 3 Engineering Design Projects with undergraduate students.",
             "An undergraduate student was awarded the NSTC College Student Research Scholarship.",
-            "Published works in Academic Journals and Conferences (IJPRAI, IS3C, CVGIP, ICASI)",
+            "Research contributed to subsequent journal and conference publications (IJPRAI, IS3C, CVGIP, ICASI).",
         ],
     },
     {
@@ -170,7 +169,7 @@ AWARDS = [
      "Paper: Reducing Computational Requirements of Image Dehazing Using Super-Resolution Networks"),
     ("Jun 2022", "CYCU Student Research Creativity Award",
      "Project: Mask Wearing Detection Based on Deep Learning Networks", ""),
-    ("May 2022", "Certificate of Participation", "Taiwan AI EXPO AI Junior Award 2023",
+    ("May 2022", "Certificate of Participation", "Taiwan AI EXPO AI Junior Award 2022",
      "Project: AI Home Assistant – Interactive Stereoscopic Visual Virtual Voice Assistant"),
     ("2021 - 2022", "Certificate of Excellence", "Department of Electronic Engineering, CYCU",
      "書卷獎, Awarded for semesters 109-2 and 110-1."),
@@ -187,9 +186,9 @@ AWARDS = [
 # ----------------------------------------------------------------------------
 PUBLICATIONS = [
     {
-        "project": "diffusion-sr", "id": "osdiff-2026", "year": 2026, "type": "preprint", "selected": True,
+        "project": "diffusion-sr", "project_page": "idas-sr", "id": "osdiff-2026", "year": 2026, "type": "preprint", "selected": True,
         "title": "Bridging Restoration and Generation in One-step Diffusion for Real-World Image Super-Resolution",
-        "authors": "Shyang-En Weng, Yi-Cheng Liao, Yu-Syuan Xu, Wei-Chen Chiu, Ching-Chun Huang",
+        "authors": "Shyang-En Weng, Yi-Cheng Liao, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang",
         "venue": "arXiv preprint", "date": "Apr 2026",
         "links": [("arXiv:2604.24136", "https://arxiv.org/abs/2604.24136")],
     },
@@ -202,7 +201,7 @@ PUBLICATIONS = [
         "links": [("arXiv:2604.17306", "https://arxiv.org/abs/2604.17306")],
     },
     {
-        "project": "diffusion-sr", "id": "zephir-2025", "year": 2025, "type": "preprint", "selected": True,
+        "project": "diffusion-sr", "id": "zephir-2025", "year": 2025, "type": "preprint", "selected": False,
         "title": "Learning Ordinal Degradation Representations with Textual Priors for Diffusion-Based "
                  "Blind Image Super-Resolution",
         "authors": "Yi-Cheng Liao, Shyang-En Weng, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang",
@@ -210,7 +209,7 @@ PUBLICATIONS = [
         "links": [("arXiv:2512.10340", "https://arxiv.org/abs/2512.10340")],
     },
     {
-        "id": "ijprai-2025", "year": 2025, "type": "journal", "selected": True, "project": "lightweight-enhancement",
+        "project_page": "cpga-net", "id": "ijprai-2025", "year": 2025, "type": "journal", "selected": True, "project": "lightweight-enhancement",
         "title": "A lightweight low-light image enhancement network via channel prior and gamma correction",
         "authors": "Shyang-En Weng, Shaou-Gang Miaou, Ricky Christanto",
         "venue": "International Journal of Pattern Recognition and Artificial Intelligence (IJPRAI), vol. 39, no. 12",
@@ -219,7 +218,7 @@ PUBLICATIONS = [
                   ("arXiv:2402.18147", "https://arxiv.org/abs/2402.18147")],
     },
     {
-        "id": "jit-2025", "year": 2025, "type": "journal", "selected": True, "project": "mask-detection",
+        "id": "jit-2025", "year": 2025, "type": "journal", "selected": False, "project": "mask-detection",
         "title": "An Integrated Approach to Mask Wearing Classification and Crowd Counting in Public Spaces "
                  "Using YOLOv5s and Deep SORT",
         "authors": "Shyang-En Weng, Ying-Cheng Lin, Ming-Yao Liang, Shaou-Gang Miaou",
@@ -238,7 +237,7 @@ PUBLICATIONS = [
                   ("Code", "https://github.com/Shyandram/CPGA-Net_Plus")],
     },
     {
-        "id": "sivp-2024", "year": 2024, "type": "journal", "selected": True, "project": "dynamic-illuminance",
+        "id": "sivp-2024", "year": 2024, "type": "journal", "selected": False, "project": "dynamic-illuminance",
         "title": "Dynamic Illuminance Adjustment for Simultaneous Exposure Correction and Low-Light Image Enhancement",
         "authors": "Shyang-En Weng, Chang-Pin Hsu, Cheng-Yen Hsiao, Ricky Christanto, Shaou-Gang Miaou",
         "venue": "Signal, Image and Video Processing", "date": "Sep 2024",
@@ -364,16 +363,10 @@ of varying severity. This project studies how to make large pretrained diffusion
 <em>what</em> is wrong with an image and <em>how badly</em>, and using that knowledge to decide how a diffusion
 model should restore it.</p>"""},
             {"id": "ordinal-degradation", "title": "Ordinal degradation representations", "html": """
-<p>The first paper, <em>Learning Ordinal Degradation Representations with Textual Priors for Diffusion-Based
-Blind Image Super-Resolution</em> (<a href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">arXiv:2512.10340</a>),
-was first released as <strong>ZePHiR</strong>: zero-shot adaptation of Stable Diffusion through a plug-in
-hierarchical degradation representation.</p>
-<ul>
-<li><strong>Decoupled degradation</strong>: an <strong>HD-CLIP</strong> component separates degradation
-<em>type</em> from degradation <em>intensity</em> using composition-based ordinal text embeddings.</li>
-<li><strong>Plug-in design</strong>: the representation is attached to a pretrained diffusion model rather than
-training a restoration network from scratch.</li>
-</ul>"""},
+<p><em>Learning Ordinal Degradation Representations with Textual Priors for Diffusion-Based
+Blind Image Super-Resolution</em> (<a href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">arXiv:2512.10340</a>)
+studies continuous representations of degradation severity using textual priors. The authors apply the
+learned representation to blind super-resolution; see the preprint for the method and evaluation.</p>"""},
             {"id": "one-step", "title": "One-step diffusion with manifold inversion", "html": """
 <p>The second paper, <em>Bridging Restoration and Generation in One-step Diffusion for Real-World Image
 Super-Resolution</em> (<a href="https://arxiv.org/abs/2604.24136" target="_blank" rel="noopener">arXiv:2604.24136</a>),
@@ -382,6 +375,7 @@ runs into a perception-distortion trade-off: common one-step methods turn the ge
 deterministic mapping and lose its stochastic nature, while methods that bring randomness back by shifting
 timesteps or adding noise only control one side, so restoration and generation agree at a few preset timesteps
 and drift apart once steered.</p>
+<p>Read the <a href="idas-sr.html">IDaS-SR project page</a> for the research question and preprint.</p>
 <p>The proposed <strong>IDaS-SR</strong> (Inversion and Degradation-aware Sampling for Real-ISR) is a one-step
 framework with two parts:</p>
 <ul>
@@ -453,24 +447,25 @@ preservation.</li>
         "links": [("GitHub: CPGA-Net", "https://github.com/Shyandram/CPGA-Net-Pytorch.git"),
                   ("GitHub: CPGA-Net+", "https://github.com/Shyandram/CPGA-Net_Plus")],
         "facts": [("Period", "2024-2025"), ("Models", "CPGA-Net, CPGA-Net+"),
-                  ("Footprint", "0.025 M parameters, 0.030 s inference (CPGA-Net)")],
+                  ("Status", "CPGA-Net: journal; CPGA-Net+: preprint")],
         "keywords": ["Low-Light Enhancement", "Edge AI", "Knowledge Distillation", "Explainable AI",
                      "Model Compression", "Embedded Vision Systems"],
         "sections": [
             {"id": "overview", "title": "Project overview", "figures": [
                 ("images/Lightweight Image Enhancement/exposure.webp", "Exposure Correction Results")], "html": """
 <p>This research project focuses on developing <strong>Lightweight Low-Light Image Enhancement (LLIE)</strong>
-algorithms capable of real-time processing on edge devices. The core innovation lies in the
+algorithms designed for resource-constrained devices. The core innovation lies in the
 <strong>CPGA-Net</strong> (Channel Prior and Gamma Estimation Network) and its advanced variant
 <strong>CPGA-Net+</strong>, which utilize channel priors and adaptive gamma correction to robustly enhance
 visibility in varying illumination conditions.</p>"""},
             {"id": "cpga-net", "title": "CPGA-Net: channel prior &amp; gamma correction", "figures": [
                 ("images/Lightweight Image Enhancement/CPGAnet.webp", "CPGA-Net Architecture")], "html": """
+<p>Read the <a href="cpga-net.html">CPGA-Net project page</a> for the research question, architecture, and paper.</p>
 <p>Introduced in our <em>IJPRAI</em> publication, <strong>CPGA-Net</strong> combines dark/bright channel priors
 with deep learning-based gamma correction. Inspired by the Retinex theory and Atmospheric Scattering Model, this
 architecture features:</p>
 <ul>
-<li><strong>Ultra-Lightweight Design</strong>: 0.025 million parameters with an inference time of 0.030s.</li>
+<li><strong>Lightweight Design</strong>: compact architecture designed to reduce computational requirements.</li>
 <li><strong>Feature Distillation</strong>: Exploring knowledge transfer from complex teachers to compact student
 models.</li>
 <li><strong>Explainable Factors</strong>: Utilizing explicit gamma parameters for interpretable enhancement.</li>
@@ -546,8 +541,7 @@ depth information from stereo and LiDAR systems.</p>"""},
             {"id": "efficient", "title": "Efficient dehazing via super-resolution", "html": """
 <p>Awarded the <strong>Best Paper at IEEE IS3C 2023</strong>, this work investigates the synergy between dehazing
 and Super-Resolution (SR). By employing a <strong>Joint Training strategy</strong>, we reduce the computational
-overhead typically required for high-quality restoration, making it suitable for real-time ADAS
-applications.</p>"""},
+overhead typically required for high-quality restoration, with potential applications in ADAS.</p>"""},
             {"id": "depth", "title": "Depth-aware dehazing with LiDAR", "html": """
 <p>Presented at <strong>IEEE ICASI 2023</strong>, this research leverages <strong>Stereo Depth Estimation
 Networks</strong> and <strong>LiDAR-Assisted Cameras</strong>. The fusion of precise depth data helps the model
@@ -572,7 +566,7 @@ results.</p>"""},
             {"id": "overview", "title": "Project overview", "figures": [
                 ("images/Hairstyle Recommendation System/hair_recommendation.webp", "System Interface")], "html": """
 <p>Winner of the <strong>1st Place Award</strong> in the CYCU EL Undergraduate Project Competition, this system
-revolutionizes the virtual try-on experience. It provides personalized hairstyle suggestions by integrating
+provides personalized hairstyle suggestions by integrating
 advanced computer vision techniques for facial analysis and image synthesis.</p>"""},
             {"id": "techniques", "title": "Core techniques", "html": """
 <p>The core of the recommended system is built upon three advanced modules:</p>
@@ -652,3 +646,38 @@ CATEGORIES = [
     ("detection", "Detection"),
     ("generation", "Generation"),
 ]
+
+# Individual paper pages.
+CPGA_PROJECT = {
+    "slug": "cpga-net", "category": "enhancement", "title": "CPGA-Net",
+    "short": "CPGA-Net", "title_zh": "輕量化低光影像增強", "year": "2025",
+    "summary": "Prior-driven lightweight low-light image enhancement using channel priors and gamma correction.",
+    "chips": ["Low-light enhancement", "Lightweight models", "IJPRAI 2025"],
+    "facts": [("Publication", "IJPRAI, 2025"), ("Model", "CPGA-Net")],
+    "keywords": ["Low-light enhancement", "Channel prior", "Gamma correction"],
+    "thumb": "images/Lightweight Image Enhancement/CPGAnet.webp",
+    "links": [("Paper", "https://www.worldscientific.com/doi/full/10.1142/S0218001425540138"),
+              ("Code", "https://github.com/Shyandram/CPGA-Net-Pytorch")],
+    "publication_ids": ["ijprai-2025"],
+    "sections": [
+        {"id": "question", "title": "Research question", "html": "<p>How can image priors support lightweight enhancement of low-light images?</p>"},
+        {"id": "approach", "title": "Core idea", "html": "<p>CPGA-Net combines channel priors with learned gamma correction to enhance low-light images using a compact network. See the paper for the full method and evaluation.</p>",
+         "figures": [("images/Lightweight Image Enhancement/CPGAnet.webp", "CPGA-Net architecture")]},
+        {"id": "evidence", "title": "Evaluation and scope", "html": "<p>The <a href=\"https://arxiv.org/html/2402.18147\" target=\"_blank\" rel=\"noopener\">preprint</a> reports 0.025 million parameters for CPGA-Net and evaluates enhancement quality and computational efficiency. Runtime depends on the resolution, hardware and implementation; see the paper for the test conditions and full comparisons.</p>"},
+    ],
+}
+IDAS_PROJECT = {
+    "slug": "idas-sr", "category": "restoration", "title": "IDaS-SR",
+    "short": "IDaS-SR", "title_zh": "單步擴散真實影像超解析度", "year": "2026",
+    "summary": "One-step diffusion for real-world super-resolution with controllable restoration and generation.",
+    "chips": ["Super-resolution", "One-step diffusion", "arXiv preprint"],
+    "facts": [("Status", "arXiv preprint, 2026"), ("Role", "First author"), ("Task", "Real-world super-resolution")],
+    "keywords": ["Image restoration", "Diffusion models", "Super-resolution"],
+    "links": [("Read the preprint", "https://arxiv.org/abs/2604.24136")],
+    "publication_ids": ["osdiff-2026"],
+    "sections": [
+        {"id": "question", "title": "Research question", "html": "<p>How can one-step diffusion for real-world super-resolution retain control over the balance between restoration fidelity and generative variation?</p>"},
+        {"id": "approach", "title": "Core idea", "html": "<p>IDaS-SR uses manifold anchoring to align the low-quality latent with the pretrained diffusion trajectory. Its sampling strategy reintroduces controlled stochasticity, allowing a single parameter to navigate the fidelity–realism trade-off.</p>"},
+        {"id": "evidence", "title": "Evaluation and limitations", "html": "<p>The <a href=\"https://arxiv.org/html/2604.24136v3\" target=\"_blank\" rel=\"noopener\">preprint</a> evaluates real-world super-resolution and controllability. Its limitations section notes that the auxiliary modules add parameters and inference cost compared with minimal one-step methods. See the paper for the full experiments and evaluation conditions.</p>"},
+    ],
+}

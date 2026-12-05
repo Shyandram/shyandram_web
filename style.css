@@ -225,7 +225,7 @@ main { display: block; }
 .is-compact .pub-venue { font-size: .74rem; margin-top: .15rem; }
 .is-compact .pub-foot { gap: .4rem .5rem; margin-top: .5rem; }
 .is-compact .pub-link { font-size: .7rem; padding: .15rem .5rem; }
-.is-compact .pub-project { display: none; }   /* shown on the full research page */
+.is-compact .pub-project { font-size: .7rem; }
 .subsection-head.is-tight { margin-top: 2.5rem; }
 
 /* ---------- Contact & footer ---------- */
@@ -379,3 +379,18 @@ main { display: block; }
     *, *::before, *::after { transition-duration: .01ms !important; }
     .js .fade-in { opacity: 1; transform: none; }
 }
+
+/* Research profile additions */
+.learning-panel { border-top: 1px solid var(--line-strong); padding-top: 2rem; }
+.learning-panel h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: .5rem 0; }
+.learning-panel p:not(.eyebrow), .software-intro { color: var(--muted); margin: .8rem 0; }
+.research-metrics { border-top: 1px solid var(--line-strong); margin-top: 2rem; padding-top: 1.5rem; }
+.research-metrics .stat-row { margin-top: 1rem; }
+.research-metrics p.muted { font-size: .8rem; }
+.research-metrics a:hover { color: var(--accent); }
+.software-list { margin-top: 1.5rem; }
+.research-path { border-left: 2px solid var(--accent); margin-top: 3rem; padding-left: 1.25rem; }
+.research-path p + p { color: var(--muted); margin-top: .6rem; }
+.about-more { margin-top: 1.5rem; }
+
+.software-heading { margin-top: 2rem; font-size: 1.15rem; }

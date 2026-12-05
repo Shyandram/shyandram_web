@@ -34,7 +34,7 @@
     <link rel="apple-touch-icon" href="images/icons/icon-180.png">
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="style.css?v=8573dade">
+    <link rel="stylesheet" href="style.css?v=dd2926f7">
     <link rel="preload" as="image" href="images/IMG_4067-800.webp" media="(max-width: 899px)" fetchpriority="high">
     <link rel="preload" as="image" href="images/IMG_4067.webp" media="(min-width: 900px)" fetchpriority="high">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Shyang-En Weng", "alternateName": "翁祥恩", "url": "https://shyandram.dev/", "image": "https://shyandram.dev/images/selfie.jpg", "jobTitle": "PhD candidate, Computer Vision", "affiliation": {"@type": "CollegeOrUniversity", "name": "National Yang Ming Chiao Tung University"}, "sameAs": ["https://github.com/Shyandram", "https://www.linkedin.com/in/Shyandram/", "https://blog.shyandram.dev/zh-tw/", "https://medium.com/@shyangen104", "https://scholar.google.com/citations?user=DBBIjHsAAAAJ", "https://orcid.org/0000-0002-4663-7846"]}</script>
@@ -48,14 +48,10 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
                 <li><a href="#research">Research</a></li>
-                <li><a href="research.html#publications">Publications</a></li>
-                <li><a href="#awards">Awards</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Blog ↗</a></li>
+                <li><a href="research.html#software">Software</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
             </nav>
@@ -67,12 +63,13 @@
                 <div class="hero-text fade-in">
                     <p class="eyebrow">PhD candidate · Computer vision · Taiwan</p>
                     <h1>Shyang-En Weng</h1>
-                    <p class="hero-lead"><span lang="zh-TW">翁祥恩</span> (Shyang) — I build practical vision systems for images that are difficult to see, understand, or use.</p>
+                    <p class="hero-lead"><span lang="zh-TW">翁祥恩</span> (Shyang) — Efficient vision. Faithful restoration.</p>
+                    <p class="hero-note">I study how image priors, learned representations, and efficient models can help restore degraded images.</p>
                     <div class="btn-row">
                         <a href="#research" class="btn btn-outline">Explore the work</a>
                         <a href="#contact" class="btn">Get in touch</a>
                     </div>
-                    <p class="hero-note">Image restoration · Low-light enhancement · Object detection</p>
+                    <p class="hero-note">Image restoration · Low-light enhancement · Super-resolution</p>
                 </div>
                 <div class="hero-photo fade-in">
                     <img src="images/selfie-560.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 860px) 112px, 280px" alt="Portrait of Shyang-En Weng" class="profile-pic" width="560" height="560" fetchpriority="high" decoding="async">
@@ -80,138 +77,19 @@
             </div>
         </header>
 
-        <section id="about" class="section">
-            <div class="container">
-                <h2 class="section-title fade-in">About</h2>
-                <div class="about-grid">
-                    <p class="about-copy fade-in">Currently a PhD candidate in Computer Science at NYCU, I hold dual Master&#x27;s degrees in ECE from UWM and EL from CYCU. My research expertise lies in Image Processing, Pattern Recognition, and Deep Learning, with a focus on Image Restoration and Object Detection. I care about the gap between a promising model and a system that holds up in the real world.</p>
-                    <ul class="focus-list fade-in">
-                <li><span>01</span><strong>Restore</strong><p>Recover detail, color, and visibility from degraded imagery.</p></li>
-                <li><span>02</span><strong>Recognize</strong><p>Turn visual signals into reliable, useful information.</p></li>
-                <li><span>03</span><strong>Deploy</strong><p>Keep models efficient enough for practical environments.</p></li>
-                    </ul>
-                </div>
+        <section id="about" class="section"><div class="container">
+            <h2 class="section-title">About</h2><p class="about-copy">I am a PhD candidate in Computer Science at NYCU, with dual Master&#x27;s degrees from UWM and CYCU. My research explores image priors, learned representations, and efficient models for image restoration, from low-light enhancement to real-world super-resolution.</p>
+            <div class="about-more section-actions">
+                <a id="education" class="text-link internal" href="about.html#education">Education</a>
+                <a id="experience" class="text-link internal" href="about.html#experience">Experience</a>
+                <a id="awards" class="text-link internal" href="about.html#awards">Awards</a>
             </div>
-        </section>
-
-        <section id="education" class="section">
-            <div class="container">
-                <h2 class="section-title fade-in">Education</h2>
-                <div class="timeline">
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Feb 2025 - Present</div>
-                <div class="timeline-body">
-                    <h3>National Yang Ming Chiao Tung University (NYCU)</h3>
-                    <span class="timeline-sub">Doctor of Philosophy in Computer Science and Engineering</span>
-                    <p>ACM Lab (Applied Computing and Multimedia Lab). Focus on Computer Vision and Deep Learning.</p>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Sep 2023 - May 2024</div>
-                <div class="timeline-body">
-                    <h3>University of Wisconsin-Milwaukee (UWM)</h3>
-                    <span class="timeline-sub">Master of Science in Engineering (Dual Master&#x27;s Degree Program)</span>
-                    <p>Electrical and Computer Engineering Concentration</p><p><strong>GPA:</strong> 3.833</p>
-                    <details class="coursework"><summary>Relevant coursework</summary><ul><li><strong>Signal Processing</strong> — Digital Signal Processing, Communication Systems</li><li><strong>Machine Learning and Application</strong> — Advanced Machine Learning, Natural Language Processing, Image Processing</li></ul></details>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Sep 2022 - May 2024</div>
-                <div class="timeline-body">
-                    <h3>Chung Yuan Christian University (CYCU)</h3>
-                    <span class="timeline-sub">Master of Science in Electronic Engineering (Dual Master&#x27;s Degree Program)</span>
-                    <p>Institute of Computer Science and Engineering</p><p><strong>GPA:</strong> 4.000</p>
-                    <details class="coursework"><summary>Relevant coursework</summary><ul><li><strong>Pattern Recognition and Machine Learning</strong> — Pattern Recognition, Optimization theory and applications, Advanced Digital Image Processing</li><li><strong>Application Design</strong> — Android Application Design</li></ul></details>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Sep 2017 - Jun 2022</div>
-                <div class="timeline-body">
-                    <h3>Chung Yuan Christian University (CYCU)</h3>
-                    <span class="timeline-sub">Bachelor of Science in Electronic Engineering</span>
-                    <p>Department of Electrical Engineering</p><p><strong>GPA:</strong> 3.878 (161 total credits)</p><p><em>Certificate of Cross-Disciplinary Program: Intelligent Robotics</em></p>
-                    <details class="coursework"><summary>Relevant coursework</summary><ul><li><strong>Computer Vision and Pattern Recognition</strong> — Digital Image Processing, Pattern Recognition and Machine Learning</li><li><strong>Signals and Systems</strong> — Information Theory, Communication System</li><li><strong>Semiconductor Manufacturing and IC Circuit Design</strong> — Modern Physics, Semiconductor Physics, Semiconductor Technology Seminar; VLSI Testing, Computer-Aided Analog Circuit Design, Analysis, and Simulations</li><li><strong>Miscellaneous Subjects</strong> — Robotics, Computer Networks, Programming and Algorithms</li></ul></details>
-                </div>
-            </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="section">
-            <div class="container">
-                <h2 class="section-title fade-in">Experience</h2>
-                <div class="timeline">
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Feb 2025 - Present</div>
-                <div class="timeline-body">
-                    <h3>Research Assistant (Part-time)</h3>
-                    <span class="timeline-sub">ACM Lab, National Yang Ming Chiao Tung University</span>
-                    <p class="aside">Advisor: Prof. Ching-Chun Huang</p>
-                    <p>Collaborating on a MediaTek industry-academic cooperation project, focusing on Super-Resolution, Diffusion Models, and Image Restoration.</p>
-                    <p>Assisted the proposal writing of NSTC Research Project and ITRI industry-academic cooperation project.</p>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2025 - Present</div>
-                <div class="timeline-body">
-                    <h3>Peer Reviewer</h3>
-                    <span class="timeline-sub">Academic journals in image and signal processing</span>
-                    <p>Reviewer for IEEE Transactions on Image Processing, IEEE Transactions on Circuits and Systems for Video Technology, Digital Signal Processing, Scientific Reports and other journals. Full list on the research page.</p>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Jan 2024 - Jul 2024</div>
-                <div class="timeline-body">
-                    <h3>Research Assistant (Part-time)</h3>
-                    <span class="timeline-sub">MuCAT Lab, Chung Yuan Christian University (CYCU), Taiwan</span>
-                    <p class="aside">Advisor: Prof. Shaou-Gang Miaou</p>
-                    <p>Participated in a NSTC Research Project, focusing on Dynamic Illumination Adjustment and Super-Resolution.</p>
-                    <ul><li>Guided an Engineering Design Project with undergraduate students.</li><li>An undergraduate student was awarded the NSTC College Student Research Scholarship.</li><li>Assisted the proposal writing of NSTC Research Project.</li><li>Published works in Academic Journals and Conferences (SIVP, ICCE-TW, CVGIP).</li></ul>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Oct 2022 - Aug 2023</div>
-                <div class="timeline-body">
-                    <h3>Research Assistant (Part-time)</h3>
-                    <span class="timeline-sub">MuCAT Lab, Chung Yuan Christian University (CYCU), Taiwan</span>
-                    <p class="aside">Advisor: Prof. Shaou-Gang Miaou</p>
-                    <p>Participated in a NSTC Research Project, focusing on Image Enhancement and Restoration, Lightweight AI for Edge Devices, and Industry Application of Computer Vision.</p>
-                    <ul><li>Guided 3 Engineering Design Projects with undergraduate students.</li><li>An undergraduate student was awarded the NSTC College Student Research Scholarship.</li><li>Published works in Academic Journals and Conferences (IJPRAI, IS3C, CVGIP, ICASI)</li></ul>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Sep 2021 - Jan 2022</div>
-                <div class="timeline-body">
-                    <h3>Teaching Assistant (Part-time)</h3>
-                    <span class="timeline-sub">Department of Electronic Engineering, Chung Yuan Christian University (CYCU), Taiwan</span>
-                    <p class="aside">Instructor: Prof. Hui-Kai Zeng</p>
-                    <p>Course: Modern Physics</p>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Sep 2018 - Jun 2022</div>
-                <div class="timeline-body">
-                    <h3>Student Senator</h3>
-                    <span class="timeline-sub">Department of Electronic Engineering Student Council, CYCU</span>
-                    <p>Served as a Senator (議代) for the Department Student Council for 4 years.</p>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">May 2019</div>
-                <div class="timeline-body">
-                    <h3>Section Leader of Equipment Group</h3>
-                    <span class="timeline-sub">Activity of Host/Sponsor: Free Mother&#x27;s Day Card</span>
-                    <p>Certificate of the CYCU Holistic Education</p>
-                </div>
-            </div>
-                </div>
-            </div>
-        </section>
+        </div></section>
 
         <section id="research" class="section">
             <div class="container">
                 <div class="section-head fade-in">
-                    <h2 class="section-title">Research highlights</h2>
+                    <h2 class="section-title">Featured research</h2>
                     <div class="section-actions">
                         <a href="research.html#publications" class="btn btn-outline">All publications</a>
                         <a href="https://scholar.google.com/citations?user=DBBIjHsAAAAJ" class="text-link" target="_blank" rel="noopener">Google Scholar</a>
@@ -255,129 +133,37 @@
 
                 <div class="subsection-head is-tight fade-in" id="publications"><p class="eyebrow">Selected writing</p><h3>Publications</h3></div>
                 <div class="pub-grid is-compact">
-            <article class="pub fade-in">
+            <article class="pub fade-in" data-pub-id="osdiff-2026">
+                <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
                 <h3 class="pub-title">Bridging Restoration and Generation in One-step Diffusion for Real-World Image Super-Resolution</h3>
-                <p class="pub-authors"><strong>Shyang-En Weng</strong>, Yi-Cheng Liao, Yu-Syuan Xu, Wei-Chen Chiu, Ching-Chun Huang</p>
+                <p class="pub-authors"><strong>Shyang-En Weng</strong>, Yi-Cheng Liao, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang</p>
                 <p class="pub-venue">arXiv preprint · Apr 2026</p>
-                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2604.24136" target="_blank" rel="noopener">arXiv:2604.24136</a><a class="pub-project" href="projects/diffusion-sr.html">Project: Diffusion SR →</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2604.24136" target="_blank" rel="noopener">arXiv:2604.24136</a><a class="pub-project" href="projects/idas-sr.html">Project: IDaS-SR →</a></div>
             </article>
-            <article class="pub fade-in">
-                <h3 class="pub-title">Learning Ordinal Degradation Representations with Textual Priors for Diffusion-Based Blind Image Super-Resolution</h3>
-                <p class="pub-authors">Yi-Cheng Liao, <strong>Shyang-En Weng</strong>, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang</p>
-                <p class="pub-venue">arXiv preprint · Dec 2025</p>
-                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">arXiv:2512.10340</a><a class="pub-project" href="projects/diffusion-sr.html">Project: Diffusion SR →</a></div>
-            </article>
-            <article class="pub fade-in">
+            <article class="pub fade-in" data-pub-id="ijprai-2025">
+                <div class="pub-tags"><span class="chip is-neutral">Journal</span></div>
                 <h3 class="pub-title">A lightweight low-light image enhancement network via channel prior and gamma correction</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Shaou-Gang Miaou, Ricky Christanto</p>
                 <p class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence (IJPRAI), vol. 39, no. 12 · 2025</p>
-                <div class="pub-foot"><a class="pub-link" href="https://www.worldscientific.com/doi/full/10.1142/S0218001425540138" target="_blank" rel="noopener">DOI: 10.1142/S0218001425540138</a><a class="pub-link" href="https://arxiv.org/abs/2402.18147" target="_blank" rel="noopener">arXiv:2402.18147</a><a class="pub-project" href="projects/lightweight-enhancement.html">Project: Lightweight enhancement →</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://www.worldscientific.com/doi/full/10.1142/S0218001425540138" target="_blank" rel="noopener">DOI: 10.1142/S0218001425540138</a><a class="pub-link" href="https://arxiv.org/abs/2402.18147" target="_blank" rel="noopener">arXiv:2402.18147</a><a class="pub-project" href="projects/cpga-net.html">Project: CPGA-Net →</a></div>
             </article>
-            <article class="pub fade-in">
-                <h3 class="pub-title">An Integrated Approach to Mask Wearing Classification and Crowd Counting in Public Spaces Using YOLOv5s and Deep SORT</h3>
-                <p class="pub-authors"><strong>Shyang-En Weng</strong>, Ying-Cheng Lin, Ming-Yao Liang, Shaou-Gang Miaou</p>
-                <p class="pub-venue">Journal of Internet Technology, vol. 26, no. 4, pp. 423-434 · Jul 2025</p>
-                <div class="pub-foot"><a class="pub-link" href="https://jit.ndhu.edu.tw/article/view/3181" target="_blank" rel="noopener">JIT article</a><a class="pub-link" href="https://drive.google.com/file/d/1aH6K4oJzWHm3O7tRLdsa136o_wgOWKWs/view?usp=sharing" target="_blank" rel="noopener">PDF</a><a class="pub-project" href="projects/mask-detection.html">Project: Mask detection →</a></div>
-            </article>
-            <article class="pub fade-in">
+            <article class="pub fade-in" data-pub-id="cpganet-plus-2024">
+                <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
                 <h3 class="pub-title">Rethinking Theoretical Illumination for Efficient Low-Light Image Enhancement</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Cheng-Yen Hsiao, Li-Wei Lu, Yu-Shen Huang, Tzu-Han Chen, Shaou-Gang Miaou, Ricky Christanto</p>
                 <p class="pub-venue">arXiv preprint · Sep 2024</p>
                 <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2409.05274" target="_blank" rel="noopener">arXiv:2409.05274</a><a class="pub-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">Code</a><a class="pub-project" href="projects/lightweight-enhancement.html">Project: Lightweight enhancement →</a></div>
             </article>
-            <article class="pub fade-in">
-                <h3 class="pub-title">Dynamic Illuminance Adjustment for Simultaneous Exposure Correction and Low-Light Image Enhancement</h3>
-                <p class="pub-authors"><strong>Shyang-En Weng</strong>, Chang-Pin Hsu, Cheng-Yen Hsiao, Ricky Christanto, Shaou-Gang Miaou</p>
-                <p class="pub-venue">Signal, Image and Video Processing · Sep 2024</p>
-                <div class="pub-foot"><a class="pub-link" href="https://doi.org/10.1007/s11760-024-03519-0" target="_blank" rel="noopener">DOI: 10.1007/s11760-024-03519-0</a><a class="pub-project" href="projects/dynamic-illuminance.html">Project: Dynamic Illuminance Adjustment →</a></div>
-            </article>
                 </div>
             </div>
         </section>
 
-        <section id="side-projects" class="section">
-            <div class="container">
-                <div class="section-head fade-in">
-                    <h2 class="section-title">Side projects</h2>
-                    <a href="https://github.com/Shyandram?tab=repositories" class="text-link" target="_blank" rel="noopener">More on GitHub</a>
-                </div>
-                <ul class="side-list">
-                    <li class="side-item fade-in">
-                        <div class="side-main">
-                            <h3><a href="https://conf-ddl.shyandram.dev/" target="_blank" rel="noopener">Conf DDL</a></h3>
-                            <p>Live countdowns to computer vision, ML, AI and NLP conference deadlines. Each countdown follows a paper from submission through rebuttal to the decision, with search, filters, a planner and calendar feeds.</p>
-                        </div>
-                        <div class="side-meta">
-                            <div class="chips"><span class="chip is-neutral">Web app</span><span class="chip is-neutral">JavaScript</span></div>
-                            <div class="side-links"><a class="text-link" href="https://conf-ddl.shyandram.dev/" target="_blank" rel="noopener">Live site</a><a class="text-link" href="https://github.com/Shyandram/Conf-DDL" target="_blank" rel="noopener">GitHub</a></div>
-                        </div>
-                    </li>
-                    <li class="side-item fade-in">
-                        <div class="side-main">
-                            <h3><a href="https://github.com/Shyandram/academic-paper-reviewer.skill" target="_blank" rel="noopener">Academic Paper Reviewer</a></h3>
-                            <p>A multi-perspective peer-review skill for Codex and Claude, tuned for computer vision and ML papers: five simulated reviewers, reproducible score aggregation and a prioritized revision roadmap.</p>
-                        </div>
-                        <div class="side-meta">
-                            <div class="chips"><span class="chip is-neutral">Agent skill</span><span class="chip is-neutral">Python</span></div>
-                            <div class="side-links"><a class="text-link" href="https://github.com/Shyandram/academic-paper-reviewer.skill" target="_blank" rel="noopener">GitHub</a></div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="awards" class="section">
-            <div class="container">
-                <h2 class="section-title fade-in">Honors &amp; Awards</h2>
-                <div class="timeline">
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Jun 2023</div>
-                <div class="timeline-body">
-                    <h3>Best Conference Papers Award</h3>
-                    <span class="timeline-sub">2023 IEEE International Symposium on Computer, Consumer and Control (IS3C2023)</span>
-                    <p lang="en">Paper: Reducing Computational Requirements of Image Dehazing Using Super-Resolution Networks</p>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Jun 2022</div>
-                <div class="timeline-body">
-                    <h3>CYCU Student Research Creativity Award</h3>
-                    <span class="timeline-sub">Project: Mask Wearing Detection Based on Deep Learning Networks</span>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">May 2022</div>
-                <div class="timeline-body">
-                    <h3>Certificate of Participation</h3>
-                    <span class="timeline-sub">Taiwan AI EXPO AI Junior Award 2023</span>
-                    <p lang="en">Project: AI Home Assistant – Interactive Stereoscopic Visual Virtual Voice Assistant</p>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">2021 - 2022</div>
-                <div class="timeline-body">
-                    <h3>Certificate of Excellence</h3>
-                    <span class="timeline-sub">Department of Electronic Engineering, CYCU</span>
-                    <p lang="zh-TW">書卷獎, Awarded for semesters 109-2 and 110-1.</p>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Dec 2021</div>
-                <div class="timeline-body">
-                    <h3>Silver Medal</h3>
-                    <span class="timeline-sub">Third AI &amp; Big Data Creative Competition, Chung Yuan Christian University</span>
-                    <p lang="en">Project: Deep Learning-Based System for Assessing Learning Effectiveness</p>
-                </div>
-            </div>
-            <div class="timeline-item fade-in">
-                <div class="timeline-date">Jan 2021</div>
-                <div class="timeline-body">
-                    <h3>Certificate of Participation</h3>
-                    <span class="timeline-sub">Full Custom IC Design Training Program</span>
-                    <p lang="en">Department of Electronic Engineering, Chung Yuan Christian University</p>
-                </div>
-            </div>
-                </div>
+        <section id="learning" class="section">
+            <div class="container learning-panel fade-in">
+                <p class="eyebrow">Learning &amp; education</p>
+                <h2>Pixels → Perception</h2>
+                <p>Explore learning resources on computer vision and machine learning.</p>
+                <a href="https://blog.shyandram.dev/zh-tw/" class="text-link" target="_blank" rel="noopener">Explore the learning platform</a>
             </div>
         </section>
 
@@ -420,7 +206,8 @@
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script src="script.js?v=d4591d95"></script>
+    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": null, "author": null, "works": {}}</script>
+    <script src="script.js?v=e67b21fc"></script>
 </body>
 
 </html>

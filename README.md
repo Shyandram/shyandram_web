@@ -12,7 +12,7 @@ The HTML pages are **generated** from a single content file, so edit the source,
 | Styles / behaviour | `style.css`, `script.js` |
 
 ```bash
-python3 tools/build.py   # regenerates index.html, research.html, 404.html, projects/*.html, sitemap.xml, robots.txt
+python3 tools/build.py   # regenerates index.html, about.html, research.html, 404.html, projects/*.html, sitemap.xml, robots.txt
 ```
 
 The build uses only the Python standard library. Asset URLs get a content hash (`style.css?v=…`), so there is
@@ -24,9 +24,19 @@ The font is self-hosted: Geist (`fonts/geist-latin.woff2`, latin subset, SIL Ope
 variants (`IMG_4067-800.webp`, `selfie-280/560.webp`, `icons/icon-48/180.png`) are generated assets; originals
 (`IMG_4067.JPEG`, `selfie.jpg`, `icons/icon.jpg`) are kept as sources.
 
-No ads or third-party fonts or scripts. Google Analytics (GA4, ID in `tools/build.py`) loads after the page
-has finished loading. Pages with publications also request citation counts from OpenAlex; counts appear for
-matching works when the service is available.
+No ads or third-party fonts. Google Analytics (GA4, ID in `tools/build.py`) loads after the page has finished loading.
+OpenAlex metrics are embedded from `data/openalex.json` at build time; visitors do not contact OpenAlex. The initial
+snapshot is empty, so counts are omitted until a successful refresh. To update from a network with API access:
+
+```bash
+python3 tools/update_openalex.py
+python3 tools/build.py
+```
+
+Optionally set `OPENALEX_API_KEY` in the environment running the update; do not commit the key. Review the generated
+snapshot and matched works before publishing. The refresh leaves an existing snapshot untouched on errors, matches
+only unique exact normalized titles, and records retrieval date rather than the source's last update date. There is
+no automatic scheduled refresh; repeat these commands on the desired cadence and publish the resulting changes.
 
 The ORCID iD icon (`images/icons/orcid.svg`) is ORCID's official, unmodified icon (from orcid.org); it is shown only to
 link to the owner's own ORCID record, per ORCID's iD display guidelines.

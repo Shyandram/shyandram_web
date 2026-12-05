@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google Analytics (GA4): queued now, library loaded after the page has finished loading -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-4WB2LLQP50');
+        window.addEventListener('load', function () {
+            var load = function () {
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4WB2LLQP50';
+                document.head.appendChild(s);
+            };
+            if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1);
+        });
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPGA-Net | Shyang-En Weng</title>
+    <meta name="description" content="CPGA-Net — Prior-driven lightweight low-light image enhancement using channel priors and gamma correction.">
+    <link rel="canonical" href="https://shyandram.dev/projects/cpga-net.html">
+    <meta name="theme-color" content="#121212">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CPGA-Net | Shyang-En Weng">
+    <meta property="og:description" content="CPGA-Net — Prior-driven lightweight low-light image enhancement using channel priors and gamma correction.">
+    <meta property="og:url" content="https://shyandram.dev/projects/cpga-net.html">
+    <meta property="og:image" content="https://shyandram.dev/images/Lightweight%20Image%20Enhancement/CPGAnet.webp">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
+    <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
+    <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="../style.css?v=dd2926f7">
+</head>
+
+<body class="">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Shyang-En Weng</a></div>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="site-menu">
+                <li><a href="../research.html" aria-current="page">Research</a></li>
+                <li><a href="../research.html#software">Software</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
+                <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <header class="page-head">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">CPGA-Net</span></nav>
+                <p class="eyebrow">2025 · Enhancement</p>
+                <h1>CPGA-Net</h1>
+                <p class="subtitle" lang="zh-TW">輕量化低光影像增強</p>
+                <p class="page-lead">Prior-driven lightweight low-light image enhancement using channel priors and gamma correction.</p>
+                <div class="chips"><span class="chip">Low-light enhancement</span><span class="chip">Lightweight models</span><span class="chip">IJPRAI 2025</span></div>
+                <div class="btn-row"><a href="https://www.worldscientific.com/doi/full/10.1142/S0218001425540138" class="btn" target="_blank" rel="noopener">Paper</a><a href="https://github.com/Shyandram/CPGA-Net-Pytorch" class="btn btn-outline" target="_blank" rel="noopener">Code</a></div>
+            </div>
+        </header>
+
+        <div class="container project-layout">
+            <article class="prose">
+                <section id="question">
+                    <h2>Research question</h2>
+<p>How can image priors support lightweight enhancement of low-light images?</p>
+                </section>
+                <section id="approach">
+                    <h2>Core idea</h2>
+                <figure class="figure">
+                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: CPGA-Net architecture">
+                        <img src="../images/Lightweight%20Image%20Enhancement/CPGAnet.webp" alt="CPGA-Net architecture" width="544" height="278" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption>CPGA-Net architecture</figcaption>
+                </figure>
+<p>CPGA-Net combines channel priors with learned gamma correction to enhance low-light images using a compact network. See the paper for the full method and evaluation.</p>
+                </section>
+                <section id="evidence">
+                    <h2>Evaluation and scope</h2>
+<p>The <a href="https://arxiv.org/html/2402.18147" target="_blank" rel="noopener">preprint</a> reports 0.025 million parameters for CPGA-Net and evaluates enhancement quality and computational efficiency. Runtime depends on the resolution, hardware and implementation; see the paper for the test conditions and full comparisons.</p>
+                </section>
+                <section id="publications">
+                    <h2>Related publications</h2>
+            <article class="pub" data-pub-id="ijprai-2025">
+                <div class="pub-tags"><span class="chip is-neutral">Journal</span></div>
+                <h3 class="pub-title">A lightweight low-light image enhancement network via channel prior and gamma correction</h3>
+                <p class="pub-authors"><strong>Shyang-En Weng</strong>, Shaou-Gang Miaou, Ricky Christanto</p>
+                <p class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence (IJPRAI), vol. 39, no. 12 · 2025</p>
+                <div class="pub-foot"><a class="pub-link" href="https://www.worldscientific.com/doi/full/10.1142/S0218001425540138" target="_blank" rel="noopener">DOI: 10.1142/S0218001425540138</a><a class="pub-link" href="https://arxiv.org/abs/2402.18147" target="_blank" rel="noopener">arXiv:2402.18147</a></div>
+            </article>
+                </section>
+                <nav class="pager" aria-label="More projects"></nav>
+            </article>
+
+            <aside class="project-aside">
+                <div class="aside-block">
+                    <h2>At a glance</h2>
+                    <dl class="facts"><dt>Publication</dt><dd>IJPRAI, 2025</dd><dt>Model</dt><dd>CPGA-Net</dd></dl>
+                </div>
+                <div class="aside-block toc-block">
+                    <h2>On this page</h2>
+                    <nav class="toc" aria-label="On this page" data-spy>
+                        <a href="#question">Research question</a>
+                        <a href="#approach">Core idea</a>
+                        <a href="#evidence">Evaluation and scope</a>
+                        <a href="#publications">Related publications</a>
+                    </nav>
+                </div>
+                <div class="aside-block">
+                    <h2>Keywords</h2>
+                    <div class="chips"><span class="chip is-neutral">Low-light enhancement</span><span class="chip is-neutral">Channel prior</span><span class="chip is-neutral">Gamma correction</span></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
+        <div class="lightbox-inner"><img src="" alt=""></div>
+    </dialog>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="mailto:shyangen104@gmail.com" title="Email"><img src="../images/icons/email_white_44dp.png" alt="Email" class="social-icon" width="18" height="18" loading="lazy"></a>
+                <a href="https://github.com/Shyandram" target="_blank" rel="noopener" title="GitHub"><img src="../images/icons/github_white_44dp.png" alt="GitHub" class="social-icon" width="18" height="18" loading="lazy"></a>
+                <a href="https://www.linkedin.com/in/Shyandram/" target="_blank" rel="noopener" title="LinkedIn"><img src="../images/icons/linkedin_white_44dp.png" alt="LinkedIn" class="social-icon" width="18" height="18" loading="lazy"></a>
+                <a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener" title="Blog"><img src="../images/icons/blog_white.svg" alt="Blog" class="social-icon" width="18" height="18" loading="lazy"></a>
+                <a href="https://medium.com/@shyangen104" target="_blank" rel="noopener" title="Medium"><img src="../images/icons/medium_white_44dp.png" alt="Medium" class="social-icon" width="18" height="18" loading="lazy"></a>
+                <a href="https://scholar.google.com/citations?user=DBBIjHsAAAAJ" target="_blank" rel="noopener" title="Google Scholar"><img src="../images/icons/google_scholar_icon.png" alt="Google Scholar" class="social-icon is-color" width="18" height="18" loading="lazy"></a>
+                <a href="https://orcid.org/0000-0002-4663-7846" target="_blank" rel="noopener" title="ORCID"><img src="../images/icons/orcid.svg" alt="ORCID" class="social-icon is-color" width="18" height="18" loading="lazy"></a>
+            </div>
+            <p class="footer-text">&copy; 2026 Shyang-En Weng. All rights reserved.</p>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6" />
+        </svg>
+    </button>
+    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": null, "author": null, "works": {}}</script>
+    <script src="../script.js?v=e67b21fc"></script>
+</body>
+
+</html>

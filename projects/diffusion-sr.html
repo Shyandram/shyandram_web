@@ -34,7 +34,7 @@
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="../style.css?v=8573dade">
+    <link rel="stylesheet" href="../style.css?v=dd2926f7">
 </head>
 
 <body class="">
@@ -45,14 +45,10 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
-                <li><a href="../index.html#about">About</a></li>
-                <li><a href="../index.html#education">Education</a></li>
-                <li><a href="../index.html#experience">Experience</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
-                <li><a href="../research.html#publications">Publications</a></li>
-                <li><a href="../index.html#awards">Awards</a></li>
-                <li><a href="../index.html#contact">Contact</a></li>
-                <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Blog ↗</a></li>
+                <li><a href="../research.html#software">Software</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
             </nav>
@@ -65,6 +61,7 @@
                 <p class="eyebrow">2025-2026 · Restoration & SR</p>
                 <h1>Diffusion-based Real-World Super-Resolution</h1>
                 <p class="subtitle" lang="zh-TW">基於擴散模型的真實世界超解析度</p>
+                <p class="page-lead">Adapting pretrained diffusion models to real-world super-resolution with degradation-aware representations and one-step restoration.</p>
                 <div class="chips"><span class="chip">Diffusion Models</span><span class="chip">Super-Resolution</span><span class="chip">Degradation Representation</span><span class="chip">arXiv 2025-2026</span></div>
                 <div class="btn-row"><a href="https://arxiv.org/abs/2604.24136" class="btn" target="_blank" rel="noopener">arXiv:2604.24136</a><a href="https://arxiv.org/abs/2512.10340" class="btn btn-outline" target="_blank" rel="noopener">arXiv:2512.10340</a></div>
             </div>
@@ -82,16 +79,10 @@ model should restore it.</p>
                 </section>
                 <section id="ordinal-degradation">
                     <h2>Ordinal degradation representations</h2>
-<p>The first paper, <em>Learning Ordinal Degradation Representations with Textual Priors for Diffusion-Based
-Blind Image Super-Resolution</em> (<a href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">arXiv:2512.10340</a>),
-was first released as <strong>ZePHiR</strong>: zero-shot adaptation of Stable Diffusion through a plug-in
-hierarchical degradation representation.</p>
-<ul>
-<li><strong>Decoupled degradation</strong>: an <strong>HD-CLIP</strong> component separates degradation
-<em>type</em> from degradation <em>intensity</em> using composition-based ordinal text embeddings.</li>
-<li><strong>Plug-in design</strong>: the representation is attached to a pretrained diffusion model rather than
-training a restoration network from scratch.</li>
-</ul>
+<p><em>Learning Ordinal Degradation Representations with Textual Priors for Diffusion-Based
+Blind Image Super-Resolution</em> (<a href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">arXiv:2512.10340</a>)
+studies continuous representations of degradation severity using textual priors. The authors apply the
+learned representation to blind super-resolution; see the preprint for the method and evaluation.</p>
                 </section>
                 <section id="one-step">
                     <h2>One-step diffusion with manifold inversion</h2>
@@ -102,6 +93,7 @@ runs into a perception-distortion trade-off: common one-step methods turn the ge
 deterministic mapping and lose its stochastic nature, while methods that bring randomness back by shifting
 timesteps or adding noise only control one side, so restoration and generation agree at a few preset timesteps
 and drift apart once steered.</p>
+<p>Read the <a href="idas-sr.html">IDaS-SR project page</a> for the research question and preprint.</p>
 <p>The proposed <strong>IDaS-SR</strong> (Inversion and Degradation-aware Sampling for Real-ISR) is a one-step
 framework with two parts:</p>
 <ul>
@@ -114,14 +106,14 @@ fidelity-realism trade-off at inference.</li>
                 </section>
                 <section id="publications">
                     <h2>Related publications</h2>
-            <article class="pub">
+            <article class="pub" data-pub-id="osdiff-2026">
                 <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
                 <h3 class="pub-title">Bridging Restoration and Generation in One-step Diffusion for Real-World Image Super-Resolution</h3>
-                <p class="pub-authors"><strong>Shyang-En Weng</strong>, Yi-Cheng Liao, Yu-Syuan Xu, Wei-Chen Chiu, Ching-Chun Huang</p>
+                <p class="pub-authors"><strong>Shyang-En Weng</strong>, Yi-Cheng Liao, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang</p>
                 <p class="pub-venue">arXiv preprint · Apr 2026</p>
                 <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2604.24136" target="_blank" rel="noopener">arXiv:2604.24136</a></div>
             </article>
-            <article class="pub">
+            <article class="pub" data-pub-id="zephir-2025">
                 <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
                 <h3 class="pub-title">Learning Ordinal Degradation Representations with Textual Priors for Diffusion-Based Blind Image Super-Resolution</h3>
                 <p class="pub-authors">Yi-Cheng Liao, <strong>Shyang-En Weng</strong>, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang</p>
@@ -177,7 +169,8 @@ fidelity-realism trade-off at inference.</li>
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script src="../script.js?v=d4591d95"></script>
+    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": null, "author": null, "works": {}}</script>
+    <script src="../script.js?v=e67b21fc"></script>
 </body>
 
 </html>

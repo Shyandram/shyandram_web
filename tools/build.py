@@ -60,13 +60,15 @@ def asset_version(name):
 COLOR_ICONS = {"orcid.svg", "google_scholar_icon.png"}
 CSS_V, JS_V = asset_version("style.css"), asset_version("script.js")
 PROJECTS = {p["slug"]: p for p in C.PROJECTS}
+with open(os.path.join(ROOT, "data", "openalex.json"), encoding="utf-8") as f:
+    OPENALEX = json.load(f)
 CATEGORY_LABEL = dict(C.CATEGORIES)
 
 
 # ---------------------------------------------------------------------------
 # Shared pieces
 # ---------------------------------------------------------------------------
-def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_class="", prefix=None):
+def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_class="", prefix=None, og_image=None):
     """Wrap `body` in the shared document shell. `depth` is how many folders deep the page lives."""
     p = prefix if prefix is not None else "../" * depth
     url = C.SITE_URL + path
@@ -100,7 +102,7 @@ def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_c
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{esc(desc)}">
     <meta property="og:url" content="{url}">
-    <meta property="og:image" content="{C.SITE_URL}images/selfie.jpg">
+    <meta property="og:image" content="{C.SITE_URL}{q(og_image or 'images/selfie.jpg')}">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="{p}images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="{p}images/icons/icon-180.png">
@@ -120,6 +122,7 @@ def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_c
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
+    <script id="openalex-data" type="application/json">{json.dumps(OPENALEX, ensure_ascii=True).replace("<", "\\u003c")}</script>
     <script src="{p}script.js?v={JS_V}"></script>
 </body>
 
@@ -130,19 +133,15 @@ def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_c
 def nav(p, active):
     home = "" if active == "home" else p + "index.html"
     items = [
-        ("about", "About", f"{home}#about"),
-        ("education", "Education", f"{home}#education"),
-        ("experience", "Experience", f"{home}#experience"),
         ("research", "Research", "#research" if active == "home" else f"{p}research.html"),
-        ("publications", "Publications", f"{p}research.html#publications"),
-        ("awards", "Awards", f"{home}#awards"),
-        ("contact", "Contact", f"{home}#contact"),
+        ("software", "Software", f"{p}research.html#software"),
+        ("about", "About", f"{p}about.html"),
     ]
     links = []
     for key, label, href in items:
         cur = ' aria-current="page"' if key == active else ""
         links.append(f'                <li><a href="{href}"{cur}>{label}</a></li>')
-    links.append(f'                <li><a href="{C.BLOG}" target="_blank" rel="noopener">Blog ↗</a></li>')
+    links.append(f'                <li><a href="{C.BLOG}" target="_blank" rel="noopener">Learning ↗</a></li>')
     links.append(f'                <li><a class="btn btn-outline" href="{C.CV_URL}" target="_blank" rel="noopener">CV</a></li>')
     return f"""    <header class="site-nav">
         <div class="container">
@@ -198,9 +197,11 @@ def pub_html(pub, depth, *, show_type=True, show_project=True, attrs=""):
     proj = ""
     if show_project and pub.get("project"):
         pr = PROJECTS[pub["project"]]
-        href = f"{p}projects/{pr['slug']}.html" if depth == 0 else f"{pr['slug']}.html"
-        proj = f'<a class="pub-project" href="{href}">Project: {pr["short"]} →</a>'
-    return f"""            <article class="pub"{attrs}>{tag_row}
+        slug = pub.get("project_page", pr["slug"])
+        href = f"{p}projects/{slug}.html" if depth == 0 else f"{slug}.html"
+        label = {"cpga-net": "CPGA-Net", "idas-sr": "IDaS-SR"}.get(slug, pr["short"])
+        proj = f'<a class="pub-project" href="{href}">Project: {esc(label)} →</a>'
+    return f"""            <article class="pub" data-pub-id="{esc(pub["id"])}"{attrs}>{tag_row}
                 <h3 class="pub-title">{esc(pub["title"])}</h3>
                 <p class="pub-authors">{authors_html(pub["authors"])}</p>
                 <p class="pub-venue">{esc(pub["venue"])} · {esc(pub["date"])}</p>
@@ -242,7 +243,7 @@ def tl_item(date_txt, inner):
 # ---------------------------------------------------------------------------
 # Home page
 # ---------------------------------------------------------------------------
-def build_home():
+def build_home(*, about_page=False):
     edu = []
     for e in C.EDUCATION:
         lines = [f"<p>{esc(l)}</p>" for l in e["lines"]]
@@ -280,19 +281,8 @@ def build_home():
         f"                <li><span>{n}</span><strong>{t}</strong><p>{d}</p></li>" for n, t, d in C.FOCUS)
     n_featured = sum(1 for pr in C.PROJECTS if pr["featured"])
     featured = "\n".join(card_html(pr, 0) for pr in C.PROJECTS if pr["featured"])
-    selected = "\n".join(pub_html(pb, 0, show_type=False) .replace('class="pub"', 'class="pub fade-in"', 1)
+    selected = "\n".join(pub_html(pb, 0).replace('class="pub"', 'class="pub fade-in"', 1)
                          for pb in C.PUBLICATIONS if pb["selected"])
-    side_items = "\n".join(
-        f"""                    <li class="side-item fade-in">
-                        <div class="side-main">
-                            <h3><a href="{esc(sp['url'])}" target="_blank" rel="noopener">{esc(sp['name'])}</a></h3>
-                            <p>{esc(sp['summary'])}</p>
-                        </div>
-                        <div class="side-meta">
-                            <div class="chips">{"".join(f'<span class="chip is-neutral">{esc(t)}</span>' for t in sp['tags'])}</div>
-                            <div class="side-links">{"".join(f'<a class="text-link" href="{esc(u)}" target="_blank" rel="noopener">{esc(l)}</a>' for l, u in sp['links'])}</div>
-                        </div>
-                    </li>""" for sp in C.SIDE_PROJECTS)
     contacts = [
         ("mailto:" + C.EMAIL, "email_white_44dp.png", "Email", C.EMAIL, ""),
         (C.LINKEDIN, "linkedin_white_44dp.png", "LinkedIn", "Shyandram", ' target="_blank" rel="noopener"'),
@@ -320,18 +310,48 @@ def build_home():
                 <div class="hero-text fade-in">
                     <p class="eyebrow">PhD candidate · Computer vision · Taiwan</p>
                     <h1>{C.NAME}</h1>
-                    <p class="hero-lead"><span lang="zh-TW">{C.NAME_ZH}</span> (Shyang) — I build practical vision systems for images that are difficult to see, understand, or use.</p>
+                    <p class="hero-lead"><span lang="zh-TW">{C.NAME_ZH}</span> (Shyang) — Efficient vision. Faithful restoration.</p>
+                    <p class="hero-note">I study how image priors, learned representations, and efficient models can help restore degraded images.</p>
                     <div class="btn-row">
                         <a href="#research" class="btn btn-outline">Explore the work</a>
                         <a href="#contact" class="btn">Get in touch</a>
                     </div>
-                    <p class="hero-note">Image restoration · Low-light enhancement · Object detection</p>
+                    <p class="hero-note">Image restoration · Low-light enhancement · Super-resolution</p>
                 </div>
                 <div class="hero-photo fade-in">
                     <img src="images/selfie-560.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 860px) 112px, 280px" alt="Portrait of {C.NAME}" class="profile-pic" width="560" height="560" fetchpriority="high" decoding="async">
                 </div>
             </div>
         </header>
+
+        <section id="research" class="section">
+            <div class="container">
+                <div class="section-head fade-in">
+                    <h2 class="section-title">Featured research</h2>
+                    <div class="section-actions">
+                        <a href="research.html#publications" class="btn btn-outline">All publications</a>
+                        <a href="{C.SCHOLAR}" class="text-link" target="_blank" rel="noopener">Google Scholar</a>
+                    </div>
+                </div>
+                <div class="card-grid is-compact{' is-3' if n_featured == 3 else ''}">
+{featured}
+                </div>
+
+                <div class="subsection-head is-tight fade-in" id="publications"><p class="eyebrow">Selected writing</p><h3>Publications</h3></div>
+                <div class="pub-grid is-compact">
+{selected}
+                </div>
+            </div>
+        </section>
+
+        <section id="learning" class="section">
+            <div class="container learning-panel fade-in">
+                <p class="eyebrow">Learning &amp; education</p>
+                <h2>Pixels → Perception</h2>
+                <p>Explore learning resources on computer vision and machine learning.</p>
+                <a href="{C.BLOG}" class="text-link" target="_blank" rel="noopener">Explore the learning platform</a>
+            </div>
+        </section>
 
         <section id="about" class="section">
             <div class="container">
@@ -363,38 +383,6 @@ def build_home():
             </div>
         </section>
 
-        <section id="research" class="section">
-            <div class="container">
-                <div class="section-head fade-in">
-                    <h2 class="section-title">Research highlights</h2>
-                    <div class="section-actions">
-                        <a href="research.html#publications" class="btn btn-outline">All publications</a>
-                        <a href="{C.SCHOLAR}" class="text-link" target="_blank" rel="noopener">Google Scholar</a>
-                    </div>
-                </div>
-                <div class="card-grid is-compact{' is-3' if n_featured == 3 else ''}">
-{featured}
-                </div>
-
-                <div class="subsection-head is-tight fade-in" id="publications"><p class="eyebrow">Selected writing</p><h3>Publications</h3></div>
-                <div class="pub-grid is-compact">
-{selected}
-                </div>
-            </div>
-        </section>
-
-        <section id="side-projects" class="section">
-            <div class="container">
-                <div class="section-head fade-in">
-                    <h2 class="section-title">Side projects</h2>
-                    <a href="{C.GITHUB}?tab=repositories" class="text-link" target="_blank" rel="noopener">More on GitHub</a>
-                </div>
-                <ul class="side-list">
-{side_items}
-                </ul>
-            </div>
-        </section>
-
         <section id="awards" class="section">
             <div class="container">
                 <h2 class="section-title fade-in">Honors &amp; Awards</h2>
@@ -417,6 +405,32 @@ def build_home():
             </div>
         </section>
     </main>"""
+    # Keep the long-form CV on its own page while retaining the old home anchors.
+    about_start = body.index('        <section id="about"')
+    contact_start = body.index('        <section id="contact"', about_start)
+    biography = body[about_start:contact_start]
+    if about_page:
+        about_body = f'''    <main id="main">
+        <header class="page-head"><div class="container"><p class="eyebrow">About</p>
+            <h1>Background &amp; experience</h1><p class="page-lead">Education, research experience, and academic service.</p>
+            <div class="btn-row"><a class="btn btn-outline" href="#education">Education</a><a class="btn btn-outline" href="#experience">Experience</a><a class="btn btn-outline" href="#awards">Awards</a><a class="btn btn-outline" href="{C.CV_URL}" target="_blank" rel="noopener">Curriculum vitae</a></div>
+        </div></header>
+{biography}
+    </main>'''
+        return page(title=f"About | {C.NAME}", desc=f"Background and experience of {C.NAME}.",
+                    path="about.html", depth=0, body=about_body, nav_active="about")
+    about_summary = f'''        <section id="about" class="section"><div class="container">
+            <h2 class="section-title">About</h2><p class="about-copy">{esc(C.ABOUT)}</p>
+            <div class="about-more section-actions">
+                <a id="education" class="text-link internal" href="about.html#education">Education</a>
+                <a id="experience" class="text-link internal" href="about.html#experience">Experience</a>
+                <a id="awards" class="text-link internal" href="about.html#awards">Awards</a>
+            </div>
+        </div></section>
+
+'''
+    research_start = body.index('        <section id="research"')
+    body = body[:research_start] + about_summary + body[research_start:about_start] + body[contact_start:]
     return page(
         title=f"{C.NAME} | Computer Vision Researcher", desc="Personal website of Shyang-En Weng, Computer Vision and Deep Learning Researcher.",
         path="", depth=0, body=body, nav_active="home",
@@ -452,6 +466,12 @@ def build_research():
 
     review_chips = "".join(
         f'<span class="chip is-neutral">{esc(j)}</span>' for j, _y, _n in C.REVIEWING)
+    software_tools = "\n".join(
+        f'<li class="side-item"><div class="side-main"><h3>{esc(sp["name"])}</h3>'
+        f'<p>{esc(sp["summary"])}</p></div><div class="side-links">'
+        + "".join(f'<a class="text-link" href="{esc(url)}" target="_blank" rel="noopener">{esc(label)}</a>'
+                  for label, url in sp["links"])
+        + '</div></li>' for sp in C.SIDE_PROJECTS)
     body = f"""    <main id="main">
         <header class="page-head">
             <div class="container">
@@ -460,13 +480,23 @@ def build_research():
                 <p class="page-lead">Image restoration, low-light enhancement, super-resolution and object detection — from lightweight models for edge devices to diffusion-based restoration.</p>
                 <div class="btn-row">
                     <a href="{C.SCHOLAR}" class="btn" target="_blank" rel="noopener">Google Scholar</a>
+                    <a href="https://openalex.org/authors/A5113014816" class="btn btn-outline" target="_blank" rel="noopener">OpenAlex</a>
                     <a href="{C.ORCID}" class="btn btn-outline" target="_blank" rel="noopener">ORCID</a>
                     <a href="{C.GITHUB}" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
                 </div>
                 <div class="stat-row">
                     <div class="stat"><strong>{n_proj}</strong><span>Projects</span></div>
-                    <div class="stat"><strong>{n_pub}</strong><span>Publications &amp; preprints</span></div>
+                    <div class="stat"><strong>{n_pub}</strong><span>Works listed on this site</span></div>
                     <div class="stat"><strong>{n_awards}</strong><span>Award-winning projects</span></div>
+                </div>
+                <div class="research-metrics" id="research-metrics" hidden aria-live="polite">
+                    <p class="eyebrow">Research profile · OpenAlex</p>
+                    <div class="stat-row">
+                        <div class="stat"><strong data-metric="h-index"></strong><span>h-index</span></div>
+                        <div class="stat"><strong data-metric="citations"></strong><span>Citations</span></div>
+                        <div class="stat"><strong data-metric="works"></strong><span>Indexed works</span></div>
+                    </div>
+                    <p class="muted">OpenAlex data, retrieved <time data-metric-date></time>. <a href="https://openalex.org/authors/A5113014816" target="_blank" rel="noopener">View profile ↗</a></p>
                 </div>
                 <div class="callout">
                     <div>
@@ -484,11 +514,25 @@ def build_research():
         <div class="toolbar">
             <div class="container">
                 <nav class="tabs" aria-label="Sections" data-spy>
+                    <a href="#directions">Directions</a>
                     <a href="#projects">Projects</a>
                     <a href="#publications">Publications</a>
+                    <a href="#software">Software</a>
                 </nav>
             </div>
         </div>
+
+        <section id="directions" class="section">
+            <div class="container">
+                <p class="eyebrow">Research directions</p>
+                <h2 class="section-title">From priors to restoration</h2>
+                <ul class="focus-list">{"".join(f'<li><span>{n}</span><strong>{t}</strong><p>{d}</p></li>' for n, t, d in C.FOCUS)}</ul>
+                <div class="research-path">
+                    <p class="eyebrow">Research evolution</p>
+                    <p>From efficient dehazing and prior-driven illumination enhancement to learned degradation representations and one-step diffusion for super-resolution, these projects explore how priors and computation shape image restoration.</p>
+                </div>
+            </div>
+        </section>
 
         <section id="projects" class="section">
             <div class="container">
@@ -519,6 +563,21 @@ def build_research():
                 </div>
             </div>
         </section>
+        <section id="software" class="section">
+            <div class="container">
+                <div class="section-head"><div><p class="eyebrow">Open source</p><h2 class="section-title">Software</h2></div></div>
+                <p class="software-intro">Research code and tools already featured on this site. See each repository for its documentation and availability.</p>
+                <h3 class="software-heading">Research models</h3>
+                <ul class="side-list software-list">
+                    <li class="side-item"><div class="side-main"><h3>CPGA-Net &amp; CPGA-Net+</h3><p>Research models for lightweight low-light image enhancement.</p></div><div class="side-links"><a class="text-link" href="https://github.com/Shyandram/CPGA-Net-Pytorch" target="_blank" rel="noopener">CPGA-Net</a><a class="text-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">CPGA-Net+</a><a class="text-link internal" href="projects/lightweight-enhancement.html">Research</a></div></li>
+                    <li class="side-item"><div class="side-main"><h3>CPGA-DIA</h3><p>Research code for dynamic illuminance adjustment.</p></div><div class="side-links"><a class="text-link" href="https://github.com/Shyandram/CPGA-DIA" target="_blank" rel="noopener">GitHub</a><a class="text-link internal" href="projects/dynamic-illuminance.html">Research</a></div></li>
+                </ul>
+                <h3 class="software-heading">Tools</h3>
+                <ul class="side-list software-list">{software_tools}</ul>
+                <h3 class="software-heading">Deployment examples</h3>
+                <p class="software-intro">Deployment examples are linked from the <a class="text-link internal" href="projects/lightweight-enhancement.html#edge-ai">lightweight enhancement project</a>.</p>
+            </div>
+        </section>
     </main>"""
     return page(
         title=f"Research & Publications | {C.NAME}".replace("&", "&amp;"),
@@ -540,8 +599,8 @@ def figure_html(src, alt):
 
 
 def build_project(i, pr):
-    prev_pr = C.PROJECTS[i - 1] if i > 0 else None
-    next_pr = C.PROJECTS[i + 1] if i < len(C.PROJECTS) - 1 else None
+    prev_pr = C.PROJECTS[i - 1] if i is not None and i > 0 else None
+    next_pr = C.PROJECTS[i + 1] if i is not None and i < len(C.PROJECTS) - 1 else None
 
     sections = []
     for s in pr["sections"]:
@@ -552,7 +611,7 @@ def build_project(i, pr):
                     <h2>{s["title"]}</h2>
 {figs}{s["html"].strip()}
                 </section>""")
-    pubs = [pb for pb in C.PUBLICATIONS if pb.get("project") == pr["slug"]]
+    pubs = [pb for pb in C.PUBLICATIONS if pb.get("project") == pr["slug"] or pb["id"] in pr.get("publication_ids", [])]
     if pubs:
         pub_items = "\n".join(pub_html(pb, 1, show_project=False) for pb in pubs)
         sections.append(f"""                <section id="publications">
@@ -585,6 +644,7 @@ def build_project(i, pr):
                 <p class="eyebrow">{pr["year"]} · {CATEGORY_LABEL[pr["category"]]}{award}</p>
                 <h1>{pr["title"]}</h1>
                 <p class="subtitle" lang="zh-TW">{pr["title_zh"]}</p>
+                <p class="page-lead">{esc(pr["summary"])}</p>
                 <div class="chips">{chips}</div>{btn_row}
             </div>
         </header>
@@ -621,7 +681,8 @@ def build_project(i, pr):
     return page(
         title=f"{pr['title']} | {C.NAME}",
         desc=f"{plain_title} — {pr['summary']}",
-        path=f"projects/{pr['slug']}.html", depth=1, body=body, nav_active="research")
+        path=f"projects/{pr['slug']}.html", depth=1, body=body, nav_active="research",
+        og_image=pr.get("thumb") if pr.get("thumb", "").lower().endswith((".png", ".jpg", ".jpeg", ".webp")) else None)
 
 
 # ---------------------------------------------------------------------------
@@ -651,11 +712,14 @@ def write(rel, text):
 
 def main():
     write("index.html", build_home())
+    write("about.html", build_home(about_page=True))
     write("research.html", build_research())
     write("404.html", build_404())
     for i, pr in enumerate(C.PROJECTS):
         write(f"projects/{pr['slug']}.html", build_project(i, pr))
-    urls = [""] + ["research.html"] + [f"projects/{p['slug']}.html" for p in C.PROJECTS]
+    for pr in (C.CPGA_PROJECT, C.IDAS_PROJECT):
+        write(f"projects/{pr['slug']}.html", build_project(None, pr))
+    urls = [""] + ["research.html", "about.html", "projects/cpga-net.html", "projects/idas-sr.html"] + [f"projects/{p['slug']}.html" for p in C.PROJECTS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{C.SITE_URL}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {C.SITE_URL}sitemap.xml\n")
