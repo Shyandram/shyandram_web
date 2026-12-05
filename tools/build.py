@@ -490,15 +490,18 @@ def build_research():
                     <div class="stat"><strong>{n_pub}</strong><span>Works listed on this site</span></div>
                     <div class="stat"><strong>{n_awards}</strong><span>Award-winning projects</span></div>
                 </div>
-                <div class="research-metrics" id="research-metrics" hidden aria-live="polite">
-                    <p class="eyebrow">Research profile · OpenAlex</p>
-                    <div class="stat-row">
-                        <div class="stat"><strong data-metric="h-index"></strong><span>h-index</span></div>
-                        <div class="stat"><strong data-metric="citations"></strong><span>Citations</span></div>
-                        <div class="stat"><strong data-metric="works"></strong><span>Indexed works</span></div>
+                <section class="research-metrics" id="research-metrics" hidden aria-labelledby="metrics-title">
+                    <div class="metrics-head">
+                        <div><p class="eyebrow">Author metrics</p><h2 id="metrics-title">Research profile</h2></div>
+                        <a class="metrics-source" href="https://openalex.org/authors/A5113014816" target="_blank" rel="noopener">OpenAlex ↗</a>
                     </div>
-                    <p class="muted">OpenAlex data, retrieved <time data-metric-date></time>. <a href="https://openalex.org/authors/A5113014816" target="_blank" rel="noopener">View profile ↗</a></p>
-                </div>
+                    <dl class="metrics-grid">
+                        <div class="metric-card"><dt>h-index</dt><dd data-metric="h-index"></dd></div>
+                        <div class="metric-card"><dt>Citations</dt><dd data-metric="citations"></dd></div>
+                        <div class="metric-card"><dt>Indexed works</dt><dd data-metric="works"></dd></div>
+                    </dl>
+                    <p class="metrics-date">OpenAlex snapshot · retrieved <time data-metric-date></time> (UTC)</p>
+                </section>
                 <div class="callout">
                     <div>
                         <p class="eyebrow">Currently</p>

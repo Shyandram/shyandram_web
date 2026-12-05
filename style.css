@@ -393,10 +393,17 @@ main { display: block; }
 .learning-panel { border-top: 1px solid var(--line-strong); padding-top: 2rem; }
 .learning-panel h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: .5rem 0; }
 .learning-panel p:not(.eyebrow), .software-intro { color: var(--muted); margin: .8rem 0; }
-.research-metrics { border-top: 1px solid var(--line-strong); margin-top: 2rem; padding-top: 1.5rem; }
-.research-metrics .stat-row { margin-top: 1rem; }
-.research-metrics p.muted { font-size: .8rem; }
-.research-metrics a:hover { color: var(--accent); }
+.research-metrics { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); margin-top: 2rem; max-width: 680px; padding: clamp(1rem, 3vw, 1.5rem); }
+.metrics-head { align-items: flex-start; display: flex; gap: 1rem; justify-content: space-between; }
+.metrics-head h2 { font-size: 1.15rem; letter-spacing: -.02em; margin-top: .35rem; }
+.metrics-source { color: var(--muted); font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.metrics-source:hover { color: var(--accent); }
+.metrics-grid { display: grid; gap: .5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.2rem; }
+.metric-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; padding: .8rem; }
+.metric-card dt { color: var(--muted); font-size: .75rem; line-height: 1.35; }
+.metric-card dd { color: var(--text); font-size: clamp(1.35rem, 3vw, 1.75rem); font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; margin: .45rem 0 0; overflow-wrap: anywhere; }
+.metrics-date { color: var(--faint); font-size: .75rem; margin-top: 1rem; }
+@media (max-width: 380px) { .metric-card { padding: .65rem .5rem; } .metric-card dt { font-size: .68rem; } }
 .software-list { margin-top: 1.5rem; }
 .research-path { border-left: 2px solid var(--accent); margin-top: 3rem; padding-left: 1.25rem; }
 .research-path p + p { color: var(--muted); margin-top: .6rem; }
