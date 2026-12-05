@@ -394,3 +394,4 @@ main { display: block; }
 .about-more { margin-top: 1.5rem; }
 
 .software-heading { margin-top: 2rem; font-size: 1.15rem; }
+.citation { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--muted); font-size: .82rem; max-width: 100%; overflow-x: auto; padding: 1rem; white-space: pre; }

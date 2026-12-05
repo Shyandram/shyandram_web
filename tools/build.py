@@ -618,8 +618,12 @@ def build_project(i, pr):
                     <h2>Related publications</h2>
 {pub_items}
                 </section>""")
+    if pr.get("bibtex"):
+        sections.append(f'''                <section id="citation"><h2>Citation</h2>
+                    <pre class="citation"><code>{esc(pr["bibtex"])}</code></pre>
+                </section>''')
 
-    toc_items = [(s["id"], s["title"]) for s in pr["sections"]] + ([("publications", "Related publications")] if pubs else [])
+    toc_items = [(s["id"], s["title"]) for s in pr["sections"]] + ([("publications", "Related publications")] if pubs else []) + ([("citation", "Citation")] if pr.get("bibtex") else [])
     toc = "\n".join(f'                        <a href="#{i}">{t}</a>' for i, t in toc_items)
 
     facts = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in pr["facts"])

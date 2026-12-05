@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the checked-in OpenAlex snapshot; existing data survives any failed refresh."""
+"""Create an OpenAlex snapshot candidate for manual review."""
 import json
 import os
 from pathlib import Path
@@ -15,7 +15,7 @@ import content
 
 AUTHOR = 'A5113014816'
 API = 'https://api.openalex.org/'
-OUTPUT = Path(__file__).resolve().parent.parent / 'data' / 'openalex.json'
+OUTPUT = Path(__file__).resolve().parent.parent / 'data' / 'openalex.candidate.json'
 
 def get(path, params=None):
     params = dict(params or {})
@@ -76,11 +76,11 @@ def main():
         json.dump(snapshot, f, ensure_ascii=False, indent=2)
         f.write('\n')
     temp.replace(OUTPUT)
-    print(f'Updated {OUTPUT}: {len(matches)} works matched; review before publishing.')
+    print(f'Wrote {OUTPUT}: {len(matches)} works matched; review before replacing the published snapshot.')
 
 if __name__ == '__main__':
     try:
         main()
     except Exception as exc:
-        print(f'OpenAlex refresh failed; existing snapshot unchanged: {exc}', file=sys.stderr)
+        print(f'OpenAlex refresh failed; published snapshot unchanged: {exc}', file=sys.stderr)
         sys.exit(1)
