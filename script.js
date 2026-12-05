@@ -3,6 +3,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+    // OpenAlex counts are optional: keep the publication list usable if its API is unavailable.
+    const publications = $$('.pub').filter(pub => $('.pub-title', pub) && $('.pub-foot', pub));
+    if (publications.length) {
+        const normalizeTitle = title => title.toLowerCase().normalize('NFKD')
+            .replace(/[^a-z0-9]+/g, ' ').trim();
+        fetch('https://api.openalex.org/works?filter=authorships.author.id:A5113014816&per-page=100&select=id,title,cited_by_count')
+            .then(response => {
+                if (!response.ok) throw new Error('OpenAlex unavailable');
+                return response.json();
+            })
+            .then(data => {
+                const works = new Map();
+                (data.results || []).forEach(work => {
+                    if (!work.title || !Number.isInteger(work.cited_by_count)) return;
+                    const title = normalizeTitle(work.title);
+                    // Ambiguous titles are not safe to match.
+                    works.set(title, works.has(title) ? null : work);
+                });
+                publications.forEach(pub => {
+                    const work = works.get(normalizeTitle($('.pub-title', pub).textContent));
+                    if (!work || !/^https:\/\/openalex\.org\/W\d+$/.test(work.id)) return;
+                    const link = document.createElement('a');
+                    link.className = 'pub-link';
+                    link.href = work.id;
+                    link.target = '_blank';
+                    link.rel = 'noopener';
+                    link.textContent = `${work.cited_by_count} ${work.cited_by_count === 1 ? 'citation' : 'citations'} · OpenAlex`;
+                    $('.pub-foot', pub).append(link);
+                });
+            })
+            .catch(() => {});
+    }
+
     // ---- Scroll reveal ----
     const reveal = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
