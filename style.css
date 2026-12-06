@@ -407,6 +407,7 @@ main { display: block; }
 .home-about { padding-top: clamp(1.5rem, 3.2vw, 2.5rem); }
 .home-about > .container { display: grid; gap: 1.6rem clamp(1.5rem, 5vw, 4rem); }
 .home-about .section-title, .academic-overview h3 { font: 600 1.25rem/1.2 var(--font); margin-bottom: .65rem; }
+.home-about-brief { display: none; }
 .academic-timeline li { align-items: baseline; display: grid; gap: .2rem .85rem; padding-left: 1.1rem; position: relative; }
 .academic-timeline li:not(:last-child) { padding-bottom: 1.1rem; }
 .academic-timeline li::before { background: var(--accent); border-radius: 50%; content: ''; height: 6px; left: 0; position: absolute; top: .52rem; width: 6px; }
@@ -513,12 +514,17 @@ main { display: block; }
     .featured-work { scroll-snap-align: start; }
 }
 @media (max-width: 600px) {
+    .hero { padding: calc(var(--nav-h) + 1.75rem) 0 1.5rem; }
     .hero-content { display: block; position: relative; }
     .hero .eyebrow { font-size: .68rem; padding-right: 5.5rem; }
     .hero-photo { position: absolute; right: var(--gutter); top: .35rem; }
     .profile-pic { height: 76px; width: 76px; }
     .hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); padding-right: 5.5rem; }
-    .hero-note { font-size: .9rem; }
+    .hero-lead { text-wrap: balance; }
+    .hero-detail, .home-about-full, .academic-summary { display: none; }
     .hero .btn { padding-inline: .7rem; }
+    .hero .btn-row { margin-top: 1rem; }
+    .home-about .about-copy { font-size: 1rem; line-height: 1.6; }
+    .home-about-brief { display: inline; }
     .research-themes, .home-page .pub-grid, .resource-columns { grid-template-columns: minmax(0, 1fr); }
 }

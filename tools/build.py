@@ -427,11 +427,11 @@ def build_home(*, about_page=False):
             </picture>
             <div class="container hero-content">
                 <div class="hero-text">
-                    <p class="eyebrow">Computer vision · PhD candidate at NYCU</p>
+                    <p class="eyebrow">PhD candidate at NYCU</p>
                     <h1>{C.NAME}</h1>
                     <p class="hero-name-zh" lang="zh-TW">{C.NAME_ZH}</p>
-                    <p class="hero-lead">I build practical vision systems for images that are difficult to see, understand, or use.</p>
-                    <p class="hero-note">Image processing · Pattern recognition · Deep learning</p>
+                    <p class="hero-lead">{esc(C.PROFESSIONAL_TITLE)}</p>
+                    <p class="hero-note hero-detail">Image processing · Pattern recognition · Deep learning</p>
                     <div class="btn-row">
                         <a href="#research" class="btn">Explore research <span aria-hidden="true">↓</span></a>
                         <a href="#contact" class="text-link internal">Get in touch</a>
@@ -550,7 +550,7 @@ def build_home(*, about_page=False):
                         <div>
                             <h4>{esc(title)}</h4>
                             <p class="academic-affiliation">{esc(affiliation)}</p>
-                            <p>{esc(summary)}</p>
+                            <p class="academic-summary">{esc(summary)}</p>
                         </div>
                     </li>"""
         for period, title, affiliation, summary in C.HOME_ACADEMIC_TIMELINE
@@ -558,7 +558,7 @@ def build_home(*, about_page=False):
     about_summary = f'''        <section id="about" class="section home-about"><div class="container">
             <div>
                 <h2 class="section-title">About</h2>
-                <p class="about-copy">{esc(C.ABOUT)}</p>
+                <p class="about-copy"><span class="home-about-full">{esc(C.ABOUT)}</span><span class="home-about-brief">{esc(C.HOME_ABOUT_BRIEF)}</span></p>
             </div>
             <section id="education" class="academic-overview" aria-labelledby="academic-history">
                 <h3 id="academic-history">Education &amp; experience</h3>
@@ -576,7 +576,7 @@ def build_home(*, about_page=False):
     research_start = body.index('        <section id="research"')
     body = body[:research_start] + about_summary + body[research_start:about_start] + body[contact_start:]
     return page(
-        title=f"{C.NAME} | Computer Vision Researcher", desc="Shyang-En Weng’s work in computer vision, image processing, pattern recognition, and deep learning.",
+        title=f"{C.NAME} | {C.PROFESSIONAL_TITLE}", desc="Shyang-En Weng’s work in computer vision, image processing, pattern recognition, and deep learning.",
         path="", depth=0, body=body, nav_active="home", body_class="home-page",
         extra_head=f'\n    <script type="application/ld+json">{jsonld}</script>')
 

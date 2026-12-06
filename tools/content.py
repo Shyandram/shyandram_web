@@ -6,6 +6,7 @@ Strings marked "html" may contain inline markup (<strong>, <em>, <a>).
 
 SITE_URL = "https://shyandram.dev/"
 NAME = "Shyang-En Weng"
+PROFESSIONAL_TITLE = "Computer Vision Engineer and Researcher"
 NAME_ZH = "翁祥恩"
 SCHOLAR = "https://scholar.google.com/citations?user=DBBIjHsAAAAJ"
 ORCID = "https://orcid.org/0000-0002-4663-7846"
@@ -27,6 +28,10 @@ ABOUT = (
     "My research focuses on image processing, pattern recognition, and deep learning, with projects in image restoration, "
     "object detection and tracking, and image generation. I care about the gap between a promising model "
     "and a system that holds up in the real world."
+)
+HOME_ABOUT_BRIEF = (
+    "My work spans image processing, pattern recognition, and deep learning, with projects in restoration, "
+    "detection, and generation."
 )
 
 HOME_ACADEMIC_TIMELINE = (
