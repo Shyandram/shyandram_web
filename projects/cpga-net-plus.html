@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google Analytics (GA4): queued now, library loaded after the page has finished loading -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-4WB2LLQP50');
+        window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
+            var load = function () {
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4WB2LLQP50';
+                document.head.appendChild(s);
+            };
+            if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1);
+        });
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scalable Low-Light Enhancement | Shyang-En Weng</title>
+    <meta name="description" content="Scalable Low-Light Enhancement — Illumination attention for low-light enhancement at different compute budgets.">
+    <link rel="canonical" href="https://shyandram.dev/projects/cpga-net-plus.html">
+    <meta name="theme-color" content="#151413">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Scalable Low-Light Enhancement | Shyang-En Weng">
+    <meta property="og:description" content="Scalable Low-Light Enhancement — Illumination attention for low-light enhancement at different compute budgets.">
+    <meta property="og:url" content="https://shyandram.dev/projects/cpga-net-plus.html">
+    <meta property="og:image" content="https://shyandram.dev/images/Lightweight%20Image%20Enhancement/CPGAnet%2B.webp">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
+    <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
+    <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
+</head>
+
+<body class="">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Shyang-En Weng</a></div>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="site-menu">
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../research.html" aria-current="page">Research</a></li>
+                <li><a href="../research.html#software">Software</a></li>
+                <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
+                <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <header class="page-head">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="lightweight-enhancement.html">Lightweight Image Enhancement</a><span aria-hidden="true">/</span><span aria-current="page">Scalable Enhancement</span></nav>
+                <p class="eyebrow">2024 · Enhancement</p>
+                <h1>Scalable Low-Light Enhancement</h1>
+                <p class="subtitle" lang="zh-TW">可調整運算量的低光影像增強</p>
+                <p class="page-lead">Illumination attention for low-light enhancement at different compute budgets.</p>
+                <div class="chips"><span class="chip">Low-light enhancement</span><span class="chip">Illumination priors</span></div>
+                <div class="btn-row"><a href="https://arxiv.org/abs/2409.05274" class="btn" target="_blank" rel="noopener">Read the preprint</a><a href="https://github.com/Shyandram/CPGA-Net_Plus" class="btn btn-outline" target="_blank" rel="noopener">Code</a></div>
+            </div>
+        </header>
+
+        <div class="container project-layout">
+            <article class="prose">
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+                        <a href="#question">Research question</a>
+                        <a href="#approach">Method</a>
+                        <a href="#evidence">Evaluation</a>
+                        <a href="#publications">Publication</a>
+                        <a href="#citation">Citation</a>
+                    </nav>
+                </details>
+                <section id="question">
+                    <h2>Research question</h2>
+<p>Can we simplify local processing at inference while keeping enhancement quality?</p>
+
+                </section>
+                <section id="approach">
+                    <h2>Method</h2>
+<p>CPGA-Net+ extends <a href="cpga-net.html">CPGA-Net</a> with attention for local detail and global illumination. Its Block Design Simplification variant removes local blocks at inference.</p>
+                <figure class="figure">
+                    <a href="../images/Lightweight%20Image%20Enhancement/CPGAnet%2B.webp" class="figure-frame" data-zoom aria-label="Open figure: CPGA-Net+ architecture">
+                        <img src="../images/Lightweight%20Image%20Enhancement/CPGAnet%2B.webp" alt="CPGA-Net+ architecture" width="1400" height="421" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>CPGA-Net+ architecture · <a href="https://arxiv.org/html/2409.05274v4#S3" target="_blank" rel="noopener">Paper figure ↗</a></figcaption>
+                </figure>
+
+                </section>
+                <section id="evidence">
+                    <h2>Evaluation</h2>
+<p>The preprint evaluates paired LOLv1 and LOLv2 images and uses NIQE for unpaired images. The experiments used an NVIDIA GeForce RTX 3090.</p>
+<table class="evaluation-table">
+        <caption>CPGA-Net+ and its simplified variant on LOLv1, as reported in Table I.</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">PSNR (dB)</th><th scope="col">Parameters (M)</th><th scope="col">FLOPs (G)</th></tr></thead>
+        <tbody><tr><th scope="row">CPGA-Net+</th><td>22.53</td><td>0.060</td><td>9.356</td></tr>
+<tr><th scope="row">CPGA-Net+ (BDSF)</th><td>22.53</td><td>0.020</td><td>2.141</td></tr></tbody>
+    </table>
+    <p class="evidence-source">In the reported LOLv1 comparison, the simplified variant uses fewer operations at the same PSNR.
+        <a href="https://arxiv.org/html/2409.05274v4#S4" target="_blank" rel="noopener">See the evaluation and visual examples ↗</a></p>
+                </section>
+                <section id="publications">
+                    <h2>Publication</h2>
+            <article class="pub" data-pub-id="cpganet-plus-2024">
+                <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
+                <h3 class="pub-title">Rethinking Theoretical Illumination for Efficient Low-Light Image Enhancement</h3>
+                <p class="pub-authors"><strong>Shyang-En Weng</strong>, Cheng-Yen Hsiao, Li-Wei Lu, Yu-Shen Huang, Tzu-Han Chen, Shaou-Gang Miaou, Ricky Christanto</p>
+                <p class="pub-venue">arXiv preprint · 9 Sep 2024 · Revised <time datetime="2025-08-09">9 Aug 2025</time></p>
+                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2409.05274v4" target="_blank" rel="noopener">arXiv:2409.05274v4</a><a class="pub-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">Code</a><a class="pub-project" href="lightweight-enhancement.html#cpga-net-plus">Project: Lightweight Enhancement →</a><a class="pub-link" href="https://openalex.org/W4403622385" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">5 citations · OpenAlex</a></div>
+            </article>
+                </section>
+                <section id="citation"><h2>Citation</h2>
+                    <pre class="citation" tabindex="0" aria-label="BibTeX"><code>@article{weng2024rethinking,
+  title = {Rethinking Theoretical Illumination for Efficient Low-Light Image Enhancement},
+  author = {Weng, Shyang-En and Hsiao, Cheng-Yen and Lu, Li-Wei and Huang, Yu-Shen and Chen, Tzu-Han and Miaou, Shaou-Gang and Christanto, Ricky},
+  journal = {arXiv preprint arXiv:2409.05274},
+  year = {2024},
+  doi = {10.48550/arXiv.2409.05274}
+}</code></pre>
+                </section>
+                <nav class="pager" aria-label="Related research"><a href="lightweight-enhancement.html"><small>Related research →</small><span>Lightweight Image Enhancement</span></a></nav>
+            </article>
+
+            <aside class="project-aside">
+                <div class="aside-block">
+                    <h2>At a glance</h2>
+                    <dl class="facts"><dt>Evaluation</dt><dd>LOLv1 and LOLv2</dd><dt>Variants</dt><dd>Standard and simplified inference</dd></dl>
+                </div>
+                <div class="aside-block toc-block">
+                    <h2>On this page</h2>
+                    <nav class="toc" aria-label="On this page" data-spy>
+                        <a href="#question">Research question</a>
+                        <a href="#approach">Method</a>
+                        <a href="#evidence">Evaluation</a>
+                        <a href="#publications">Publication</a>
+                        <a href="#citation">Citation</a>
+                    </nav>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
+    </dialog>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="mailto:shyangen104@gmail.com" title="Email"><img src="../images/icons/email_white_44dp.png" alt="Email" class="social-icon" width="18" height="18" loading="lazy"></a>
+                <a href="https://github.com/Shyandram" target="_blank" rel="noopener" title="GitHub"><img src="../images/icons/github_white_44dp.png" alt="GitHub" class="social-icon" width="18" height="18" loading="lazy"></a>
+                <a href="https://www.linkedin.com/in/Shyandram/" target="_blank" rel="noopener" title="LinkedIn"><img src="../images/icons/linkedin_white_44dp.png" alt="LinkedIn" class="social-icon" width="18" height="18" loading="lazy"></a>
+                <a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener" title="Blog"><img src="../images/icons/blog_white.svg" alt="Blog" class="social-icon" width="18" height="18" loading="lazy"></a>
+                <a href="https://medium.com/@shyangen104" target="_blank" rel="noopener" title="Medium"><img src="../images/icons/medium_white_44dp.png" alt="Medium" class="social-icon" width="18" height="18" loading="lazy"></a>
+                <a href="https://scholar.google.com/citations?user=DBBIjHsAAAAJ" target="_blank" rel="noopener" title="Google Scholar"><img src="../images/icons/google_scholar_icon.png" alt="Google Scholar" class="social-icon is-color" width="18" height="18" loading="lazy"></a>
+                <a href="https://orcid.org/0000-0002-4663-7846" target="_blank" rel="noopener" title="ORCID"><img src="../images/icons/orcid.svg" alt="ORCID" class="social-icon is-color" width="18" height="18" loading="lazy"></a>
+            </div>
+            <p class="footer-text">&copy; 2026 Shyang-En Weng. All rights reserved.</p>
+        </div>
+    </footer>
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 15l-6-6-6 6" />
+        </svg>
+    </button>
+    <script src="../script.js?v=72472c93"></script>
+</body>
+
+</html>

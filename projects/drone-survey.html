@@ -9,6 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {
                 var s = document.createElement('script');
                 s.async = true;
@@ -20,21 +21,20 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drone-based Aerial Image Super-Resolution | Shyang-En Weng</title>
-    <meta name="description" content="Drone-based Aerial Image Super-Resolution — Improving the resolution of drone-based aerial images for better object detection.">
+    <title>Aerial Image Super-Resolution | Shyang-En Weng</title>
+    <meta name="description" content="Aerial Image Super-Resolution — A survey of super-resolution for small-object detection in drone imagery.">
     <link rel="canonical" href="https://shyandram.dev/projects/drone-survey.html">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Drone-based Aerial Image Super-Resolution | Shyang-En Weng">
-    <meta property="og:description" content="Drone-based Aerial Image Super-Resolution — Improving the resolution of drone-based aerial images for better object detection.">
+    <meta property="og:title" content="Aerial Image Super-Resolution | Shyang-En Weng">
+    <meta property="og:description" content="Aerial Image Super-Resolution — A survey of super-resolution for small-object detection in drone imagery.">
     <meta property="og:url" content="https://shyandram.dev/projects/drone-survey.html">
     <meta property="og:image" content="https://shyandram.dev/images/selfie.jpg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="../style.css?v=c20cdca0">
+    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
 </head>
 
 <body class="">
@@ -45,9 +45,9 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
+                <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
                 <li><a href="../research.html#software">Software</a></li>
-                <li><a href="../about.html">About</a></li>
                 <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
@@ -57,63 +57,63 @@
     <main id="main">
         <header class="page-head">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">Aerial image SR</span></nav>
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Aerial Image SR</span></nav>
                 <p class="eyebrow">2022-2023 · Restoration & SR</p>
-                <h1>Drone-based Aerial Image Super-Resolution</h1>
-                <p class="subtitle" lang="zh-TW">以超解析度技術提升無人機載具空拍影像解析度</p>
-                <p class="page-lead">Improving the resolution of drone-based aerial images for better object detection.</p>
-                <div class="chips"><span class="chip">Super-Resolution</span><span class="chip">Drone Imaging</span><span class="chip">Survey</span></div>
+                <h1>Aerial Image Super-Resolution</h1>
+                <p class="subtitle" lang="zh-TW">無人機影像超解析度</p>
+                <p class="page-lead">A survey of super-resolution for small-object detection in drone imagery.</p>
+                <div class="chips"><span class="chip">Drone imaging</span><span class="chip">Survey</span></div>
             </div>
         </header>
 
         <div class="container project-layout">
             <article class="prose">
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+                        <a href="#overview">Survey scope</a>
+                        <a href="#focus">Deployment constraints</a>
+                        <a href="#context">Research context</a>
+                    </nav>
+                </details>
                 <section id="overview">
-                    <h2>Project overview</h2>
-<p>This project was a comprehensive survey and investigation into improving the resolution of drone-based aerial
-images using super-resolution techniques. It served as a subproject of the NSTC-Research Project titled
-"Deep Learning-based Multi-Task Super-Resolution Imaging Technology."</p>
+                    <h2>Survey scope</h2>
+<p>The survey asks whether increasing image resolution can make small objects easier to detect in aerial views.</p>
+
                 </section>
                 <section id="focus">
-                    <h2>Key focus areas</h2>
-<ul>
-<li><strong>UAV Constraints:</strong> Analyzing the limitations of drone hardware and transmission bandwidth.</li>
-<li><strong>Small Object Detection:</strong> Improving the detection accuracy of small objects in aerial views
-through resolution enhancement.</li>
-<li><strong>Real-world Application:</strong> Evaluating the feasibility of deployment on edge devices for
-real-time processing.</li>
-</ul>
+                    <h2>Deployment constraints</h2>
+<p>The survey considers onboard compute, transmission bandwidth, and the feasibility of processing images in real time on edge hardware.</p>
+
                 </section>
                 <section id="context">
                     <h2>Research context</h2>
-<p>Subproject of NSTC-Research Project: <span lang="zh-TW">基於深度學習的多任務超解析成像技術 - 以衛星、空拍及路側影像應用為例</span></p>
+<p>Part of the NSTC project <span lang="zh-TW">「基於深度學習的多任務超解析成像技術－以衛星、空拍及路側影像應用為例」</span>.</p>
+
                 </section>
-                <nav class="pager" aria-label="More projects"><a class="prev" href="hairstyle-recommendation.html"><small>← Previous</small><span>Hairstyle Recommendation System</span></a><a class="next" href="mask-detection.html"><small>Next →</small><span>Mask Detection &amp; People Flow Systems</span></a></nav>
+                <nav class="pager" aria-label="Related research"><a class="prev" href="hairstyle-recommendation.html"><small>← Previous</small><span>Hairstyle Recommendation</span></a><a class="next" href="mask-detection.html"><small>Next →</small><span>Mask Detection &amp; Crowd Counting</span></a></nav>
             </article>
 
             <aside class="project-aside">
                 <div class="aside-block">
                     <h2>At a glance</h2>
-                    <dl class="facts"><dt>Role</dt><dd>Undergraduate Project Leader</dd><dt>Period</dt><dd>2022-2023</dd></dl>
+                    <dl class="facts"><dt>Role</dt><dd>Undergraduate project lead</dd></dl>
                 </div>
                 <div class="aside-block toc-block">
                     <h2>On this page</h2>
                     <nav class="toc" aria-label="On this page" data-spy>
-                        <a href="#overview">Project overview</a>
-                        <a href="#focus">Key focus areas</a>
+                        <a href="#overview">Survey scope</a>
+                        <a href="#focus">Deployment constraints</a>
                         <a href="#context">Research context</a>
                     </nav>
-                </div>
-                <div class="aside-block">
-                    <h2>Keywords</h2>
-                    <div class="chips"><span class="chip is-neutral">Drone-based Aerial Images</span><span class="chip is-neutral">Super-Resolution</span><span class="chip is-neutral">Object Detection</span><span class="chip is-neutral">UAV</span></div>
                 </div>
             </aside>
         </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
-        <div class="lightbox-inner"><img src="" alt=""></div>
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
     </dialog>
     <footer class="site-footer">
         <div class="container">
@@ -135,8 +135,7 @@ real-time processing.</li>
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": "2026-12-05", "author": {"h_index": 5, "citations": 92, "works": 12}, "works": {"osdiff-2026": {"id": "https://openalex.org/W7156913685", "citations": 1}, "ntire-2026": {"id": "https://openalex.org/W7155065692", "citations": 33}, "zephir-2025": {"id": "https://openalex.org/W4417295347", "citations": 0}, "ijprai-2025": {"id": "https://openalex.org/W4411295561", "citations": 39}, "jit-2025": {"id": "https://openalex.org/W4412644151", "citations": 1}, "cpganet-plus-2024": {"id": "https://openalex.org/W4403622385", "citations": 5}, "icce-2024": {"id": "https://openalex.org/W4402594302", "citations": 5}, "is3c-2023": {"id": "https://openalex.org/W4386105224", "citations": 2}, "icasi-2023": {"id": "https://openalex.org/W4384835232", "citations": 1}, "ssrn-2023": {"id": "https://openalex.org/W4387301579", "citations": 0}}}</script>
-    <script src="../script.js?v=e67b21fc"></script>
+    <script src="../script.js?v=72472c93"></script>
 </body>
 
 </html>

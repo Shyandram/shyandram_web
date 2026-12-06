@@ -9,6 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {
                 var s = document.createElement('script');
                 s.async = true;
@@ -23,7 +24,7 @@
     <title>Shyang-En Weng | Computer Vision Researcher</title>
     <meta name="description" content="Personal website of Shyang-En Weng, Computer Vision and Deep Learning Researcher.">
     <link rel="canonical" href="https://shyandram.dev/">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Shyang-En Weng | Computer Vision Researcher">
     <meta property="og:description" content="Personal website of Shyang-En Weng, Computer Vision and Deep Learning Researcher.">
@@ -33,24 +34,21 @@
     <link rel="icon" href="images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="images/icons/icon-180.png">
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="style.css?v=c20cdca0">
-    <link rel="preload" as="image" href="images/IMG_4067-800.webp" media="(max-width: 899px)" fetchpriority="high">
-    <link rel="preload" as="image" href="images/IMG_4067.webp" media="(min-width: 900px)" fetchpriority="high">
+    <link rel="stylesheet" href="style.css?v=1ab71ce1">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Shyang-En Weng", "alternateName": "翁祥恩", "url": "https://shyandram.dev/", "image": "https://shyandram.dev/images/selfie.jpg", "jobTitle": "PhD candidate, Computer Vision", "affiliation": {"@type": "CollegeOrUniversity", "name": "National Yang Ming Chiao Tung University"}, "sameAs": ["https://github.com/Shyandram", "https://www.linkedin.com/in/Shyandram/", "https://blog.shyandram.dev/zh-tw/", "https://medium.com/@shyangen104", "https://scholar.google.com/citations?user=DBBIjHsAAAAJ", "https://orcid.org/0000-0002-4663-7846"]}</script>
 </head>
 
-<body class="">
+<body class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-nav">
         <div class="container">
-            <div class="logo"><a href="index.html">Shyang-En Weng</a></div>
+            <div class="logo"><a href="index.html" aria-current="page">Shyang-En Weng</a></div>
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
+                <li><a href="about.html">About</a></li>
                 <li><a href="#research">Research</a></li>
                 <li><a href="research.html#software">Software</a></li>
-                <li><a href="about.html">About</a></li>
                 <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
@@ -60,25 +58,25 @@
     <main id="main">
         <header class="hero">
             <div class="container hero-content">
-                <div class="hero-text fade-in">
-                    <p class="eyebrow">PhD candidate · Computer vision · Taiwan</p>
+                <div class="hero-text">
+                    <p class="eyebrow">Computer vision · PhD candidate at NYCU</p>
                     <h1>Shyang-En Weng</h1>
-                    <p class="hero-lead"><span lang="zh-TW">翁祥恩</span> (Shyang) — Efficient vision. Faithful restoration.</p>
-                    <p class="hero-note">I study how image priors, learned representations, and efficient models can help restore degraded images.</p>
+                    <p class="hero-name-zh" lang="zh-TW">翁祥恩</p>
+                    <p class="hero-lead">Efficient vision. Faithful restoration.</p>
+                    <p class="hero-note">I study how image priors and learned representations can restore degraded images with less computation.</p>
                     <div class="btn-row">
-                        <a href="#research" class="btn btn-outline">Explore the work</a>
-                        <a href="#contact" class="btn">Get in touch</a>
+                        <a href="#research" class="btn">Explore research <span aria-hidden="true">↓</span></a>
+                        <a href="#contact" class="btn btn-outline">Get in touch</a>
                     </div>
-                    <p class="hero-note">Image restoration · Low-light enhancement · Super-resolution</p>
                 </div>
-                <div class="hero-photo fade-in">
-                    <img src="images/selfie-560.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 860px) 112px, 280px" alt="Portrait of Shyang-En Weng" class="profile-pic" width="560" height="560" fetchpriority="high" decoding="async">
+                <div class="hero-photo">
+                    <img src="images/selfie-280.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 600px) 76px, (max-width: 860px) 132px, 204px" alt="Portrait of Shyang-En Weng" class="profile-pic" width="560" height="560" fetchpriority="high" decoding="async">
                 </div>
             </div>
         </header>
 
-        <section id="about" class="section"><div class="container">
-            <h2 class="section-title">About</h2><p class="about-copy">I am a PhD candidate in Computer Science at NYCU, with dual Master&#x27;s degrees from UWM and CYCU. My research explores image priors, learned representations, and efficient models for image restoration, from low-light enhancement to real-world super-resolution.</p>
+        <section id="about" class="section home-about"><div class="container">
+            <h2 class="section-title">About</h2><p class="about-copy">I’m a PhD candidate in Computer Science at NYCU. My research spans low-light enhancement and real-world super-resolution.</p>
             <div class="about-more section-actions">
                 <a id="education" class="text-link internal" href="about.html#education">Education</a>
                 <a id="experience" class="text-link internal" href="about.html#experience">Experience</a>
@@ -88,79 +86,107 @@
 
         <section id="research" class="section">
             <div class="container">
-                <div class="section-head fade-in">
+                <div class="section-head">
                     <h2 class="section-title">Featured research</h2>
                     <div class="section-actions">
                         <a href="research.html#publications" class="btn btn-outline">All publications</a>
                         <a href="https://scholar.google.com/citations?user=DBBIjHsAAAAJ" class="text-link" target="_blank" rel="noopener">Google Scholar</a>
                     </div>
                 </div>
-                <div class="card-grid is-compact is-3">
-            <article class="project-card fade-in">
-                <a class="card-thumb is-cover" href="projects/diffusion-sr.html" tabindex="-1" aria-hidden="true">
-                    <img src="images/Diffusion%20SR/concept.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-                </a>
-                <div class="card-body">
-                    <p class="card-image-note">AI-generated conceptual illustration</p>
-                    <p class="card-meta">2025-2026 · Restoration & SR</p>
-                    <h3><a href="projects/diffusion-sr.html">Diffusion-based Real-World Super-Resolution</a></h3>
-                    <p>How can degradation representations and one-step diffusion support real-world super-resolution?</p>
-                    <span class="card-more">View project →</span>
+        <article class="featured-work featured-lead" aria-labelledby="featured-cpga">
+            <div class="featured-copy">
+                <h3 id="featured-cpga"><a href="projects/lightweight-enhancement.html">Lightweight Image Enhancement</a></h3>
+                <p class="work-question">How can image priors make low-light enhancement more efficient?</p>
+                <ul class="featured-variants">
+                    <li>
+                        <h4><a href="projects/lightweight-enhancement.html#cpga-net" class="text-link internal">Compact enhancement</a></h4>
+                        <p>Uses channel priors and learned gamma correction to enhance low-light images.</p>
+                        <p class="work-evidence">25,000 parameters for the standard model (Table 2).</p>
+                    </li>
+                    <li>
+                        <h4><a href="projects/lightweight-enhancement.html#cpga-net-plus" class="text-link internal">Scalable enhancement</a></h4>
+                        <p>Extends the design with attention for local and global illumination.</p>
+                        <p class="work-evidence">Compares variants for different compute budgets.</p>
+                    </li>
+                </ul>
+            </div>
+            <figure class="feature-figure">
+                <img src="images/Lightweight%20Image%20Enhancement/CPGAnet.webp" alt="CPGA-Net architecture" width="544" height="278" loading="lazy" decoding="async">
+                <figcaption>CPGA-Net architecture · <a href="https://arxiv.org/html/2402.18147v2#S3" target="_blank" rel="noopener">Paper §3 ↗</a></figcaption>
+            </figure>
+        </article>
+        <article class="featured-work">
+            <div class="featured-copy">
+                <h3><a href="projects/diffusion-sr.html">Real-World Super-Resolution</a></h3>
+                <p>Degradation modeling, controllable restoration, and mobile super-resolution.</p>
+                <div class="section-actions">
+                    <a class="text-link internal" href="projects/diffusion-sr.html#ordinal-degradation">OD-CLIP</a>
+                    <a class="text-link internal" href="projects/diffusion-sr.html#one-step">One-step restoration</a>
+                    <a class="text-link internal" href="projects/diffusion-sr.html#mobile-sr-benchmark">IDaS-ESR</a>
                 </div>
-            </article>
-            <article class="project-card fade-in">
-                <a class="card-thumb" href="projects/dynamic-illuminance.html" tabindex="-1" aria-hidden="true">
-                    <img src="images/Dynamic%20Illuminance%20Enhancement/CPGADIA.webp" alt="" width="1400" height="1060" loading="lazy" decoding="async">
-                </a>
-                <div class="card-body">
-                    <p class="card-meta">2024 · Enhancement</p>
-                    <h3><a href="projects/dynamic-illuminance.html">Dynamic Illuminance Enhancement for Diverse Scenes</a></h3>
-                    <p>Can a shared enhancement framework address both underexposure and overexposure?</p>
-                    <span class="card-more">View project →</span>
-                </div>
-            </article>
-            <article class="project-card fade-in">
-                <a class="card-thumb" href="projects/lightweight-enhancement.html" tabindex="-1" aria-hidden="true">
-                    <img src="images/Lightweight%20Image%20Enhancement/exposure.webp" alt="" width="1400" height="768" loading="lazy" decoding="async">
-                </a>
-                <div class="card-body">
-                    <p class="card-meta">2024-2025 · Enhancement</p>
-                    <h3><a href="projects/lightweight-enhancement.html">Lightweight Deep Learning for Image Enhancement</a></h3>
-                    <p>How can channel and illumination priors reduce the computation needed for low-light enhancement?</p>
-                    <span class="card-more">View project →</span>
-                </div>
-            </article>
-                </div>
+            </div>
+        </article>
+            </div>
+        </section>
 
-                <div class="subsection-head is-tight fade-in" id="publications"><p class="eyebrow">Selected writing</p><h3>Publications</h3></div>
+        <section id="themes" class="section home-themes"><div class="container">
+            <h2 class="section-title">Research directions</h2>
+            <ul class="research-themes"><li>
+            <h3>Efficient restoration</h3>
+            <p>Reduce the computation needed to restore degraded images.</p>
+            <a class="text-link internal" href="projects/lightweight-enhancement.html#cpga-net">Compact enhancement</a>
+        </li>
+<li>
+            <h3>Degradation modeling</h3>
+            <p>Represent degradation using image priors and learned features.</p>
+            <a class="text-link internal" href="projects/diffusion-sr.html#ordinal-degradation">OD-CLIP</a>
+        </li>
+<li>
+            <h3>Controllable restoration</h3>
+            <p>Study how restoration and generation can balance fidelity and realism.</p>
+            <a class="text-link internal" href="projects/diffusion-sr.html#one-step">Controllable one-step restoration</a>
+        </li></ul>
+        </div></section>
+
+        <section id="publications" class="section">
+            <div class="container">
+                <h2 class="section-title">Selected publications</h2>
                 <div class="pub-grid is-compact">
-            <article class="pub fade-in" data-pub-id="osdiff-2026">
+            <article class="pub" data-pub-id="osdiff-2026">
                 <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
                 <h3 class="pub-title">Bridging Restoration and Generation in One-step Diffusion for Real-World Image Super-Resolution</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Yi-Cheng Liao, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang</p>
-                <p class="pub-venue">arXiv preprint · Apr 2026</p>
-                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2604.24136" target="_blank" rel="noopener">arXiv:2604.24136</a><a class="pub-project" href="projects/idas-sr.html">Project: IDaS-SR →</a></div>
+                <p class="pub-venue">arXiv preprint · 27 Apr 2026 · Revised <time datetime="2026-08-24">24 Aug 2026</time></p>
+                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2604.24136v3" target="_blank" rel="noopener">arXiv:2604.24136v3</a><a class="pub-project" href="projects/diffusion-sr.html#one-step">Project: Real-World SR →</a><a class="pub-link" href="https://openalex.org/W7156913685" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">1 citation · OpenAlex</a></div>
             </article>
-            <article class="pub fade-in" data-pub-id="ijprai-2025">
+            <article class="pub" data-pub-id="ijprai-2025">
                 <div class="pub-tags"><span class="chip is-neutral">Journal</span></div>
                 <h3 class="pub-title">A lightweight low-light image enhancement network via channel prior and gamma correction</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Shaou-Gang Miaou, Ricky Christanto</p>
                 <p class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence (IJPRAI), vol. 39, no. 12 · 2025</p>
-                <div class="pub-foot"><a class="pub-link" href="https://www.worldscientific.com/doi/full/10.1142/S0218001425540138" target="_blank" rel="noopener">DOI: 10.1142/S0218001425540138</a><a class="pub-link" href="https://arxiv.org/abs/2402.18147" target="_blank" rel="noopener">arXiv:2402.18147</a><a class="pub-project" href="projects/cpga-net.html">Project: CPGA-Net →</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://www.worldscientific.com/doi/full/10.1142/S0218001425540138" target="_blank" rel="noopener">DOI: 10.1142/S0218001425540138</a><a class="pub-link" href="https://arxiv.org/abs/2402.18147v2" target="_blank" rel="noopener">arXiv:2402.18147v2</a><a class="pub-project" href="projects/lightweight-enhancement.html#cpga-net">Project: Lightweight Enhancement →</a><a class="pub-link" href="https://openalex.org/W4411295561" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">39 citations · OpenAlex</a></div>
             </article>
-            <article class="pub fade-in" data-pub-id="cpganet-plus-2024">
+            <article class="pub" data-pub-id="cpganet-plus-2024">
                 <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
                 <h3 class="pub-title">Rethinking Theoretical Illumination for Efficient Low-Light Image Enhancement</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Cheng-Yen Hsiao, Li-Wei Lu, Yu-Shen Huang, Tzu-Han Chen, Shaou-Gang Miaou, Ricky Christanto</p>
-                <p class="pub-venue">arXiv preprint · Sep 2024</p>
-                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2409.05274" target="_blank" rel="noopener">arXiv:2409.05274</a><a class="pub-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">Code</a><a class="pub-project" href="projects/lightweight-enhancement.html">Project: Lightweight enhancement →</a></div>
+                <p class="pub-venue">arXiv preprint · 9 Sep 2024 · Revised <time datetime="2025-08-09">9 Aug 2025</time></p>
+                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2409.05274v4" target="_blank" rel="noopener">arXiv:2409.05274v4</a><a class="pub-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">Code</a><a class="pub-project" href="projects/lightweight-enhancement.html#cpga-net-plus">Project: Lightweight Enhancement →</a><a class="pub-link" href="https://openalex.org/W4403622385" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">5 citations · OpenAlex</a></div>
             </article>
                 </div>
             </div>
         </section>
 
+        <section id="research-software" class="section">
+            <div class="container entry-panel">
+                <div><h2>Research software</h2>
+                <p>Restoration implementations, deployment examples, and academic tools.</p></div>
+                <a href="research.html#software" class="text-link internal">Browse software</a>
+            </div>
+        </section>
+
         <section id="learning" class="section">
-            <div class="container learning-panel fade-in">
+            <div class="container learning-panel">
                 <p class="eyebrow">Learning &amp; education</p>
                 <h2>Pixels → Perception</h2>
                 <p>Explore learning resources on computer vision and machine learning.</p>
@@ -170,19 +196,19 @@
 
         <section id="contact" class="section">
             <div class="container">
-                <h2 class="section-title fade-in">Get in touch</h2>
+                <h2 class="section-title">Get in touch</h2>
                 <div class="contact-grid">
-            <a href="mailto:shyangen104@gmail.com" class="contact-card fade-in"><img src="images/icons/email_white_44dp.png" alt="" class="contact-icon" width="24" height="24" loading="lazy"><h3>Email</h3><p>shyangen104@gmail.com</p></a>
-            <a href="https://www.linkedin.com/in/Shyandram/" target="_blank" rel="noopener" class="contact-card fade-in"><img src="images/icons/linkedin_white_44dp.png" alt="" class="contact-icon" width="24" height="24" loading="lazy"><h3>LinkedIn</h3><p>Shyandram</p></a>
-            <a href="https://github.com/Shyandram" target="_blank" rel="noopener" class="contact-card fade-in"><img src="images/icons/github_white_44dp.png" alt="" class="contact-icon" width="24" height="24" loading="lazy"><h3>GitHub</h3><p>Shyandram</p></a>
-            <a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener" class="contact-card fade-in"><img src="images/icons/blog_white.svg" alt="" class="contact-icon" width="24" height="24" loading="lazy"><h3>Blog</h3><p>blog.shyandram.dev</p></a>
-            <a href="https://medium.com/@shyangen104" target="_blank" rel="noopener" class="contact-card fade-in"><img src="images/icons/medium_white_44dp.png" alt="" class="contact-icon" width="24" height="24" loading="lazy"><h3>Medium</h3><p>@shyangen104</p></a>
-            <a href="https://scholar.google.com/citations?user=DBBIjHsAAAAJ" target="_blank" rel="noopener" class="contact-card fade-in"><img src="images/icons/google_scholar_icon.png" alt="" class="contact-icon is-color" width="24" height="24" loading="lazy"><h3>Scholar</h3><p>Google Scholar Profile</p></a>
-            <a href="https://orcid.org/0000-0002-4663-7846" target="_blank" rel="noopener" class="contact-card fade-in"><img src="images/icons/orcid.svg" alt="" class="contact-icon is-color" width="24" height="24" loading="lazy"><h3>ORCID</h3><p>orcid.org/0000-0002-4663-7846</p></a>
+            <a href="mailto:shyangen104@gmail.com" class="contact-card"><img src="images/icons/email_white_44dp.png" alt="" class="contact-icon" width="24" height="24" loading="lazy"><h3>Email</h3><p>shyangen104@gmail.com</p></a>
+            <a href="https://www.linkedin.com/in/Shyandram/" target="_blank" rel="noopener" class="contact-card"><img src="images/icons/linkedin_white_44dp.png" alt="" class="contact-icon" width="24" height="24" loading="lazy"><h3>LinkedIn</h3><p>Shyandram</p></a>
+            <a href="https://github.com/Shyandram" target="_blank" rel="noopener" class="contact-card"><img src="images/icons/github_white_44dp.png" alt="" class="contact-icon" width="24" height="24" loading="lazy"><h3>GitHub</h3><p>Shyandram</p></a>
+            <a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener" class="contact-card"><img src="images/icons/blog_white.svg" alt="" class="contact-icon" width="24" height="24" loading="lazy"><h3>Blog</h3><p>blog.shyandram.dev</p></a>
+            <a href="https://medium.com/@shyangen104" target="_blank" rel="noopener" class="contact-card"><img src="images/icons/medium_white_44dp.png" alt="" class="contact-icon" width="24" height="24" loading="lazy"><h3>Medium</h3><p>@shyangen104</p></a>
+            <a href="https://scholar.google.com/citations?user=DBBIjHsAAAAJ" target="_blank" rel="noopener" class="contact-card"><img src="images/icons/google_scholar_icon.png" alt="" class="contact-icon is-color" width="24" height="24" loading="lazy"><h3>Scholar</h3><p>Google Scholar Profile</p></a>
+            <a href="https://orcid.org/0000-0002-4663-7846" target="_blank" rel="noopener" class="contact-card"><img src="images/icons/orcid.svg" alt="" class="contact-icon is-color" width="24" height="24" loading="lazy"><h3>ORCID</h3><p>orcid.org/0000-0002-4663-7846</p></a>
                 </div>
                 <div class="contact-actions">
-                    <a href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" class="btn btn-outline fade-in" target="_blank" rel="noopener">Download CV</a>
-                    <a href="https://drive.google.com/file/d/1j0LcNTCM60v78FmR7VG5Dv24tpJnl4ON/view" class="btn btn-outline fade-in" target="_blank" rel="noopener">Research slides</a>
+                    <a href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" class="btn btn-outline" target="_blank" rel="noopener">Download CV</a>
+                    <a href="https://drive.google.com/file/d/1j0LcNTCM60v78FmR7VG5Dv24tpJnl4ON/view" class="btn btn-outline" target="_blank" rel="noopener">Research slides</a>
                 </div>
             </div>
         </section>
@@ -207,8 +233,7 @@
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": "2026-12-05", "author": {"h_index": 5, "citations": 92, "works": 12}, "works": {"osdiff-2026": {"id": "https://openalex.org/W7156913685", "citations": 1}, "ntire-2026": {"id": "https://openalex.org/W7155065692", "citations": 33}, "zephir-2025": {"id": "https://openalex.org/W4417295347", "citations": 0}, "ijprai-2025": {"id": "https://openalex.org/W4411295561", "citations": 39}, "jit-2025": {"id": "https://openalex.org/W4412644151", "citations": 1}, "cpganet-plus-2024": {"id": "https://openalex.org/W4403622385", "citations": 5}, "icce-2024": {"id": "https://openalex.org/W4402594302", "citations": 5}, "is3c-2023": {"id": "https://openalex.org/W4386105224", "citations": 2}, "icasi-2023": {"id": "https://openalex.org/W4384835232", "citations": 1}, "ssrn-2023": {"id": "https://openalex.org/W4387301579", "citations": 0}}}</script>
-    <script src="script.js?v=e67b21fc"></script>
+    <script src="script.js?v=72472c93"></script>
 </body>
 
 </html>

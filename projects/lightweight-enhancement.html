@@ -9,6 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {
                 var s = document.createElement('script');
                 s.async = true;
@@ -20,21 +21,20 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lightweight Deep Learning for Image Enhancement | Shyang-En Weng</title>
-    <meta name="description" content="Lightweight Deep Learning for Image Enhancement — How can channel and illumination priors reduce the computation needed for low-light enhancement?">
+    <title>Lightweight Image Enhancement | Shyang-En Weng</title>
+    <meta name="description" content="Lightweight Image Enhancement — Using image priors to reduce the computation needed for low-light enhancement.">
     <link rel="canonical" href="https://shyandram.dev/projects/lightweight-enhancement.html">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Lightweight Deep Learning for Image Enhancement | Shyang-En Weng">
-    <meta property="og:description" content="Lightweight Deep Learning for Image Enhancement — How can channel and illumination priors reduce the computation needed for low-light enhancement?">
+    <meta property="og:title" content="Lightweight Image Enhancement | Shyang-En Weng">
+    <meta property="og:description" content="Lightweight Image Enhancement — Using image priors to reduce the computation needed for low-light enhancement.">
     <meta property="og:url" content="https://shyandram.dev/projects/lightweight-enhancement.html">
     <meta property="og:image" content="https://shyandram.dev/images/Lightweight%20Image%20Enhancement/exposure.webp">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="../style.css?v=c20cdca0">
+    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
 </head>
 
 <body class="">
@@ -45,9 +45,9 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
+                <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
                 <li><a href="../research.html#software">Software</a></li>
-                <li><a href="../about.html">About</a></li>
                 <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
@@ -57,79 +57,63 @@
     <main id="main">
         <header class="page-head">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">Lightweight enhancement</span></nav>
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Lightweight Enhancement</span></nav>
                 <p class="eyebrow">2024-2025 · Enhancement</p>
-                <h1>Lightweight Deep Learning for Image Enhancement</h1>
-                <p class="subtitle" lang="zh-TW">基於深度學習的輕量級影像增強方法</p>
-                <p class="page-lead">How can channel and illumination priors reduce the computation needed for low-light enhancement?</p>
-                <div class="chips"><span class="chip">Edge AI</span><span class="chip">Knowledge Distillation</span><span class="chip">Explainable AI</span></div>
+                <h1>Lightweight Image Enhancement</h1>
+                <p class="subtitle" lang="zh-TW">輕量化影像增強</p>
+                <p class="page-lead">Using image priors to reduce the computation needed for low-light enhancement.</p>
+                <div class="chips"><span class="chip">Low-light enhancement</span><span class="chip">Image priors</span><span class="chip">Edge deployment</span></div>
                 <div class="btn-row"><a href="https://github.com/Shyandram/CPGA-Net-Pytorch.git" class="btn" target="_blank" rel="noopener">GitHub: CPGA-Net</a><a href="https://github.com/Shyandram/CPGA-Net_Plus" class="btn btn-outline" target="_blank" rel="noopener">GitHub: CPGA-Net+</a></div>
             </div>
         </header>
 
         <div class="container project-layout">
             <article class="prose">
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+                        <a href="#overview">Research focus</a>
+                        <a href="#cpga-net">Compact enhancement</a>
+                        <a href="#cpga-net-plus">Scalable enhancement</a>
+                        <a href="#driving">Exposure correction for driving</a>
+                        <a href="#edge-ai">Edge deployment</a>
+                        <a href="#publications">Related publications</a>
+                    </nav>
+                </details>
                 <section id="overview">
-                    <h2>Project overview</h2>
+                    <h2>Research focus</h2>
+<p>Channel priors and adaptive gamma correction let compact models account for illumination structure. This project studies how to use those priors at different compute budgets.</p>
                 <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: Examples of different image exposures">
+                    <a href="../images/Lightweight%20Image%20Enhancement/exposure.webp" class="figure-frame" data-zoom aria-label="Open figure: Examples of different image exposures">
                         <img src="../images/Lightweight%20Image%20Enhancement/exposure.webp" alt="Examples of different image exposures" width="1400" height="768" loading="lazy" decoding="async">
-                    </button>
+                    </a>
                     <figcaption>Examples of different image exposures</figcaption>
                 </figure>
-<p>This research project focuses on developing <strong>Lightweight Low-Light Image Enhancement (LLIE)</strong>
-algorithms designed for resource-constrained devices. The core innovation lies in the
-<strong>CPGA-Net</strong> (Channel Prior and Gamma Estimation Network) and its advanced variant
-<strong>CPGA-Net+</strong>, which utilize channel priors and adaptive gamma correction to robustly enhance
-visibility in varying illumination conditions.</p>
+
                 </section>
                 <section id="cpga-net">
-                    <h2>CPGA-Net: channel prior &amp; gamma correction</h2>
-                <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: CPGA-Net Architecture">
-                        <img src="../images/Lightweight%20Image%20Enhancement/CPGAnet.webp" alt="CPGA-Net Architecture" width="544" height="278" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>CPGA-Net Architecture</figcaption>
-                </figure>
-<p>Read the <a href="cpga-net.html">CPGA-Net project page</a> for the research question, architecture, and paper.</p>
-<p>Introduced in our <em>IJPRAI</em> publication, <strong>CPGA-Net</strong> combines dark/bright channel priors
-with deep learning-based gamma correction. Inspired by the Retinex theory and Atmospheric Scattering Model, this
-architecture features:</p>
-<ul>
-<li><strong>Lightweight Design</strong>: compact architecture designed to reduce computational requirements.</li>
-<li><strong>Feature Distillation</strong>: Exploring knowledge transfer from complex teachers to compact student
-models.</li>
-<li><strong>Explainable Factors</strong>: Utilizing explicit gamma parameters for interpretable enhancement.</li>
-</ul>
+                    <h2>Compact enhancement</h2>
+<p>CPGA-Net combines bright and dark channel priors with learned gamma correction in a compact network. <a href="cpga-net.html">Method and evaluation</a>.</p>
+
                 </section>
                 <section id="cpga-net-plus">
-                    <h2>CPGA-Net+: reshaping theoretical illumination</h2>
-                <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: Attention-Based Dynamic Adjustment">
-                        <img src="../images/Lightweight%20Image%20Enhancement/CPGAnet%2B.webp" alt="Attention-Based Dynamic Adjustment" width="1400" height="421" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>Attention-Based Dynamic Adjustment</figcaption>
-                </figure>
-<p>Detailed in our <em>ArXiv</em> preprint, <strong>CPGA-Net+</strong> extends the framework with
-<strong>theoretically-based attentions</strong> for local and global illumination processing. This version
-achieves a significant balance between performance and computational cost, effectively addressing the
-"theoretical illumination" constraints of previous models.</p>
-<p>Code: <a href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">CPGA-Net+ on GitHub</a>.</p>
+                    <h2>Scalable enhancement</h2>
+<p>CPGA-Net+ adds attention for local and global illumination and evaluates a simplified inference variant. <a href="cpga-net-plus.html">Method and evaluation</a>.</p>
+
                 </section>
                 <section id="driving">
-                    <h2>Atmospheric scattering for driving scenes</h2>
-<p>Our work presented at <em>IEEE ICCE-TW 2024</em> specifically targets <strong>Exposure Correction</strong> in
-dynamic driving scenes. By grounding the enhancement in the atmospheric scattering model, the method improves
-object detection accuracy in challenging lighting, from tunnel exits to night driving.</p>
+                    <h2>Exposure correction for driving</h2>
+<p>This study applies an atmospheric scattering model to exposure correction in driving scenes and evaluates the effect on object detection under difficult lighting.</p>
+
                 </section>
                 <section id="edge-ai">
-                    <h2>Side project: edge AI deployment</h2>
-<p>The lightweight nature of these models allows for deployment on resource-constrained hardware:</p>
+                    <h2>Edge deployment</h2>
 <ul>
-<li><a href="https://github.com/Shyandram/CPGA-Net-IOS" target="_blank" rel="noopener">iOS Implementation</a> (CoreML)</li>
+<li><a href="https://github.com/Shyandram/CPGA-Net-IOS" target="_blank" rel="noopener">iOS implementation</a> (Core ML)</li>
 <li><a href="https://github.com/Shyandram/EdgeAI_LLIE-Jetson-Nano.git" target="_blank" rel="noopener">Jetson Nano</a> (TensorRT)</li>
 <li><a href="https://github.com/Shyandram/EdgeAI_LLIE_NCS2.git" target="_blank" rel="noopener">Neural Compute Stick 2</a> (OpenVINO)</li>
 </ul>
+
                 </section>
                 <section id="publications">
                     <h2>Related publications</h2>
@@ -138,52 +122,49 @@ object detection accuracy in challenging lighting, from tunnel exits to night dr
                 <h3 class="pub-title">A lightweight low-light image enhancement network via channel prior and gamma correction</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Shaou-Gang Miaou, Ricky Christanto</p>
                 <p class="pub-venue">International Journal of Pattern Recognition and Artificial Intelligence (IJPRAI), vol. 39, no. 12 · 2025</p>
-                <div class="pub-foot"><a class="pub-link" href="https://www.worldscientific.com/doi/full/10.1142/S0218001425540138" target="_blank" rel="noopener">DOI: 10.1142/S0218001425540138</a><a class="pub-link" href="https://arxiv.org/abs/2402.18147" target="_blank" rel="noopener">arXiv:2402.18147</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://www.worldscientific.com/doi/full/10.1142/S0218001425540138" target="_blank" rel="noopener">DOI: 10.1142/S0218001425540138</a><a class="pub-link" href="https://arxiv.org/abs/2402.18147v2" target="_blank" rel="noopener">arXiv:2402.18147v2</a><a class="pub-project" href="lightweight-enhancement.html#cpga-net">Project: Lightweight Enhancement →</a><a class="pub-link" href="https://openalex.org/W4411295561" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">39 citations · OpenAlex</a></div>
             </article>
             <article class="pub" data-pub-id="cpganet-plus-2024">
                 <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
                 <h3 class="pub-title">Rethinking Theoretical Illumination for Efficient Low-Light Image Enhancement</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Cheng-Yen Hsiao, Li-Wei Lu, Yu-Shen Huang, Tzu-Han Chen, Shaou-Gang Miaou, Ricky Christanto</p>
-                <p class="pub-venue">arXiv preprint · Sep 2024</p>
-                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2409.05274" target="_blank" rel="noopener">arXiv:2409.05274</a><a class="pub-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">Code</a></div>
+                <p class="pub-venue">arXiv preprint · 9 Sep 2024 · Revised <time datetime="2025-08-09">9 Aug 2025</time></p>
+                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2409.05274v4" target="_blank" rel="noopener">arXiv:2409.05274v4</a><a class="pub-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">Code</a><a class="pub-project" href="lightweight-enhancement.html#cpga-net-plus">Project: Lightweight Enhancement →</a><a class="pub-link" href="https://openalex.org/W4403622385" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">5 citations · OpenAlex</a></div>
             </article>
             <article class="pub" data-pub-id="icce-2024">
                 <div class="pub-tags"><span class="chip is-neutral">Conference</span></div>
                 <h3 class="pub-title">Exposure Correction in Driving Scenes Using the Atmospheric Scattering Model</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Shaou-Gang Miaou, Ricky Christanto, Chang-Pin Hsu</p>
                 <p class="pub-venue">IEEE ICCE-TW 2024, Taichung, Taiwan · 2024</p>
-                <div class="pub-foot"><a class="pub-link" href="https://ieeexplore.ieee.org/document/10674535/" target="_blank" rel="noopener">DOI: 10.1109/ICCE-TW55602.2024.10674535</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://ieeexplore.ieee.org/document/10674535/" target="_blank" rel="noopener">DOI: 10.1109/ICCE-TW55602.2024.10674535</a><a class="pub-project" href="lightweight-enhancement.html#driving">Project: Lightweight Enhancement →</a><a class="pub-link" href="https://openalex.org/W4402594302" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">5 citations · OpenAlex</a></div>
             </article>
                 </section>
-                <nav class="pager" aria-label="More projects"><a class="prev" href="dynamic-illuminance.html"><small>← Previous</small><span>Dynamic Illuminance Enhancement for Diverse Scenes</span></a><a class="next" href="weather-generation.html"><small>Next →</small><span>Weather Image Generation (Thesis)</span></a></nav>
+                <nav class="pager" aria-label="Related research"><a class="prev" href="dynamic-illuminance.html"><small>← Previous</small><span>Dynamic Exposure Enhancement</span></a><a class="next" href="weather-generation.html"><small>Next →</small><span>Weather Image Generation</span></a></nav>
             </article>
 
             <aside class="project-aside">
                 <div class="aside-block">
                     <h2>At a glance</h2>
-                    <dl class="facts"><dt>Period</dt><dd>2024-2025</dd><dt>Models</dt><dd>CPGA-Net, CPGA-Net+</dd><dt>Status</dt><dd>CPGA-Net: journal; CPGA-Net+: preprint</dd></dl>
+                    <dl class="facts"><dt>Deployment examples</dt><dd>Core ML, TensorRT, OpenVINO</dd></dl>
                 </div>
                 <div class="aside-block toc-block">
                     <h2>On this page</h2>
                     <nav class="toc" aria-label="On this page" data-spy>
-                        <a href="#overview">Project overview</a>
-                        <a href="#cpga-net">CPGA-Net: channel prior &amp; gamma correction</a>
-                        <a href="#cpga-net-plus">CPGA-Net+: reshaping theoretical illumination</a>
-                        <a href="#driving">Atmospheric scattering for driving scenes</a>
-                        <a href="#edge-ai">Side project: edge AI deployment</a>
+                        <a href="#overview">Research focus</a>
+                        <a href="#cpga-net">Compact enhancement</a>
+                        <a href="#cpga-net-plus">Scalable enhancement</a>
+                        <a href="#driving">Exposure correction for driving</a>
+                        <a href="#edge-ai">Edge deployment</a>
                         <a href="#publications">Related publications</a>
                     </nav>
-                </div>
-                <div class="aside-block">
-                    <h2>Keywords</h2>
-                    <div class="chips"><span class="chip is-neutral">Low-Light Enhancement</span><span class="chip is-neutral">Edge AI</span><span class="chip is-neutral">Knowledge Distillation</span><span class="chip is-neutral">Explainable AI</span><span class="chip is-neutral">Model Compression</span><span class="chip is-neutral">Embedded Vision Systems</span></div>
                 </div>
             </aside>
         </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
-        <div class="lightbox-inner"><img src="" alt=""></div>
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
     </dialog>
     <footer class="site-footer">
         <div class="container">
@@ -205,8 +186,7 @@ object detection accuracy in challenging lighting, from tunnel exits to night dr
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": "2026-12-05", "author": {"h_index": 5, "citations": 92, "works": 12}, "works": {"osdiff-2026": {"id": "https://openalex.org/W7156913685", "citations": 1}, "ntire-2026": {"id": "https://openalex.org/W7155065692", "citations": 33}, "zephir-2025": {"id": "https://openalex.org/W4417295347", "citations": 0}, "ijprai-2025": {"id": "https://openalex.org/W4411295561", "citations": 39}, "jit-2025": {"id": "https://openalex.org/W4412644151", "citations": 1}, "cpganet-plus-2024": {"id": "https://openalex.org/W4403622385", "citations": 5}, "icce-2024": {"id": "https://openalex.org/W4402594302", "citations": 5}, "is3c-2023": {"id": "https://openalex.org/W4386105224", "citations": 2}, "icasi-2023": {"id": "https://openalex.org/W4384835232", "citations": 1}, "ssrn-2023": {"id": "https://openalex.org/W4387301579", "citations": 0}}}</script>
-    <script src="../script.js?v=e67b21fc"></script>
+    <script src="../script.js?v=72472c93"></script>
 </body>
 
 </html>

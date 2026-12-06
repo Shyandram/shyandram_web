@@ -9,6 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {
                 var s = document.createElement('script');
                 s.async = true;
@@ -20,21 +21,20 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dynamic Illuminance Enhancement for Diverse Scenes | Shyang-En Weng</title>
-    <meta name="description" content="Dynamic Illuminance Enhancement for Diverse Scenes — Can a shared enhancement framework address both underexposure and overexposure?">
+    <title>Dynamic Exposure Enhancement | Shyang-En Weng</title>
+    <meta name="description" content="Dynamic Exposure Enhancement — Correcting underexposure and overexposure across changing lighting conditions.">
     <link rel="canonical" href="https://shyandram.dev/projects/dynamic-illuminance.html">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Dynamic Illuminance Enhancement for Diverse Scenes | Shyang-En Weng">
-    <meta property="og:description" content="Dynamic Illuminance Enhancement for Diverse Scenes — Can a shared enhancement framework address both underexposure and overexposure?">
+    <meta property="og:title" content="Dynamic Exposure Enhancement | Shyang-En Weng">
+    <meta property="og:description" content="Dynamic Exposure Enhancement — Correcting underexposure and overexposure across changing lighting conditions.">
     <meta property="og:url" content="https://shyandram.dev/projects/dynamic-illuminance.html">
     <meta property="og:image" content="https://shyandram.dev/images/Dynamic%20Illuminance%20Enhancement/CPGADIA.webp">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="../style.css?v=c20cdca0">
+    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
 </head>
 
 <body class="">
@@ -45,9 +45,9 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
+                <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
                 <li><a href="../research.html#software">Software</a></li>
-                <li><a href="../about.html">About</a></li>
                 <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
@@ -57,67 +57,59 @@
     <main id="main">
         <header class="page-head">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">Dynamic Illuminance Adjustment</span></nav>
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Exposure Enhancement</span></nav>
                 <p class="eyebrow">2024 · Enhancement</p>
-                <h1>Dynamic Illuminance Enhancement for Diverse Scenes</h1>
-                <p class="subtitle" lang="zh-TW">面對不同亮度場景的動態照明影像增強</p>
-                <p class="page-lead">Can a shared enhancement framework address both underexposure and overexposure?</p>
-                <div class="chips"><span class="chip">Dynamic Illuminance Adjustment</span><span class="chip">Exposure Correction</span><span class="chip">NSTC-Research Project</span></div>
-                <div class="btn-row"><a href="https://github.com/Shyandram/CPGA-DIA.git" class="btn" target="_blank" rel="noopener">GitHub Repository</a></div>
+                <h1>Dynamic Exposure Enhancement</h1>
+                <p class="subtitle" lang="zh-TW">動態曝光影像增強</p>
+                <p class="page-lead">Correcting underexposure and overexposure across changing lighting conditions.</p>
+                <div class="chips"><span class="chip">Exposure correction</span><span class="chip">Gamma correction</span></div>
+                <div class="btn-row"><a href="https://github.com/Shyandram/CPGA-DIA.git" class="btn" target="_blank" rel="noopener">CPGA-DIA code</a></div>
             </div>
         </header>
 
         <div class="container project-layout">
             <article class="prose">
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+                        <a href="#overview">Exposure range</a>
+                        <a href="#cpga-dia">CPGA-DIA</a>
+                        <a href="#sgie">Scene-guided enhancement</a>
+                        <a href="#publications">Related publications</a>
+                    </nav>
+                </details>
                 <section id="overview">
-                    <h2>Project overview</h2>
+                    <h2>Exposure range</h2>
+<p>Night scenes and bright daylight can both obscure image detail. This work studies one model for both exposure extremes and a scene-guided approach for adapting to different conditions.</p>
                 <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: Illumination Spectrum analysis">
-                        <img src="../images/Dynamic%20Illuminance%20Enhancement/Illumination_Spectrum.webp" alt="Illumination Spectrum analysis" width="731" height="512" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>Illumination Spectrum analysis</figcaption>
+                    <a href="../images/Dynamic%20Illuminance%20Enhancement/Illumination_Spectrum.webp" class="figure-frame" data-zoom aria-label="Open figure: Illumination spectrum from dark to bright scenes">
+                        <img src="../images/Dynamic%20Illuminance%20Enhancement/Illumination_Spectrum.webp" alt="Illumination spectrum from dark to bright scenes" width="731" height="512" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Illumination spectrum from dark to bright scenes</figcaption>
                 </figure>
-<p>This project addresses the challenge of <strong>Dynamic Illuminance Image Enhancement</strong> in diverse
-lighting environments. From under-exposed night scenes to over-exposed daytime scenarios, the goal is to achieve
-balanced visibility. This work is supported by the NSTC-Research Project "Lightweight Multi-Task Learning for
-Dynamic Illuminance Enhancement in ADAS".</p>
+
                 </section>
                 <section id="cpga-dia">
-                    <h2>Dynamic Illuminance Adjustment (CPGA-DIA)</h2>
+                    <h2>CPGA-DIA</h2>
+<p>CPGA-DIA uses channel priors and explicit gamma correction in a shared model for low-light enhancement and overexposure correction.</p>
                 <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: CPGA-DIA architecture diagram">
+                    <a href="../images/Dynamic%20Illuminance%20Enhancement/CPGADIA.webp" class="figure-frame" data-zoom aria-label="Open figure: CPGA-DIA architecture diagram">
                         <img src="../images/Dynamic%20Illuminance%20Enhancement/CPGADIA.webp" alt="CPGA-DIA architecture diagram" width="1400" height="1060" loading="lazy" decoding="async">
-                    </button>
+                    </a>
                     <figcaption>CPGA-DIA architecture diagram</figcaption>
                 </figure>
-<p>Published in <em>Signal, Image and Video Processing</em>, this work proposes <strong>CPGA-DIA</strong>
-(Channel Prior Gamma Adjustment for Dynamic Illuminance Adjustment), a multi-task framework designed for
-<strong>Simultaneous Exposure Correction</strong>.</p>
-<ul>
-<li><strong>Unified Correction</strong>: A single framework capable of handling both low-light (under-exposed)
-and over-exposed scenes simultaneously.</li>
-<li><strong>Gamma Correction Prior</strong>: Introduces explicit gamma correction to effectively handle extreme
-lighting variations while avoiding color artifacts.</li>
-</ul>
+
                 </section>
                 <section id="sgie">
-                    <h2>Scene-Guided Image Enhancement (SGIE)</h2>
+                    <h2>Scene-guided enhancement</h2>
+<p>SGIE uses scene cues and transfer learning to adapt a gamma-based enhancement model to different lighting conditions.</p>
                 <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: Scene-Guided Image Enhancement Architecture">
-                        <img src="../images/Dynamic%20Illuminance%20Enhancement/SGIE-CPGA.webp" alt="Scene-Guided Image Enhancement Architecture" width="1155" height="538" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>Scene-Guided Image Enhancement Architecture</figcaption>
+                    <a href="../images/Dynamic%20Illuminance%20Enhancement/SGIE-CPGA.webp" class="figure-frame" data-zoom aria-label="Open figure: Scene-guided image enhancement architecture">
+                        <img src="../images/Dynamic%20Illuminance%20Enhancement/SGIE-CPGA.webp" alt="Scene-guided image enhancement architecture" width="1155" height="538" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Scene-guided image enhancement architecture</figcaption>
                 </figure>
-<p>Presented at <em>CVGIP 2024</em>, this research introduces a <strong>Scene-Guided</strong> strategy leveraging
-<strong>Transfer Learning</strong> to adapt enhancement models to complex, varied illumination environments.</p>
-<ul>
-<li><strong>Transfer Learning</strong>: Utilizes pre-trained knowledge to adapt to specific lighting domains,
-improving robustness.</li>
-<li><strong>Scene-Guided Strategy</strong>: Classifies scene characteristics to dynamically adjust enhancement
-parameters for optimal visibility.</li>
-<li><strong>Gamma Correction Prior</strong>: Retains the core benefit of gamma prior for consistent structural
-preservation.</li>
-</ul>
+
                 </section>
                 <section id="publications">
                     <h2>Related publications</h2>
@@ -126,43 +118,40 @@ preservation.</li>
                 <h3 class="pub-title">Dynamic Illuminance Adjustment for Simultaneous Exposure Correction and Low-Light Image Enhancement</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Chang-Pin Hsu, Cheng-Yen Hsiao, Ricky Christanto, Shaou-Gang Miaou</p>
                 <p class="pub-venue">Signal, Image and Video Processing · Sep 2024</p>
-                <div class="pub-foot"><a class="pub-link" href="https://doi.org/10.1007/s11760-024-03519-0" target="_blank" rel="noopener">DOI: 10.1007/s11760-024-03519-0</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://doi.org/10.1007/s11760-024-03519-0" target="_blank" rel="noopener">DOI: 10.1007/s11760-024-03519-0</a><a class="pub-project" href="dynamic-illuminance.html#cpga-dia">Project: Exposure Enhancement →</a></div>
             </article>
             <article class="pub" data-pub-id="cvgip-2024">
                 <div class="pub-tags"><span class="chip is-neutral">Conference</span></div>
                 <h3 class="pub-title">Scene-Guided Image Enhancement through Gamma Correction Prior and Transfer Learning for Varied Illumination Environments</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Cheng-Yen Hsiao, Chang-Pin Hsu, Shaou-Gang Miaou</p>
                 <p class="pub-venue">CVGIP 2024, Hualien, Taiwan · Aug 2024</p>
-                <div class="pub-foot"><a class="pub-link" href="https://drive.google.com/file/d/12UQGOyMK4EBdCErrsk_W5JYVBN7L8OD8/view?usp=sharing" target="_blank" rel="noopener">PDF</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://drive.google.com/file/d/12UQGOyMK4EBdCErrsk_W5JYVBN7L8OD8/view?usp=sharing" target="_blank" rel="noopener">PDF</a><a class="pub-project" href="dynamic-illuminance.html#sgie">Project: Exposure Enhancement →</a></div>
             </article>
                 </section>
-                <nav class="pager" aria-label="More projects"><a class="prev" href="diffusion-sr.html"><small>← Previous</small><span>Diffusion-based Real-World Super-Resolution</span></a><a class="next" href="lightweight-enhancement.html"><small>Next →</small><span>Lightweight Deep Learning for Image Enhancement</span></a></nav>
+                <nav class="pager" aria-label="Related research"><a class="prev" href="diffusion-sr.html"><small>← Previous</small><span>Real-World Super-Resolution</span></a><a class="next" href="lightweight-enhancement.html"><small>Next →</small><span>Lightweight Image Enhancement</span></a></nav>
             </article>
 
             <aside class="project-aside">
                 <div class="aside-block">
                     <h2>At a glance</h2>
-                    <dl class="facts"><dt>Context</dt><dd>NSTC Research Project & University Student Grant</dd><dt>Period</dt><dd>2024</dd></dl>
+                    <dl class="facts"><dt>Support</dt><dd>NSTC Research Project and University Student Grant</dd></dl>
                 </div>
                 <div class="aside-block toc-block">
                     <h2>On this page</h2>
                     <nav class="toc" aria-label="On this page" data-spy>
-                        <a href="#overview">Project overview</a>
-                        <a href="#cpga-dia">Dynamic Illuminance Adjustment (CPGA-DIA)</a>
-                        <a href="#sgie">Scene-Guided Image Enhancement (SGIE)</a>
+                        <a href="#overview">Exposure range</a>
+                        <a href="#cpga-dia">CPGA-DIA</a>
+                        <a href="#sgie">Scene-guided enhancement</a>
                         <a href="#publications">Related publications</a>
                     </nav>
-                </div>
-                <div class="aside-block">
-                    <h2>Keywords</h2>
-                    <div class="chips"><span class="chip is-neutral">Dynamic Illuminance Adjustment</span><span class="chip is-neutral">Low-Light Image Enhancement</span><span class="chip is-neutral">Exposure Correction</span><span class="chip is-neutral">Multi-Task Learning</span><span class="chip is-neutral">Gamma Correction</span></div>
                 </div>
             </aside>
         </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
-        <div class="lightbox-inner"><img src="" alt=""></div>
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
     </dialog>
     <footer class="site-footer">
         <div class="container">
@@ -184,8 +173,7 @@ preservation.</li>
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": "2026-12-05", "author": {"h_index": 5, "citations": 92, "works": 12}, "works": {"osdiff-2026": {"id": "https://openalex.org/W7156913685", "citations": 1}, "ntire-2026": {"id": "https://openalex.org/W7155065692", "citations": 33}, "zephir-2025": {"id": "https://openalex.org/W4417295347", "citations": 0}, "ijprai-2025": {"id": "https://openalex.org/W4411295561", "citations": 39}, "jit-2025": {"id": "https://openalex.org/W4412644151", "citations": 1}, "cpganet-plus-2024": {"id": "https://openalex.org/W4403622385", "citations": 5}, "icce-2024": {"id": "https://openalex.org/W4402594302", "citations": 5}, "is3c-2023": {"id": "https://openalex.org/W4386105224", "citations": 2}, "icasi-2023": {"id": "https://openalex.org/W4384835232", "citations": 1}, "ssrn-2023": {"id": "https://openalex.org/W4387301579", "citations": 0}}}</script>
-    <script src="../script.js?v=e67b21fc"></script>
+    <script src="../script.js?v=72472c93"></script>
 </body>
 
 </html>

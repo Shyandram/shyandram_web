@@ -25,8 +25,9 @@ variants (`IMG_4067-800.webp`, `selfie-280/560.webp`, `icons/icon-48/180.png`) a
 (`IMG_4067.JPEG`, `selfie.jpg`, `icons/icon.jpg`) are kept as sources.
 
 No ads or third-party fonts. Google Analytics (GA4, ID in `tools/build.py`) loads after the page has finished loading.
-OpenAlex metrics are embedded from `data/openalex.json` at build time; visitors do not contact OpenAlex. The initial
-snapshot is empty, so counts are omitted until a successful refresh. To update from a network with API access:
+The build renders the reviewed `data/openalex.json` snapshot as HTML. The source and retrieval date accompany the
+metrics, and visiting the page makes no OpenAlex API request. Missing counts are omitted. To refresh from a network
+with API access:
 
 ```bash
 python3 tools/update_openalex.py

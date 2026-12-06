@@ -60,6 +60,8 @@ def asset_version(name):
 COLOR_ICONS = {"orcid.svg", "google_scholar_icon.png"}
 CSS_V, JS_V = asset_version("style.css"), asset_version("script.js")
 PROJECTS = {p["slug"]: p for p in C.PROJECTS}
+PROJECT_CATALOG = tuple(
+    project for project in C.PROJECTS if not (project.get("is_topic") or project.get("is_detail")))
 with open(os.path.join(ROOT, "data", "openalex.json"), encoding="utf-8") as f:
     OPENALEX = json.load(f)
 CATEGORY_LABEL = dict(C.CATEGORIES)
@@ -83,6 +85,7 @@ def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_c
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {{
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {{
                 var s = document.createElement('script');
                 s.async = true;
@@ -97,7 +100,7 @@ def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_c
     <title>{title}</title>
     <meta name="description" content="{esc(desc)}">
     <link rel="canonical" href="{url}">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{esc(desc)}">
@@ -107,7 +110,6 @@ def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_c
     <link rel="icon" href="{p}images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="{p}images/icons/icon-180.png">
     <link rel="preload" href="{p}fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
     <link rel="stylesheet" href="{p}style.css?v={CSS_V}">{extra_head}
 </head>
 
@@ -122,7 +124,6 @@ def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_c
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{json.dumps(OPENALEX, ensure_ascii=True).replace("<", "\\u003c")}</script>
     <script src="{p}script.js?v={JS_V}"></script>
 </body>
 
@@ -131,11 +132,10 @@ def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_c
 
 
 def nav(p, active):
-    home = "" if active == "home" else p + "index.html"
     items = [
+        ("about", "About", f"{p}about.html"),
         ("research", "Research", "#research" if active == "home" else f"{p}research.html"),
         ("software", "Software", f"{p}research.html#software"),
-        ("about", "About", f"{p}about.html"),
     ]
     links = []
     for key, label, href in items:
@@ -145,7 +145,7 @@ def nav(p, active):
     links.append(f'                <li><a class="btn btn-outline" href="{C.CV_URL}" target="_blank" rel="noopener">CV</a></li>')
     return f"""    <header class="site-nav">
         <div class="container">
-            <div class="logo"><a href="{p}index.html">{C.NAME}</a></div>
+            <div class="logo"><a href="{p}index.html"{' aria-current="page"' if active == 'home' else ''}>{C.NAME}</a></div>
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
@@ -184,47 +184,92 @@ def authors_html(authors):
     return esc(authors).replace(C.NAME, f"<strong>{C.NAME}</strong>")
 
 
-def pub_html(pub, depth, *, show_type=True, show_project=True, attrs=""):
+def snapshot_date():
+    try:
+        return date.fromisoformat(OPENALEX["retrieved"]).isoformat()
+    except (KeyError, TypeError, ValueError):
+        return ""
+
+
+def is_count(value):
+    return type(value) is int and value >= 0
+
+
+def citation_link(pub_id):
+    work = (OPENALEX.get("works") or {}).get(pub_id) or {}
+    count, url, retrieved = work.get("citations"), work.get("id"), snapshot_date()
+    if not retrieved or not is_count(count) or not isinstance(url, str) or not re.fullmatch(r"https://openalex\.org/W\d+", url):
+        return ""
+    label = "citation" if count == 1 else "citations"
+    return (f'<a class="pub-link" href="{esc(url)}" target="_blank" rel="noopener" '
+            f'title="OpenAlex snapshot, retrieved {retrieved} (UTC)">{count:,} {label} · OpenAlex</a>')
+
+
+def research_metrics():
+    author = OPENALEX.get("author") or {}
+    retrieved = snapshot_date()
+    fields = (("Citations", "citations"), ("h-index", "h_index"), ("Indexed works", "works"))
+    metrics = [(label, author[key]) for label, key in fields if is_count(author.get(key))]
+    if not retrieved or not metrics:
+        return ""
+    rows = "\n".join(f'                <tr><th scope="row">{label}</th><td>{value:,}</td></tr>'
+                     for label, value in metrics)
+    return f"""<section class="research-metrics" aria-labelledby="metrics-title">
+        <h2 id="metrics-title">Research profile</h2>
+        <table class="metrics-table" aria-labelledby="metrics-title">
+            <thead><tr><th scope="col">Metric</th><th scope="col">All time</th></tr></thead>
+            <tbody>
+{rows}
+            </tbody>
+        </table>
+        <p class="metrics-date"><a href="https://openalex.org/authors/A5113014816" target="_blank" rel="noopener">OpenAlex ↗</a>
+        <span>Retrieved <time datetime="{retrieved}">{retrieved}</time> (UTC)</span></p>
+    </section>"""
+
+
+def pub_html(pub, depth, *, show_project=True, attrs="", heading="h3"):
     p = "../" * depth
-    tags = []
-    if show_type:
-        tags.append(f'<span class="chip is-neutral">{C.PUB_TYPES[pub["type"]]}</span>')
+    tags = [f'<span class="chip is-neutral">{C.PUB_TYPES[pub["type"]]}</span>']
     if pub.get("award"):
         tags.append(f'<span class="badge">{esc(pub["award"])}</span>')
     tag_row = f'\n                <div class="pub-tags">{"".join(tags)}</div>' if tags else ""
     links = "".join(
         f'<a class="pub-link" href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>' for n, u in pub["links"])
+    revision = ""
+    if pub.get("arxiv_revised"):
+        revised = date.fromisoformat(pub["arxiv_revised"])
+        revision = f' · Revised <time datetime="{revised}">{revised.day} {revised:%b %Y}</time>'
     proj = ""
     if show_project and pub.get("project"):
         pr = PROJECTS[pub["project"]]
-        slug = pub.get("project_page", pr["slug"])
+        slug = pr["slug"]
         href = f"{p}projects/{slug}.html" if depth == 0 else f"{slug}.html"
-        label = {"cpga-net": "CPGA-Net", "idas-sr": "IDaS-SR"}.get(slug, pr["short"])
-        proj = f'<a class="pub-project" href="{href}">Project: {esc(label)} →</a>'
+        if pub.get("project_section"):
+            href += f'#{pub["project_section"]}'
+        label = "Research topic" if pr.get("is_topic") else "Project"
+        proj = f'<a class="pub-project" href="{href}">{label}: {esc(pr["short"])} →</a>'
     return f"""            <article class="pub" data-pub-id="{esc(pub["id"])}"{attrs}>{tag_row}
-                <h3 class="pub-title">{esc(pub["title"])}</h3>
+                <{heading} class="pub-title">{esc(pub["title"])}</{heading}>
                 <p class="pub-authors">{authors_html(pub["authors"])}</p>
-                <p class="pub-venue">{esc(pub["venue"])} · {esc(pub["date"])}</p>
-                <div class="pub-foot">{links}{proj}</div>
+                <p class="pub-venue">{esc(pub["venue"])} · {esc(pub["date"])}{revision}</p>
+                <div class="pub-foot">{links}{proj}{citation_link(pub["id"])}</div>
             </article>"""
 
 
-def card_html(pr, depth, *, fade=True, attrs=""):
-    base = "" if depth == 0 else "../"
-    href = f"{base}projects/{pr['slug']}.html"
-    # card thumbnails are one-up from the page; project pages link with ../ already
-    thumb = f"{base}{q(pr['thumb'])}"
-    w, h = image_size(pr["thumb"])
-    badge = f'<span class="badge">{esc(pr["award"])}</span>' if pr.get("award") else ""
-    cover = " is-cover" if pr["fit"] == "cover" else ""
-    cls = "project-card fade-in" if fade else "project-card"
-    thumb_note = f'\n                    <p class="card-image-note">{esc(pr["thumb_note"])}</p>' if pr.get("thumb_note") else ""
-    return f"""            <article class="{cls}"{attrs}>
-                <a class="card-thumb{cover}" href="{href}" tabindex="-1" aria-hidden="true">
-                    <img src="{thumb}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">{badge}
-                </a>
-                <div class="card-body">{thumb_note}
-                    <p class="card-meta">{pr["year"]} · {CATEGORY_LABEL[pr["category"]]}</p>
+def card_html(pr):
+    href = f"projects/{pr['slug']}.html"
+    thumb = ""
+    if pr.get("thumb") and not pr.get("thumb_note"):
+        w, h = image_size(pr["thumb"])
+        cover = " is-cover" if pr.get("fit") == "cover" else ""
+        thumb = f"""
+                <div class="card-thumb{cover}">
+                    <img src="{q(pr['thumb'])}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">
+                </div>"""
+    badge = f'<span class="badge">{esc(pr["award"])}</span> ' if pr.get("award") else ""
+    return f"""            <article class="project-card" data-category="{pr["category"]}">{thumb}
+                <div class="card-body">
+                    <p class="card-meta">{badge}{pr["year"]} · {CATEGORY_LABEL[pr["category"]]}</p>
                     <h3><a href="{href}">{pr["title"]}</a></h3>
                     <p>{pr["summary"]}</p>
                     <span class="card-more">View project →</span>
@@ -232,8 +277,62 @@ def card_html(pr, depth, *, fade=True, attrs=""):
             </article>"""
 
 
+def theme_list():
+    items = []
+    for (_, title, description), (label, href) in zip(C.FOCUS, C.THEME_LINKS, strict=True):
+        items.append(f"""<li>
+            <h3>{esc(title)}</h3>
+            <p>{esc(description)}</p>
+            <a class="text-link internal" href="{esc(href)}">{esc(label)}</a>
+        </li>""")
+    return '<ul class="research-themes">' + "\n".join(items) + '</ul>'
+
+
+def featured_research():
+    enhancement = PROJECTS["lightweight-enhancement"]
+    enhancement_href = f'projects/{enhancement["slug"]}.html'
+    series = "\n".join(
+        f"""                    <li>
+                        <h4><a href="{enhancement_href}#{esc(work["section"])}" class="text-link internal">{esc(work["name"])}</a></h4>
+                        <p>{esc(work["contribution"])}</p>
+                        <p class="work-evidence">{esc(work["evidence"])}</p>
+                    </li>"""
+        for work in C.FEATURED_ENHANCEMENT
+    )
+    src, alt, source = C.CPGA_FIGURE
+    width, height = image_size(src)
+    sr = C.FEATURED_SR
+    sr_project = PROJECTS[sr["project"]]
+    sr_href = f'projects/{sr_project["slug"]}.html'
+    sr_methods = "\n".join(
+        f'                    <a class="text-link internal" href="{sr_href}#{esc(section)}">{esc(label)}</a>'
+        for label, section in sr["methods"])
+    return f"""        <article class="featured-work featured-lead" aria-labelledby="featured-cpga">
+            <div class="featured-copy">
+                <h3 id="featured-cpga"><a href="{enhancement_href}">{esc(enhancement["title"])}</a></h3>
+                <p class="work-question">How can image priors make low-light enhancement more efficient?</p>
+                <ul class="featured-variants">
+{series}
+                </ul>
+            </div>
+            <figure class="feature-figure">
+                <img src="{q(src)}" alt="{esc(alt)}" width="{width}" height="{height}" loading="lazy" decoding="async">
+                <figcaption>{esc(alt)} · <a href="{esc(source)}" target="_blank" rel="noopener">Paper §3 ↗</a></figcaption>
+            </figure>
+        </article>
+        <article class="featured-work">
+            <div class="featured-copy">
+                <h3><a href="{sr_href}">{esc(sr_project["title"])}</a></h3>
+                <p>{esc(sr["summary"])}</p>
+                <div class="section-actions">
+{sr_methods}
+                </div>
+            </div>
+        </article>"""
+
+
 def tl_item(date_txt, inner):
-    return f"""            <div class="timeline-item fade-in">
+    return f"""            <div class="timeline-item">
                 <div class="timeline-date">{esc(date_txt)}</div>
                 <div class="timeline-body">
 {inner}
@@ -280,9 +379,7 @@ def build_home(*, about_page=False):
 
     focus = "\n".join(
         f"                <li><span>{n}</span><strong>{t}</strong><p>{d}</p></li>" for n, t, d in C.FOCUS)
-    n_featured = sum(1 for pr in C.PROJECTS if pr["featured"])
-    featured = "\n".join(card_html(pr, 0) for pr in C.PROJECTS if pr["featured"])
-    selected = "\n".join(pub_html(pb, 0).replace('class="pub"', 'class="pub fade-in"', 1)
+    selected = "\n".join(pub_html(pb, 0)
                          for pb in C.PUBLICATIONS if pb["selected"])
     contacts = [
         ("mailto:" + C.EMAIL, "email_white_44dp.png", "Email", C.EMAIL, ""),
@@ -294,7 +391,7 @@ def build_home(*, about_page=False):
         (C.ORCID, "orcid.svg", "ORCID", "orcid.org/" + C.ORCID_ID, ' target="_blank" rel="noopener"'),
     ]
     contact_html = "\n".join(
-        f'            <a href="{u}"{t} class="contact-card fade-in"><img src="images/icons/{i}" alt="" class="contact-icon{" is-color" if i in COLOR_ICONS else ""}" '
+        f'            <a href="{u}"{t} class="contact-card"><img src="images/icons/{i}" alt="" class="contact-icon{" is-color" if i in COLOR_ICONS else ""}" '
         f'width="24" height="24" loading="lazy"><h3>{n}</h3><p>{v}</p></a>' for u, i, n, v, t in contacts)
 
     jsonld = json.dumps({
@@ -308,45 +405,60 @@ def build_home(*, about_page=False):
     body = f"""    <main id="main">
         <header class="hero">
             <div class="container hero-content">
-                <div class="hero-text fade-in">
-                    <p class="eyebrow">PhD candidate · Computer vision · Taiwan</p>
+                <div class="hero-text">
+                    <p class="eyebrow">Computer vision · PhD candidate at NYCU</p>
                     <h1>{C.NAME}</h1>
-                    <p class="hero-lead"><span lang="zh-TW">{C.NAME_ZH}</span> (Shyang) — Efficient vision. Faithful restoration.</p>
-                    <p class="hero-note">I study how image priors, learned representations, and efficient models can help restore degraded images.</p>
+                    <p class="hero-name-zh" lang="zh-TW">{C.NAME_ZH}</p>
+                    <p class="hero-lead">Efficient vision. Faithful restoration.</p>
+                    <p class="hero-note">I study how image priors and learned representations can restore degraded images with less computation.</p>
                     <div class="btn-row">
-                        <a href="#research" class="btn btn-outline">Explore the work</a>
-                        <a href="#contact" class="btn">Get in touch</a>
+                        <a href="#research" class="btn">Explore research <span aria-hidden="true">↓</span></a>
+                        <a href="#contact" class="btn btn-outline">Get in touch</a>
                     </div>
-                    <p class="hero-note">Image restoration · Low-light enhancement · Super-resolution</p>
                 </div>
-                <div class="hero-photo fade-in">
-                    <img src="images/selfie-560.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 860px) 112px, 280px" alt="Portrait of {C.NAME}" class="profile-pic" width="560" height="560" fetchpriority="high" decoding="async">
+                <div class="hero-photo">
+                    <img src="images/selfie-280.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 600px) 76px, (max-width: 860px) 132px, 204px" alt="Portrait of {C.NAME}" class="profile-pic" width="560" height="560" fetchpriority="high" decoding="async">
                 </div>
             </div>
         </header>
 
         <section id="research" class="section">
             <div class="container">
-                <div class="section-head fade-in">
+                <div class="section-head">
                     <h2 class="section-title">Featured research</h2>
                     <div class="section-actions">
                         <a href="research.html#publications" class="btn btn-outline">All publications</a>
                         <a href="{C.SCHOLAR}" class="text-link" target="_blank" rel="noopener">Google Scholar</a>
                     </div>
                 </div>
-                <div class="card-grid is-compact{' is-3' if n_featured == 3 else ''}">
-{featured}
-                </div>
+{featured_research()}
+            </div>
+        </section>
 
-                <div class="subsection-head is-tight fade-in" id="publications"><p class="eyebrow">Selected writing</p><h3>Publications</h3></div>
+        <section id="themes" class="section home-themes"><div class="container">
+            <h2 class="section-title">Research directions</h2>
+            {theme_list()}
+        </div></section>
+
+        <section id="publications" class="section">
+            <div class="container">
+                <h2 class="section-title">Selected publications</h2>
                 <div class="pub-grid is-compact">
 {selected}
                 </div>
             </div>
         </section>
 
+        <section id="research-software" class="section">
+            <div class="container entry-panel">
+                <div><h2>Research software</h2>
+                <p>Restoration implementations, deployment examples, and academic tools.</p></div>
+                <a href="research.html#software" class="text-link internal">Browse software</a>
+            </div>
+        </section>
+
         <section id="learning" class="section">
-            <div class="container learning-panel fade-in">
+            <div class="container learning-panel">
                 <p class="eyebrow">Learning &amp; education</p>
                 <h2>Pixels → Perception</h2>
                 <p>Explore learning resources on computer vision and machine learning.</p>
@@ -356,10 +468,10 @@ def build_home(*, about_page=False):
 
         <section id="about" class="section">
             <div class="container">
-                <h2 class="section-title fade-in">About</h2>
+                <h2 class="section-title">About</h2>
                 <div class="about-grid">
-                    <p class="about-copy fade-in">{esc(C.ABOUT)}</p>
-                    <ul class="focus-list fade-in">
+                    <p class="about-copy">{esc(C.ABOUT)}</p>
+                    <ul class="focus-list">
 {focus}
                     </ul>
                 </div>
@@ -368,7 +480,7 @@ def build_home(*, about_page=False):
 
         <section id="education" class="section">
             <div class="container">
-                <h2 class="section-title fade-in">Education</h2>
+                <h2 class="section-title">Education</h2>
                 <div class="timeline">
 {chr(10).join(edu)}
                 </div>
@@ -377,7 +489,7 @@ def build_home(*, about_page=False):
 
         <section id="experience" class="section">
             <div class="container">
-                <h2 class="section-title fade-in">Experience</h2>
+                <h2 class="section-title">Experience</h2>
                 <div class="timeline">
 {chr(10).join(exp)}
                 </div>
@@ -386,7 +498,7 @@ def build_home(*, about_page=False):
 
         <section id="awards" class="section">
             <div class="container">
-                <h2 class="section-title fade-in">Honors &amp; Awards</h2>
+                <h2 class="section-title">Honors &amp; Awards</h2>
                 <div class="timeline">
 {chr(10).join(awards)}
                 </div>
@@ -395,13 +507,13 @@ def build_home(*, about_page=False):
 
         <section id="contact" class="section">
             <div class="container">
-                <h2 class="section-title fade-in">Get in touch</h2>
+                <h2 class="section-title">Get in touch</h2>
                 <div class="contact-grid">
 {contact_html}
                 </div>
                 <div class="contact-actions">
-                    <a href="{C.CV_URL}" class="btn btn-outline fade-in" target="_blank" rel="noopener">Download CV</a>
-                    <a href="{C.SLIDES_URL}" class="btn btn-outline fade-in" target="_blank" rel="noopener">Research slides</a>
+                    <a href="{C.CV_URL}" class="btn btn-outline" target="_blank" rel="noopener">Download CV</a>
+                    <a href="{C.SLIDES_URL}" class="btn btn-outline" target="_blank" rel="noopener">Research slides</a>
                 </div>
             </div>
         </section>
@@ -414,14 +526,14 @@ def build_home(*, about_page=False):
         about_body = f'''    <main id="main">
         <header class="page-head"><div class="container"><p class="eyebrow">About</p>
             <h1>Background &amp; experience</h1><p class="page-lead">Education, research experience, and academic service.</p>
-            <div class="btn-row"><a class="btn btn-outline" href="#education">Education</a><a class="btn btn-outline" href="#experience">Experience</a><a class="btn btn-outline" href="#awards">Awards</a><a class="btn btn-outline" href="{C.CV_URL}" target="_blank" rel="noopener">Curriculum vitae</a></div>
+            <div class="btn-row"><a class="btn btn-outline" href="#education">Education</a><a class="btn btn-outline" href="#experience">Experience</a><a class="btn btn-outline" href="#awards">Awards</a><a class="btn btn-outline" href="research.html#service">Academic service</a><a class="btn btn-outline" href="{C.CV_URL}" target="_blank" rel="noopener">Curriculum vitae ↗</a><a class="btn btn-outline" href="mailto:{C.EMAIL}">Email</a></div>
         </div></header>
 {biography}
     </main>'''
         return page(title=f"About | {C.NAME}", desc=f"Background and experience of {C.NAME}.",
                     path="about.html", depth=0, body=about_body, nav_active="about")
-    about_summary = f'''        <section id="about" class="section"><div class="container">
-            <h2 class="section-title">About</h2><p class="about-copy">{esc(C.ABOUT)}</p>
+    about_summary = f'''        <section id="about" class="section home-about"><div class="container">
+            <h2 class="section-title">About</h2><p class="about-copy">I’m a PhD candidate in Computer Science at NYCU. My research spans low-light enhancement and real-world super-resolution.</p>
             <div class="about-more section-actions">
                 <a id="education" class="text-link internal" href="about.html#education">Education</a>
                 <a id="experience" class="text-link internal" href="about.html#experience">Experience</a>
@@ -434,18 +546,15 @@ def build_home(*, about_page=False):
     body = body[:research_start] + about_summary + body[research_start:about_start] + body[contact_start:]
     return page(
         title=f"{C.NAME} | Computer Vision Researcher", desc="Personal website of Shyang-En Weng, Computer Vision and Deep Learning Researcher.",
-        path="", depth=0, body=body, nav_active="home",
-        extra_head=f'\n    <link rel="preload" as="image" href="images/IMG_4067-800.webp" media="(max-width: 899px)" fetchpriority="high">\n    <link rel="preload" as="image" href="images/IMG_4067.webp" media="(min-width: 900px)" fetchpriority="high">\n    <script type="application/ld+json">{jsonld}</script>')
+        path="", depth=0, body=body, nav_active="home", body_class="home-page",
+        extra_head=f'\n    <script type="application/ld+json">{jsonld}</script>')
 
 
 # ---------------------------------------------------------------------------
 # Research page
 # ---------------------------------------------------------------------------
 def build_research():
-    n_proj, n_pub = len(C.PROJECTS), len(C.PUBLICATIONS)
-    n_awards = sum(1 for pr in C.PROJECTS if pr.get("award"))
-    cards = "\n".join(
-        card_html(pr, 0, attrs=f' data-category="{pr["category"]}"') for pr in C.PROJECTS)
+    cards = "\n".join(card_html(pr) for pr in PROJECT_CATALOG)
     cat_buttons = "".join(
         f'<button type="button" class="filter" data-filter="{k}" aria-pressed="{str(k == "all").lower()}">{v}</button>'
         for k, v in C.CATEGORIES)
@@ -454,7 +563,8 @@ def build_research():
     groups = []
     for y in years:
         items = "\n".join(
-            pub_html(pb, 0, attrs=f' data-type="{pb["type"]}"') for pb in C.PUBLICATIONS if pb["year"] == y)
+            pub_html(pb, 0, attrs=f' data-type="{pb["type"]}"', heading="h4")
+            for pb in C.PUBLICATIONS if pb["year"] == y)
         groups.append(f"""        <div class="year-group" data-group>
             <h3>{y}</h3>
             <div>
@@ -468,50 +578,28 @@ def build_research():
     review_chips = "".join(
         f'<span class="chip is-neutral">{esc(j)}</span>' for j, _y, _n in C.REVIEWING)
     software_tools = "\n".join(
-        f'<li class="side-item"><div class="side-main"><h3>{esc(sp["name"])}</h3>'
+        f'<li class="side-item"><div class="side-main"><h4>{esc(sp["name"])}</h4>'
         f'<p>{esc(sp["summary"])}</p></div><div class="side-links">'
         + "".join(f'<a class="text-link" href="{esc(url)}" target="_blank" rel="noopener">{esc(label)}</a>'
                   for label, url in sp["links"])
         + '</div></li>' for sp in C.SIDE_PROJECTS)
     body = f"""    <main id="main">
         <header class="page-head">
-            <div class="container">
+            <div class="container research-header">
+                <div class="research-intro">
                 <p class="eyebrow">Research</p>
                 <h1>Research &amp; publications</h1>
-                <p class="page-lead">Image restoration, low-light enhancement, super-resolution and object detection — from lightweight models for edge devices to diffusion-based restoration.</p>
-                <div class="btn-row">
-                    <a href="{C.SCHOLAR}" class="btn" target="_blank" rel="noopener">Google Scholar</a>
-                    <a href="https://openalex.org/authors/A5113014816" class="btn btn-outline" target="_blank" rel="noopener">OpenAlex</a>
-                    <a href="{C.ORCID}" class="btn btn-outline" target="_blank" rel="noopener">ORCID</a>
-                    <a href="{C.GITHUB}" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
-                </div>
-                <div class="stat-row">
-                    <div class="stat"><strong>{n_proj}</strong><span>Projects</span></div>
-                    <div class="stat"><strong>{n_pub}</strong><span>Works listed on this site</span></div>
-                    <div class="stat"><strong>{n_awards}</strong><span>Award-winning projects</span></div>
-                </div>
-                <section class="research-metrics" id="research-metrics" hidden aria-labelledby="metrics-title">
-                    <div class="metrics-head">
-                        <div><p class="eyebrow">Author metrics</p><h2 id="metrics-title">Research profile</h2></div>
-                        <a class="metrics-source" href="https://openalex.org/authors/A5113014816" target="_blank" rel="noopener">OpenAlex ↗</a>
-                    </div>
-                    <dl class="metrics-grid">
-                        <div class="metric-card"><dt>h-index</dt><dd data-metric="h-index"></dd></div>
-                        <div class="metric-card"><dt>Citations</dt><dd data-metric="citations"></dd></div>
-                        <div class="metric-card"><dt>Indexed works</dt><dd data-metric="works"></dd></div>
-                    </dl>
-                    <p class="metrics-date">OpenAlex snapshot · retrieved <time data-metric-date></time> (UTC)</p>
-                </section>
-                <div class="callout">
-                    <div>
-                        <p class="eyebrow">Currently</p>
-                        <p>Diffusion models for real-world super-resolution at NYCU's ACM Lab.</p>
-                    </div>
+                <p class="page-lead">Explore how image priors, learned degradation models, and generative methods address different parts of image restoration.</p>
                     <div class="btn-row">
-                        <a class="pub-link" href="https://arxiv.org/abs/2604.24136" target="_blank" rel="noopener">arXiv:2604.24136</a>
-                        <a class="pub-link" href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">arXiv:2512.10340</a>
+                        <a href="#publications" class="btn">Browse publications</a>
+                        <a href="{C.SCHOLAR}" class="btn btn-outline" target="_blank" rel="noopener">Google Scholar ↗</a>
+                    </div>
+                    <div class="section-actions profile-links">
+                        <a href="{C.ORCID}" class="text-link" target="_blank" rel="noopener">ORCID</a>
+                        <a href="{C.GITHUB}" class="text-link" target="_blank" rel="noopener">GitHub</a>
                     </div>
                 </div>
+                {research_metrics()}
             </div>
         </header>
 
@@ -528,12 +616,11 @@ def build_research():
 
         <section id="directions" class="section">
             <div class="container">
-                <p class="eyebrow">Research directions</p>
-                <h2 class="section-title">From priors to restoration</h2>
-                <ul class="focus-list">{"".join(f'<li><span>{n}</span><strong>{t}</strong><p>{d}</p></li>' for n, t, d in C.FOCUS)}</ul>
+                <h2 class="section-title">Research atlas</h2>
+                {theme_list()}
                 <div class="research-path">
                     <p class="eyebrow">Research evolution</p>
-                    <p>From efficient dehazing and prior-driven illumination enhancement to learned degradation representations and one-step diffusion for super-resolution, these projects explore how priors and computation shape image restoration.</p>
+                    <p><a href="projects/dehazing-sr.html">Image dehazing</a> examines where to spend computation in a restoration pipeline. <a href="projects/lightweight-enhancement.html">Lightweight image enhancement</a> uses illumination priors to reduce that cost. <a href="projects/diffusion-sr.html">Real-world super-resolution</a> studies how degradation cues and controlled generation can recover detail.</p>
                 </div>
             </div>
         </section>
@@ -544,7 +631,7 @@ def build_research():
                     <h2 class="section-title">Projects</h2>
                     <span class="muted" data-count role="status" aria-live="polite"></span>
                 </div>
-                <div class="filters" role="group" aria-label="Filter projects" data-filter-group="category" data-target="project-list">{cat_buttons}</div>
+                <div class="filters" role="group" aria-label="Filter projects" data-filter-group="category" data-target="project-list" hidden>{cat_buttons}</div>
                 <div class="card-grid is-3" id="project-list">
 {cards}
                 </div>
@@ -557,11 +644,19 @@ def build_research():
                     <h2 class="section-title">Publications</h2>
                     <span class="muted" data-count role="status" aria-live="polite"></span>
                 </div>
-                <div class="filters" role="group" aria-label="Filter publications" data-filter-group="type" data-target="pub-list">{type_buttons}</div>
+                <div class="publication-search" hidden>
+                    <label for="paper-search">Search publications</label>
+                    <input id="paper-search" type="search" placeholder="Title, author or venue">
+                </div>
+                <div class="filters" role="group" aria-label="Filter publications" data-filter-group="type" data-target="pub-list" hidden>{type_buttons}</div>
+                <div class="filter-empty" hidden>
+                    <p>No publications match your search and filter.</p>
+                    <button class="btn btn-outline" type="button" data-reset-publications>Clear search and filters</button>
+                </div>
                 <div id="pub-list">
 {chr(10).join(groups)}
                 </div>
-                <div class="service">
+                <div class="service" id="service">
                     <h3>Peer review <a href="{C.ORCID}" class="text-link" target="_blank" rel="noopener">ORCID</a></h3>
                     <div class="chips">{review_chips}</div>
                 </div>
@@ -570,68 +665,90 @@ def build_research():
         <section id="software" class="section">
             <div class="container">
                 <div class="section-head"><div><p class="eyebrow">Open source</p><h2 class="section-title">Software</h2></div></div>
-                <p class="software-intro">Research code and tools already featured on this site. See each repository for its documentation and availability.</p>
+                <p class="software-intro">Public implementations for restoration research and tools for academic workflows.</p>
                 <h3 class="software-heading">Research models</h3>
                 <ul class="side-list software-list">
-                    <li class="side-item"><div class="side-main"><h3>CPGA-Net &amp; CPGA-Net+</h3><p>Research models for lightweight low-light image enhancement.</p></div><div class="side-links"><a class="text-link" href="https://github.com/Shyandram/CPGA-Net-Pytorch" target="_blank" rel="noopener">CPGA-Net</a><a class="text-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">CPGA-Net+</a><a class="text-link internal" href="projects/lightweight-enhancement.html">Research</a></div></li>
-                    <li class="side-item"><div class="side-main"><h3>CPGA-DIA</h3><p>Research code for dynamic illuminance adjustment.</p></div><div class="side-links"><a class="text-link" href="https://github.com/Shyandram/CPGA-DIA" target="_blank" rel="noopener">GitHub</a><a class="text-link internal" href="projects/dynamic-illuminance.html">Research</a></div></li>
+                    <li class="side-item"><div class="side-main"><h4>CPGA-Net &amp; CPGA-Net+</h4><p>Research models for lightweight low-light image enhancement.</p></div><div class="side-links"><a class="text-link" href="https://github.com/Shyandram/CPGA-Net-Pytorch" target="_blank" rel="noopener">CPGA-Net</a><a class="text-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">CPGA-Net+</a><a class="text-link internal" href="projects/lightweight-enhancement.html">Research</a></div></li>
+                    <li class="side-item"><div class="side-main"><h4>CPGA-DIA</h4><p>Research code for dynamic illuminance adjustment.</p></div><div class="side-links"><a class="text-link" href="https://github.com/Shyandram/CPGA-DIA" target="_blank" rel="noopener">GitHub</a><a class="text-link internal" href="projects/dynamic-illuminance.html">Research</a></div></li>
                 </ul>
                 <h3 class="software-heading">Tools</h3>
                 <ul class="side-list software-list">{software_tools}</ul>
                 <h3 class="software-heading">Deployment examples</h3>
-                <p class="software-intro">Deployment examples are linked from the <a class="text-link internal" href="projects/lightweight-enhancement.html#edge-ai">lightweight enhancement project</a>.</p>
+                <p class="software-intro">See the <a class="text-link internal" href="projects/lightweight-enhancement.html#edge-ai">lightweight enhancement project</a> for deployment implementations.</p>
+                <h3 class="software-heading">Learning resources</h3>
+                <p class="software-intro"><a class="text-link" href="{C.BLOG}" target="_blank" rel="noopener">Pixels → Perception</a> · Computer vision and machine learning notes.</p>
             </div>
         </section>
     </main>"""
     return page(
         title=f"Research & Publications | {C.NAME}".replace("&", "&amp;"),
         desc="Research portfolio and publications of Shyang-En Weng: image restoration, low-light enhancement, super-resolution and object detection.",
-        path="research.html", depth=0, body=body, nav_active="research")
+        path="research.html", depth=0, body=body, nav_active="research", body_class="research-page")
 
 
 # ---------------------------------------------------------------------------
 # Project pages
 # ---------------------------------------------------------------------------
-def figure_html(src, alt):
+def figure_html(src, alt, source=None):
     w, h = image_size(src)
+    path = "../" + q(src)
+    reference = f' · <a href="{esc(source)}" target="_blank" rel="noopener">Paper figure ↗</a>' if source else ""
     return f"""                <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: {esc(alt)}">
-                        <img src="../{q(src)}" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>{esc(alt)}</figcaption>
+                    <a href="{path}" class="figure-frame" data-zoom aria-label="Open figure: {esc(alt)}">
+                        <img src="{path}" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>{esc(alt)}{reference}</figcaption>
                 </figure>"""
 
 
-def build_project(i, pr):
-    prev_pr = C.PROJECTS[i - 1] if i is not None and i > 0 else None
-    next_pr = C.PROJECTS[i + 1] if i is not None and i < len(C.PROJECTS) - 1 else None
+def evaluation_html(evaluation):
+    headings = "".join(f'<th scope="col">{esc(label)}</th>' for label in evaluation["columns"])
+    rows = "\n".join(f'<tr><th scope="row">{esc(name)}</th>'
+                     + "".join(f'<td>{esc(value)}</td>' for value in values) + '</tr>'
+                     for name, *values in evaluation["rows"])
+    return f"""<table class="evaluation-table">
+        <caption>{esc(evaluation["caption"])}</caption>
+        <thead><tr>{headings}</tr></thead>
+        <tbody>{rows}</tbody>
+    </table>
+    <p class="evidence-source">{esc(evaluation["note"])}
+        <a href="{esc(evaluation["source"])}" target="_blank" rel="noopener">See the evaluation and visual examples ↗</a></p>"""
 
+
+def build_project(pr):
+    slug = pr["slug"]
     sections = []
     for s in pr["sections"]:
-        figs = "\n".join(figure_html(src, alt) for src, alt in s.get("figures", []))
+        figs = "\n".join(figure_html(*figure) for figure in s.get("figures", []))
         figs = figs + "\n" if figs else ""
-        # figures first inside overview; elsewhere text then figure reads naturally, so put figure first too
+        evidence = evaluation_html(pr["evaluation"]) if s["id"] == "evidence" and pr.get("evaluation") else ""
         sections.append(f"""                <section id="{s["id"]}">
                     <h2>{s["title"]}</h2>
-{figs}{s["html"].strip()}
+{s["html"].strip()}
+{figs}{evidence}
                 </section>""")
-    pubs = [pb for pb in C.PUBLICATIONS if pb.get("project") == pr["slug"] or pb["id"] in pr.get("publication_ids", [])]
+    related_slugs = {slug}
+    related_slugs.update(p["slug"] for p in C.PROJECTS if p.get("parent_project") == slug)
+    pubs = [pb for pb in C.PUBLICATIONS
+            if pb.get("project") in related_slugs or pb["id"] in pr.get("publication_ids", ())]
+    pub_heading = "Publication" if len(pubs) == 1 else "Related publications"
     if pubs:
-        pub_items = "\n".join(pub_html(pb, 1, show_project=False) for pb in pubs)
+        pub_items = "\n".join(
+            pub_html(pb, 1, show_project=pb.get("project") != slug or bool(pb.get("project_section")))
+            for pb in pubs)
         sections.append(f"""                <section id="publications">
-                    <h2>Related publications</h2>
+                    <h2>{pub_heading}</h2>
 {pub_items}
                 </section>""")
     if pr.get("bibtex"):
         sections.append(f'''                <section id="citation"><h2>Citation</h2>
-                    <pre class="citation"><code>{esc(pr["bibtex"])}</code></pre>
+                    <pre class="citation" tabindex="0" aria-label="BibTeX"><code>{esc(pr["bibtex"])}</code></pre>
                 </section>''')
 
-    toc_items = [(s["id"], s["title"]) for s in pr["sections"]] + ([("publications", "Related publications")] if pubs else []) + ([("citation", "Citation")] if pr.get("bibtex") else [])
+    toc_items = [(s["id"], s["title"]) for s in pr["sections"]] + ([("publications", pub_heading)] if pubs else []) + ([("citation", "Citation")] if pr.get("bibtex") else [])
     toc = "\n".join(f'                        <a href="#{i}">{t}</a>' for i, t in toc_items)
 
     facts = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in pr["facts"])
-    kws = "".join(f'<span class="chip is-neutral">{esc(k)}</span>' for k in pr["keywords"])
     chips = "".join(f'<span class="chip">{esc(c)}</span>' for c in pr["chips"])
     btns = "".join(
         f'<a href="{esc(u)}" class="btn{" btn-outline" if n else ""}" target="_blank" rel="noopener">{esc(l)}</a>'
@@ -640,15 +757,26 @@ def build_project(i, pr):
     award = f' <span class="badge" style="margin-left:.6rem">{esc(pr["award"])}</span>' if pr.get("award") else ""
 
     pager = []
-    if prev_pr:
-        pager.append(f'<a class="prev" href="{prev_pr["slug"]}.html"><small>← Previous</small><span>{prev_pr["title"]}</span></a>')
-    if next_pr:
-        pager.append(f'<a class="next" href="{next_pr["slug"]}.html"><small>Next →</small><span>{next_pr["title"]}</span></a>')
+    breadcrumb = '<a href="../research.html#directions">Research topics</a>' if pr.get("is_topic") else '<a href="../research.html#projects">Projects</a>'
+    if pr.get("parent_project"):
+        parent = PROJECTS[pr["parent_project"]]
+        pager.append(f'<a href="{parent["slug"]}.html"><small>Related research →</small><span>{parent["title"]}</span></a>')
+        if pr.get("is_detail"):
+            breadcrumb = f'<a href="{parent["slug"]}.html">{esc(parent["title"])}</a>'
+    elif not pr.get("is_topic"):
+        index = PROJECT_CATALOG.index(pr)
+        if index > 0:
+            prev_pr = PROJECT_CATALOG[index - 1]
+            pager.append(f'<a class="prev" href="{prev_pr["slug"]}.html"><small>← Previous</small><span>{prev_pr["title"]}</span></a>')
+        if index < len(PROJECT_CATALOG) - 1:
+            next_pr = PROJECT_CATALOG[index + 1]
+            pager.append(f'<a class="next" href="{next_pr["slug"]}.html"><small>Next →</small><span>{next_pr["title"]}</span></a>')
+    pager_html = f'\n                <nav class="pager" aria-label="Related research">{"".join(pager)}</nav>' if pager else ""
 
     body = f"""    <main id="main">
         <header class="page-head">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">{pr["short"]}</span></nav>
+                <nav class="breadcrumb" aria-label="Breadcrumb">{breadcrumb}<span aria-hidden="true">/</span><span aria-current="page">{esc(pr["short"])}</span></nav>
                 <p class="eyebrow">{pr["year"]} · {CATEGORY_LABEL[pr["category"]]}{award}</p>
                 <h1>{pr["title"]}</h1>
                 <p class="subtitle" lang="zh-TW">{pr["title_zh"]}</p>
@@ -659,8 +787,13 @@ def build_project(i, pr):
 
         <div class="container project-layout">
             <article class="prose">
-{chr(10).join(sections)}
-                <nav class="pager" aria-label="More projects">{"".join(pager)}</nav>
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+{toc}
+                    </nav>
+                </details>
+{chr(10).join(sections)}{pager_html}
             </article>
 
             <aside class="project-aside">
@@ -674,16 +807,13 @@ def build_project(i, pr):
 {toc}
                     </nav>
                 </div>
-                <div class="aside-block">
-                    <h2>Keywords</h2>
-                    <div class="chips">{kws}</div>
-                </div>
             </aside>
         </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
-        <div class="lightbox-inner"><img src="" alt=""></div>
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
     </dialog>"""
     plain_title = pr["title"].replace("&amp;", "&")
     return page(
@@ -723,11 +853,10 @@ def main():
     write("about.html", build_home(about_page=True))
     write("research.html", build_research())
     write("404.html", build_404())
-    for i, pr in enumerate(C.PROJECTS):
-        write(f"projects/{pr['slug']}.html", build_project(i, pr))
-    for pr in (C.CPGA_PROJECT, C.IDAS_PROJECT):
-        write(f"projects/{pr['slug']}.html", build_project(None, pr))
-    urls = [""] + ["research.html", "about.html", "projects/cpga-net.html", "projects/idas-sr.html"] + [f"projects/{p['slug']}.html" for p in C.PROJECTS]
+    for pr in C.PROJECTS:
+        write(f"projects/{pr['slug']}.html", build_project(pr))
+    urls = ["", "research.html", "about.html"] + [
+        f"projects/{p['slug']}.html" for p in C.PROJECTS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{C.SITE_URL}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {C.SITE_URL}sitemap.xml\n")

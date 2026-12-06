@@ -9,6 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {
                 var s = document.createElement('script');
                 s.async = true;
@@ -20,21 +21,20 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IDaS-SR | Shyang-En Weng</title>
-    <meta name="description" content="IDaS-SR — One-step diffusion for real-world super-resolution with controllable restoration and generation.">
+    <title>Controllable One-Step Super-Resolution | Shyang-En Weng</title>
+    <meta name="description" content="Controllable One-Step Super-Resolution — One-step super-resolution with control over how much detail the model generates.">
     <link rel="canonical" href="https://shyandram.dev/projects/idas-sr.html">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="IDaS-SR | Shyang-En Weng">
-    <meta property="og:description" content="IDaS-SR — One-step diffusion for real-world super-resolution with controllable restoration and generation.">
+    <meta property="og:title" content="Controllable One-Step Super-Resolution | Shyang-En Weng">
+    <meta property="og:description" content="Controllable One-Step Super-Resolution — One-step super-resolution with control over how much detail the model generates.">
     <meta property="og:url" content="https://shyandram.dev/projects/idas-sr.html">
     <meta property="og:image" content="https://shyandram.dev/images/selfie.jpg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="../style.css?v=c20cdca0">
+    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
 </head>
 
 <body class="">
@@ -45,9 +45,9 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
+                <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
                 <li><a href="../research.html#software">Software</a></li>
-                <li><a href="../about.html">About</a></li>
                 <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
@@ -57,42 +57,56 @@
     <main id="main">
         <header class="page-head">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">IDaS-SR</span></nav>
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="diffusion-sr.html">Real-World Super-Resolution</a><span aria-hidden="true">/</span><span aria-current="page">One-Step Restoration</span></nav>
                 <p class="eyebrow">2026 · Restoration & SR</p>
-                <h1>IDaS-SR</h1>
-                <p class="subtitle" lang="zh-TW">單步擴散真實影像超解析度</p>
-                <p class="page-lead">One-step diffusion for real-world super-resolution with controllable restoration and generation.</p>
-                <div class="chips"><span class="chip">Super-resolution</span><span class="chip">One-step diffusion</span><span class="chip">arXiv preprint</span></div>
+                <h1>Controllable One-Step Super-Resolution</h1>
+                <p class="subtitle" lang="zh-TW">可控單步影像超解析度</p>
+                <p class="page-lead">One-step super-resolution with control over how much detail the model generates.</p>
+                <div class="chips"><span class="chip">Super-resolution</span><span class="chip">One-step diffusion</span></div>
                 <div class="btn-row"><a href="https://arxiv.org/abs/2604.24136" class="btn" target="_blank" rel="noopener">Read the preprint</a></div>
             </div>
         </header>
 
         <div class="container project-layout">
             <article class="prose">
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+                        <a href="#question">Research question</a>
+                        <a href="#approach">Method</a>
+                        <a href="#evidence">Evaluation and limitations</a>
+                        <a href="#publications">Publication</a>
+                        <a href="#citation">Citation</a>
+                    </nav>
+                </details>
                 <section id="question">
                     <h2>Research question</h2>
-<p>How can one-step diffusion for real-world super-resolution retain control over the balance between restoration fidelity and generative variation?</p>
+<p>Can a single diffusion step preserve control over fidelity and perceptual realism?</p>
+
                 </section>
                 <section id="approach">
-                    <h2>Core idea</h2>
-<p>IDaS-SR uses manifold anchoring to align the low-quality latent with the pretrained diffusion trajectory. Its sampling strategy reintroduces controlled stochasticity, allowing a single parameter to navigate the fidelity–realism trade-off.</p>
+                    <h2>Method</h2>
+<p>Manifold inversion aligns the low-quality latent with the pretrained diffusion trajectory. A steering parameter adjusts the amount of stochasticity during sampling.</p>
+
                 </section>
                 <section id="evidence">
                     <h2>Evaluation and limitations</h2>
-<p>The <a href="https://arxiv.org/html/2604.24136v3" target="_blank" rel="noopener">preprint</a> evaluates on paired RealSR and DRealSR and unpaired RealPhoto60, using perceptual and fidelity metrics. Comparisons use a single diffusion sampling step and a default steering setting of 0.6. Its limitations section notes that auxiliary modules add parameters and inference cost compared with minimal one-step methods. See the preprint for the full experiments and evaluation conditions.</p>
+<p>Evaluation uses paired RealSR and DRealSR and unpaired RealPhoto60. The main comparison sets steering to 0.6. Auxiliary modules add inference cost relative to simpler one-step models.</p>
+<p><a href="https://arxiv.org/html/2604.24136v3#S4" target="_blank" rel="noopener">Evaluation settings and examples ↗</a> · <a href="https://arxiv.org/html/2604.24136v3#S1" target="_blank" rel="noopener">Steering comparison in Figure 1 ↗</a></p>
+
                 </section>
                 <section id="publications">
-                    <h2>Related publications</h2>
+                    <h2>Publication</h2>
             <article class="pub" data-pub-id="osdiff-2026">
                 <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
                 <h3 class="pub-title">Bridging Restoration and Generation in One-step Diffusion for Real-World Image Super-Resolution</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Yi-Cheng Liao, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang</p>
-                <p class="pub-venue">arXiv preprint · Apr 2026</p>
-                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2604.24136" target="_blank" rel="noopener">arXiv:2604.24136</a></div>
+                <p class="pub-venue">arXiv preprint · 27 Apr 2026 · Revised <time datetime="2026-08-24">24 Aug 2026</time></p>
+                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2604.24136v3" target="_blank" rel="noopener">arXiv:2604.24136v3</a><a class="pub-project" href="diffusion-sr.html#one-step">Project: Real-World SR →</a><a class="pub-link" href="https://openalex.org/W7156913685" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">1 citation · OpenAlex</a></div>
             </article>
                 </section>
                 <section id="citation"><h2>Citation</h2>
-                    <pre class="citation"><code>@article{weng2026idassr,
+                    <pre class="citation" tabindex="0" aria-label="BibTeX"><code>@article{weng2026idassr,
   title = {Bridging Restoration and Generation in One-step Diffusion for Real-World Image Super-Resolution},
   author = {Weng, Shyang-En and Liao, Yi-Cheng and Xu, Yu-Syuan and Yuan, Chia-Hung and Chiu, Wei-Chen and Huang, Ching-Chun},
   journal = {arXiv preprint arXiv:2604.24136},
@@ -100,34 +114,31 @@
   doi = {10.48550/arXiv.2604.24136}
 }</code></pre>
                 </section>
-                <nav class="pager" aria-label="More projects"></nav>
+                <nav class="pager" aria-label="Related research"><a href="diffusion-sr.html"><small>Related research →</small><span>Real-World Super-Resolution</span></a></nav>
             </article>
 
             <aside class="project-aside">
                 <div class="aside-block">
                     <h2>At a glance</h2>
-                    <dl class="facts"><dt>Status</dt><dd>arXiv preprint, 2026</dd><dt>Role</dt><dd>First author</dd><dt>Task</dt><dd>Real-world super-resolution</dd></dl>
+                    <dl class="facts"><dt>Task</dt><dd>Real-world super-resolution</dd><dt>Sampling</dt><dd>One diffusion step</dd></dl>
                 </div>
                 <div class="aside-block toc-block">
                     <h2>On this page</h2>
                     <nav class="toc" aria-label="On this page" data-spy>
                         <a href="#question">Research question</a>
-                        <a href="#approach">Core idea</a>
+                        <a href="#approach">Method</a>
                         <a href="#evidence">Evaluation and limitations</a>
-                        <a href="#publications">Related publications</a>
+                        <a href="#publications">Publication</a>
                         <a href="#citation">Citation</a>
                     </nav>
-                </div>
-                <div class="aside-block">
-                    <h2>Keywords</h2>
-                    <div class="chips"><span class="chip is-neutral">Image restoration</span><span class="chip is-neutral">Diffusion models</span><span class="chip is-neutral">Super-resolution</span></div>
                 </div>
             </aside>
         </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
-        <div class="lightbox-inner"><img src="" alt=""></div>
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
     </dialog>
     <footer class="site-footer">
         <div class="container">
@@ -149,8 +160,7 @@
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": "2026-12-05", "author": {"h_index": 5, "citations": 92, "works": 12}, "works": {"osdiff-2026": {"id": "https://openalex.org/W7156913685", "citations": 1}, "ntire-2026": {"id": "https://openalex.org/W7155065692", "citations": 33}, "zephir-2025": {"id": "https://openalex.org/W4417295347", "citations": 0}, "ijprai-2025": {"id": "https://openalex.org/W4411295561", "citations": 39}, "jit-2025": {"id": "https://openalex.org/W4412644151", "citations": 1}, "cpganet-plus-2024": {"id": "https://openalex.org/W4403622385", "citations": 5}, "icce-2024": {"id": "https://openalex.org/W4402594302", "citations": 5}, "is3c-2023": {"id": "https://openalex.org/W4386105224", "citations": 2}, "icasi-2023": {"id": "https://openalex.org/W4384835232", "citations": 1}, "ssrn-2023": {"id": "https://openalex.org/W4387301579", "citations": 0}}}</script>
-    <script src="../script.js?v=e67b21fc"></script>
+    <script src="../script.js?v=72472c93"></script>
 </body>
 
 </html>

@@ -3,51 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-    // The optional snapshot is embedded at build time; visitors make no OpenAlex request.
-    let snapshot;
-    try { snapshot = JSON.parse(document.getElementById('openalex-data')?.textContent || '{}'); }
-    catch { snapshot = {}; }
-    const metrics = $('#research-metrics');
-    const author = snapshot.author;
-    if (metrics && snapshot.retrieved && author) {
-        const values = [author.h_index, author.citations, author.works];
-        if (values.every(value => Number.isInteger(value) && value >= 0)) {
-            ['h-index', 'citations', 'works'].forEach((name, i) => {
-                $(`[data-metric="${name}"]`, metrics).textContent = values[i].toLocaleString();
-            });
-            const time = $('[data-metric-date]', metrics);
-            time.dateTime = snapshot.retrieved;
-            time.textContent = snapshot.retrieved;
-            metrics.hidden = false;
-        }
-    }
-    if (snapshot.retrieved && snapshot.works) {
-        $$('.pub').forEach(pub => {
-            const work = snapshot.works[pub.dataset.pubId];
-            if (!work || !Number.isInteger(work.citations) || work.citations < 0 ||
-                !/^https:\/\/openalex\.org\/W\d+$/.test(work.id)) return;
-            const foot = $('.pub-foot', pub);
-            if (!foot) return;
-            const link = document.createElement('a');
-            link.className = 'pub-link';
-            link.href = work.id;
-            link.target = '_blank';
-            link.rel = 'noopener';
-            link.textContent = `${work.citations} ${work.citations === 1 ? 'citation' : 'citations'} · OpenAlex (${snapshot.retrieved})`;
-            foot.append(link);
-        });
-    }
-
-    // ---- Scroll reveal ----
-    const reveal = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('visible');
-            reveal.unobserve(entry.target);
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    $$('.fade-in').forEach(el => reveal.observe(el));
-
     // ---- Scroll spy: marks the link whose in-page target is currently in view ----
     // Used by the main nav (home), the research tabs and the project table of contents.
     const spy = (links) => {
@@ -88,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     onScroll();
 
-    if (topBtn) topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    if (topBtn) topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'auto' }));
 
     if (toggle && menu) {
         const setOpen = (open) => {
@@ -97,46 +52,96 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
         menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+        document.documentElement.classList.add('js');
     }
 
-    // ---- Filters (research page): buttons with data-filter control items with data-<attr> ----
+    // Keep the archive state in the URL so Back can restore it after a project visit.
     $$('[data-filter-group]').forEach(group => {
-        const attr = group.dataset.filterGroup;               // e.g. "category" or "type"
+        const attr = group.dataset.filterGroup;
         const scope = document.getElementById(group.dataset.target);
         if (!scope) return;
         const items = $$(`[data-${attr}]`, scope);
         const buttons = $$('.filter', group);
-        const counter = $('[data-count]', scope.parentElement || document);
+        const section = scope.closest('section');
+        const counter = $('[data-count]', section);
+        const search = $('#paper-search', section);
+        const empty = $('.filter-empty', section);
+        const reset = $('[data-reset-publications]', section);
+        const searchText = items.map(item => ['.pub-title', '.pub-authors', '.pub-venue']
+            .map(sel => $(sel, item)?.textContent || '').join(' ').toLowerCase());
+        let selected = 'all';
 
-        const apply = (value) => {
-            buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === value)));
+        const apply = (value, save = false) => {
+            selected = buttons.some(button => button.dataset.filter === value) ? value : 'all';
+            const query = search?.value.trim() || '';
+            const terms = query.toLowerCase().split(/\s+/);
+            buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === selected)));
             let shown = 0;
-            items.forEach(item => {
-                const match = value === 'all' || item.dataset[attr] === value;
-                item.hidden = !match;
-                if (match) shown++;
+            items.forEach((item, i) => {
+                const typeMatches = selected === 'all' || item.dataset[attr] === selected;
+                const textMatches = !search || terms.every(term => searchText[i].includes(term));
+                item.hidden = !typeMatches || !textMatches;
+                if (!item.hidden) shown++;
             });
-            // hide year groups / sections that have nothing left to show
-            $$('[data-group]', scope).forEach(g => { g.hidden = !$$(`[data-${attr}]`, g).some(i => !i.hidden); });
-            if (counter) counter.textContent = `${shown} shown`;
+            $$('[data-group]', scope).forEach(year => {
+                year.hidden = !year.querySelector(`[data-${attr}]:not([hidden])`);
+            });
+            if (counter) counter.textContent = `${shown} of ${items.length} shown`;
+            if (empty) empty.hidden = shown !== 0;
+            if (save) {
+                const url = new URL(location.href);
+                if (selected === 'all') url.searchParams.delete(attr);
+                else url.searchParams.set(attr, selected);
+                if (search) {
+                    if (query) url.searchParams.set('q', query);
+                    else url.searchParams.delete('q');
+                }
+                history.replaceState(history.state, '', url);
+            }
         };
-        buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter)));
-        apply('all');
+        const restore = () => {
+            const params = new URLSearchParams(location.search);
+            if (search) search.value = params.get('q') || '';
+            apply(params.get(attr));
+        };
+        buttons.forEach(button => button.addEventListener('click', () => apply(button.dataset.filter, true)));
+        if (search) {
+            search.closest('.publication-search').hidden = false;
+            search.addEventListener('input', () => apply(selected, true));
+            reset.addEventListener('click', () => {
+                search.value = '';
+                apply('all', true);
+                search.focus();
+            });
+        }
+        group.hidden = false;
+        restore();
+        window.addEventListener('popstate', restore);
     });
 
-    // ---- Figure lightbox ----
+    // Figure links still open the source image when the dialog is unavailable.
     const dialog = $('#lightbox');
     if (dialog && typeof dialog.showModal === 'function') {
         const big = $('img', dialog);
-        $$('[data-zoom]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const img = $('img', btn);
-                big.src = img.currentSrc || img.src;
-                big.alt = img.alt;
+        let opener;
+        $$('[data-zoom]').forEach(link => {
+            link.addEventListener('click', event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                opener = link;
+                big.src = link.href;
+                big.alt = $('img', link).alt;
                 dialog.showModal();
             });
         });
-        dialog.addEventListener('click', () => dialog.close());
+        $('.lightbox-close', dialog).addEventListener('click', () => dialog.close());
+        $('.lightbox-inner', dialog).addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
     }
 });

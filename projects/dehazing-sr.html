@@ -9,6 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {
                 var s = document.createElement('script');
                 s.async = true;
@@ -20,21 +21,20 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Dehazing using SR Networks | Shyang-En Weng</title>
-    <meta name="description" content="Image Dehazing using SR Networks — Joint training of dehazing and super-resolution models to reduce computation.">
+    <title>Image Dehazing | Shyang-En Weng</title>
+    <meta name="description" content="Image Dehazing — Removing haze using joint super-resolution training or stereo and LiDAR depth cues.">
     <link rel="canonical" href="https://shyandram.dev/projects/dehazing-sr.html">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Image Dehazing using SR Networks | Shyang-En Weng">
-    <meta property="og:description" content="Image Dehazing using SR Networks — Joint training of dehazing and super-resolution models to reduce computation.">
+    <meta property="og:title" content="Image Dehazing | Shyang-En Weng">
+    <meta property="og:description" content="Image Dehazing — Removing haze using joint super-resolution training or stereo and LiDAR depth cues.">
     <meta property="og:url" content="https://shyandram.dev/projects/dehazing-sr.html">
     <meta property="og:image" content="https://shyandram.dev/images/selfie.jpg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="../style.css?v=c20cdca0">
+    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
 </head>
 
 <body class="">
@@ -45,9 +45,9 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
+                <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
                 <li><a href="../research.html#software">Software</a></li>
-                <li><a href="../about.html">About</a></li>
                 <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
@@ -57,42 +57,47 @@
     <main id="main">
         <header class="page-head">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">Dehazing + SR</span></nav>
-                <p class="eyebrow">2023 · Restoration & SR <span class="badge" style="margin-left:.6rem">Best Paper Award</span></p>
-                <h1>Image Dehazing using SR Networks</h1>
-                <p class="subtitle" lang="zh-TW">除霧與超解析度的串接模型與共同訓練的效益探討以及在物件辨識上之應用</p>
-                <p class="page-lead">Joint training of dehazing and super-resolution models to reduce computation.</p>
-                <div class="chips"><span class="chip">Best Paper Award</span><span class="chip">Image Dehazing</span><span class="chip">Super-Resolution</span></div>
-                <div class="btn-row"><a href="https://ieeexplore.ieee.org/document/10219494" class="btn" target="_blank" rel="noopener">IEEE IS3C Paper</a></div>
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Image Dehazing</span></nav>
+                <p class="eyebrow">2023 · Restoration & SR</p>
+                <h1>Image Dehazing</h1>
+                <p class="subtitle" lang="zh-TW">影像除霧</p>
+                <p class="page-lead">Removing haze using joint super-resolution training or stereo and LiDAR depth cues.</p>
+                <div class="chips"><span class="chip">Super-resolution</span><span class="chip">Depth estimation</span></div>
+                <div class="btn-row"><a href="https://ieeexplore.ieee.org/document/10219494" class="btn" target="_blank" rel="noopener">Joint training paper</a><a href="https://ieeexplore.ieee.org/document/10179550" class="btn btn-outline" target="_blank" rel="noopener">Depth-assisted dehazing paper</a></div>
             </div>
         </header>
 
         <div class="container project-layout">
             <article class="prose">
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+                        <a href="#overview">Research focus</a>
+                        <a href="#efficient">Joint dehazing and super-resolution</a>
+                        <a href="#depth">Depth-assisted dehazing</a>
+                        <a href="#publications">Related publications</a>
+                    </nav>
+                </details>
                 <section id="overview">
-                    <h2>Project overview</h2>
-                <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: Dehazing SR Results">
-                        <img src="../images/DHSR/DHSR.webp" alt="Dehazing SR Results" width="438" height="202" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>Dehazing SR Results</figcaption>
-                </figure>
-<p>This project explores advanced techniques for <strong>Image Dehazing</strong>, focusing on two key
-directions: reducing computational costs through joint super-resolution training and enhancing accuracy using
-depth information from stereo and LiDAR systems.</p>
+                    <h2>Research focus</h2>
+<p>The project studies two questions in dehazing: how to reduce restoration compute, and how depth can help estimate haze transmission.</p>
+
                 </section>
                 <section id="efficient">
-                    <h2>Efficient dehazing via super-resolution</h2>
-<p>Awarded the <strong>Best Paper at IEEE IS3C 2023</strong>, this work investigates the synergy between dehazing
-and Super-Resolution (SR). By employing a <strong>Joint Training strategy</strong>, we reduce the computational
-overhead typically required for high-quality restoration, with potential applications in ADAS.</p>
+                    <h2>Joint dehazing and super-resolution</h2>
+<p>The first study trains the two tasks jointly to reduce the computation needed for restoration.</p>
+                <figure class="figure">
+                    <a href="../images/DHSR/DHSR.webp" class="figure-frame" data-zoom aria-label="Open figure: Joint dehazing and super-resolution pipeline">
+                        <img src="../images/DHSR/DHSR.webp" alt="Joint dehazing and super-resolution pipeline" width="438" height="202" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Joint dehazing and super-resolution pipeline</figcaption>
+                </figure>
+
                 </section>
                 <section id="depth">
-                    <h2>Depth-aware dehazing with LiDAR</h2>
-<p>Presented at <strong>IEEE ICASI 2023</strong>, this research leverages <strong>Stereo Depth Estimation
-Networks</strong> and <strong>LiDAR-Assisted Cameras</strong>. The fusion of precise depth data helps the model
-better estimate haze density (transmission map), leading to cleaner more physically accurate dehazing
-results.</p>
+                    <h2>Depth-assisted dehazing</h2>
+<p>The second study combines stereo depth estimation with LiDAR-assisted images to estimate transmission through haze.</p>
+
                 </section>
                 <section id="publications">
                     <h2>Related publications</h2>
@@ -101,43 +106,40 @@ results.</p>
                 <h3 class="pub-title">Reducing Computational Requirements of Image Dehazing Using Super-Resolution Networks</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Yan-Gu Ye, Ying-Cheng Lin, Shaou-Gang Miaou</p>
                 <p class="pub-venue">IEEE IS3C 2023, Taichung, Taiwan · 2023</p>
-                <div class="pub-foot"><a class="pub-link" href="https://ieeexplore.ieee.org/document/10219494" target="_blank" rel="noopener">DOI: 10.1109/IS3C55602.2023.10219494</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://ieeexplore.ieee.org/document/10219494" target="_blank" rel="noopener">DOI: 10.1109/IS3C55602.2023.10219494</a><a class="pub-project" href="dehazing-sr.html#efficient">Project: Image Dehazing →</a><a class="pub-link" href="https://openalex.org/W4386105224" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">2 citations · OpenAlex</a></div>
             </article>
             <article class="pub" data-pub-id="icasi-2023">
                 <div class="pub-tags"><span class="chip is-neutral">Conference</span></div>
                 <h3 class="pub-title">Using Stereo Depth Estimation Network and LiDAR-Assisted Camera for Dehazing</h3>
                 <p class="pub-authors">Shih-Li Lu, Shaou-Gang Miaou, <strong>Shyang-En Weng</strong>, Ying-Cheng Lin</p>
                 <p class="pub-venue">2023 9th IEEE International Conference on Applied System Innovation (ICASI2023), Chiba, Japan · 2023</p>
-                <div class="pub-foot"><a class="pub-link" href="https://ieeexplore.ieee.org/document/10179550" target="_blank" rel="noopener">DOI: 10.1109/ICASI57738.2023.10179550</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://ieeexplore.ieee.org/document/10179550" target="_blank" rel="noopener">DOI: 10.1109/ICASI57738.2023.10179550</a><a class="pub-project" href="dehazing-sr.html#depth">Project: Image Dehazing →</a><a class="pub-link" href="https://openalex.org/W4384835232" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">1 citation · OpenAlex</a></div>
             </article>
                 </section>
-                <nav class="pager" aria-label="More projects"><a class="prev" href="weather-generation.html"><small>← Previous</small><span>Weather Image Generation (Thesis)</span></a><a class="next" href="hairstyle-recommendation.html"><small>Next →</small><span>Hairstyle Recommendation System</span></a></nav>
+                <nav class="pager" aria-label="Related research"><a class="prev" href="weather-generation.html"><small>← Previous</small><span>Weather Image Generation</span></a><a class="next" href="hairstyle-recommendation.html"><small>Next →</small><span>Hairstyle Recommendation</span></a></nav>
             </article>
 
             <aside class="project-aside">
                 <div class="aside-block">
                     <h2>At a glance</h2>
-                    <dl class="facts"><dt>Project type</dt><dd>Undergraduate Research Excellence</dd><dt>Period</dt><dd>2023</dd></dl>
+                    <dl class="facts"><dt>Context</dt><dd>Undergraduate Research Excellence</dd></dl>
                 </div>
                 <div class="aside-block toc-block">
                     <h2>On this page</h2>
                     <nav class="toc" aria-label="On this page" data-spy>
-                        <a href="#overview">Project overview</a>
-                        <a href="#efficient">Efficient dehazing via super-resolution</a>
-                        <a href="#depth">Depth-aware dehazing with LiDAR</a>
+                        <a href="#overview">Research focus</a>
+                        <a href="#efficient">Joint dehazing and super-resolution</a>
+                        <a href="#depth">Depth-assisted dehazing</a>
                         <a href="#publications">Related publications</a>
                     </nav>
-                </div>
-                <div class="aside-block">
-                    <h2>Keywords</h2>
-                    <div class="chips"><span class="chip is-neutral">Joint Model Training</span><span class="chip is-neutral">Feature Preservation</span><span class="chip is-neutral">Optimized Computation</span></div>
                 </div>
             </aside>
         </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
-        <div class="lightbox-inner"><img src="" alt=""></div>
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
     </dialog>
     <footer class="site-footer">
         <div class="container">
@@ -159,8 +161,7 @@ results.</p>
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": "2026-12-05", "author": {"h_index": 5, "citations": 92, "works": 12}, "works": {"osdiff-2026": {"id": "https://openalex.org/W7156913685", "citations": 1}, "ntire-2026": {"id": "https://openalex.org/W7155065692", "citations": 33}, "zephir-2025": {"id": "https://openalex.org/W4417295347", "citations": 0}, "ijprai-2025": {"id": "https://openalex.org/W4411295561", "citations": 39}, "jit-2025": {"id": "https://openalex.org/W4412644151", "citations": 1}, "cpganet-plus-2024": {"id": "https://openalex.org/W4403622385", "citations": 5}, "icce-2024": {"id": "https://openalex.org/W4402594302", "citations": 5}, "is3c-2023": {"id": "https://openalex.org/W4386105224", "citations": 2}, "icasi-2023": {"id": "https://openalex.org/W4384835232", "citations": 1}, "ssrn-2023": {"id": "https://openalex.org/W4387301579", "citations": 0}}}</script>
-    <script src="../script.js?v=e67b21fc"></script>
+    <script src="../script.js?v=72472c93"></script>
 </body>
 
 </html>

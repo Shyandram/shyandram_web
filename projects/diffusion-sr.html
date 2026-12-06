@@ -9,6 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {
                 var s = document.createElement('script');
                 s.async = true;
@@ -20,21 +21,20 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diffusion-based Real-World Super-Resolution | Shyang-En Weng</title>
-    <meta name="description" content="Diffusion-based Real-World Super-Resolution — How can degradation representations and one-step diffusion support real-world super-resolution?">
+    <title>Real-World Super-Resolution | Shyang-En Weng</title>
+    <meta name="description" content="Real-World Super-Resolution — Recovering detail from images with unknown degradations, from controllable restoration to mobile super-resolution.">
     <link rel="canonical" href="https://shyandram.dev/projects/diffusion-sr.html">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Diffusion-based Real-World Super-Resolution | Shyang-En Weng">
-    <meta property="og:description" content="Diffusion-based Real-World Super-Resolution — How can degradation representations and one-step diffusion support real-world super-resolution?">
+    <meta property="og:title" content="Real-World Super-Resolution | Shyang-En Weng">
+    <meta property="og:description" content="Real-World Super-Resolution — Recovering detail from images with unknown degradations, from controllable restoration to mobile super-resolution.">
     <meta property="og:url" content="https://shyandram.dev/projects/diffusion-sr.html">
     <meta property="og:image" content="https://shyandram.dev/images/selfie.jpg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="../style.css?v=c20cdca0">
+    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
 </head>
 
 <body class="">
@@ -45,9 +45,9 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
+                <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
                 <li><a href="../research.html#software">Software</a></li>
-                <li><a href="../about.html">About</a></li>
                 <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
@@ -57,52 +57,47 @@
     <main id="main">
         <header class="page-head">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">Diffusion SR</span></nav>
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Real-World SR</span></nav>
                 <p class="eyebrow">2025-2026 · Restoration & SR</p>
-                <h1>Diffusion-based Real-World Super-Resolution</h1>
-                <p class="subtitle" lang="zh-TW">基於擴散模型的真實世界超解析度</p>
-                <p class="page-lead">How can degradation representations and one-step diffusion support real-world super-resolution?</p>
-                <div class="chips"><span class="chip">Diffusion Models</span><span class="chip">Super-Resolution</span><span class="chip">Degradation Representation</span><span class="chip">arXiv 2025-2026</span></div>
-                <div class="btn-row"><a href="https://arxiv.org/abs/2604.24136" class="btn" target="_blank" rel="noopener">arXiv:2604.24136</a><a href="https://arxiv.org/abs/2512.10340" class="btn btn-outline" target="_blank" rel="noopener">arXiv:2512.10340</a></div>
+                <h1>Real-World Super-Resolution</h1>
+                <p class="subtitle" lang="zh-TW">真實世界影像超解析度</p>
+                <p class="page-lead">Recovering detail from images with unknown degradations, from controllable restoration to mobile super-resolution.</p>
+                <div class="chips"><span class="chip">Blind super-resolution</span><span class="chip">Degradation modeling</span><span class="chip">Diffusion</span></div>
+                <div class="btn-row"><a href="https://arxiv.org/abs/2512.10340" class="btn" target="_blank" rel="noopener">OD-CLIP preprint</a><a href="https://arxiv.org/abs/2604.24136" class="btn btn-outline" target="_blank" rel="noopener">IDaS-SR preprint</a><a href="https://arxiv.org/abs/2604.17306" class="btn btn-outline" target="_blank" rel="noopener">NTIRE 2026 report</a></div>
             </div>
         </header>
 
         <div class="container project-layout">
             <article class="prose">
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+                        <a href="#overview">Research focus</a>
+                        <a href="#ordinal-degradation">OD-CLIP</a>
+                        <a href="#one-step">One-step restoration</a>
+                        <a href="#mobile-sr-benchmark">IDaS-ESR at NTIRE 2026</a>
+                        <a href="#publications">Related publications</a>
+                    </nav>
+                </details>
                 <section id="overview">
-                    <h2>Project overview</h2>
-<p>Real-world image super-resolution (Real-ISR) has to restore images whose degradations are unknown, mixed and
-of varying severity. This project studies how to make large pretrained diffusion models, such as
-<strong>Stable Diffusion</strong>, work for that setting along two complementary directions: representing
-<em>what</em> is wrong with an image and <em>how badly</em>, and using that knowledge to decide how a diffusion
-model should restore it.</p>
+                    <h2>Research focus</h2>
+<p>OD-CLIP represents unknown degradations, and IDaS-SR controls the balance between fidelity and generated detail. IDaS-ESR addresses mobile inference in the NTIRE 2026 challenge.</p>
+
                 </section>
                 <section id="ordinal-degradation">
-                    <h2>Ordinal degradation representations</h2>
-<p><em>Learning Ordinal Degradation Representations with Textual Priors for Diffusion-Based
-Blind Image Super-Resolution</em> (<a href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">arXiv:2512.10340</a>)
-studies continuous representations of degradation severity using textual priors. The authors apply the
-learned representation to blind super-resolution; see the preprint for the method and evaluation.</p>
+                    <h2>OD-CLIP</h2>
+<p>Textual priors help OD-CLIP learn a continuous representation of degradation severity. The <a href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">preprint</a> evaluates this representation in blind super-resolution.</p>
+
                 </section>
                 <section id="one-step">
-                    <h2>One-step diffusion with manifold inversion</h2>
-<p>The second paper, <em>Bridging Restoration and Generation in One-step Diffusion for Real-World Image
-Super-Resolution</em> (<a href="https://arxiv.org/abs/2604.24136" target="_blank" rel="noopener">arXiv:2604.24136</a>),
-targets the cost of iterative diffusion sampling. Distilling a diffusion model into a single step is fast but
-runs into a perception-distortion trade-off: common one-step methods turn the generative prior into a
-deterministic mapping and lose its stochastic nature, while methods that bring randomness back by shifting
-timesteps or adding noise only control one side, so restoration and generation agree at a few preset timesteps
-and drift apart once steered.</p>
-<p>Read the <a href="idas-sr.html">IDaS-SR project page</a> for the research question and preprint.</p>
-<p>The proposed <strong>IDaS-SR</strong> (Inversion and Degradation-aware Sampling for Real-ISR) is a one-step
-framework with two parts:</p>
-<ul>
-<li><strong>Manifold Inversion Noise Estimator</strong>: anchors the low-quality latent onto the pretrained
-diffusion trajectory.</li>
-<li><strong>CHARIOT</strong>: reintroduces controlled stochasticity, so a single scalar moves smoothly along the
-fidelity-realism trade-off at inference.</li>
-</ul>
-<p>The authors report state-of-the-art results under explicit control in a single inference step.</p>
+                    <h2>One-step restoration</h2>
+<p>IDaS-SR uses one diffusion step and a steering parameter to balance input fidelity with generated detail. <a href="idas-sr.html">Method and evaluation</a>.</p>
+
+                </section>
+                <section id="mobile-sr-benchmark">
+                    <h2>IDaS-ESR at NTIRE 2026</h2>
+<p>IDaS-ESR was the ACM_HCC team’s entry for 4× real-world super-resolution on mobile devices. The <a href="https://arxiv.org/abs/2604.17306" target="_blank" rel="noopener">NTIRE 2026 report</a> compares perceptual quality and inference speed on the MediaTek Dimensity 8400.</p>
+
                 </section>
                 <section id="publications">
                     <h2>Related publications</h2>
@@ -110,44 +105,49 @@ fidelity-realism trade-off at inference.</li>
                 <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
                 <h3 class="pub-title">Bridging Restoration and Generation in One-step Diffusion for Real-World Image Super-Resolution</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Yi-Cheng Liao, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang</p>
-                <p class="pub-venue">arXiv preprint · Apr 2026</p>
-                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2604.24136" target="_blank" rel="noopener">arXiv:2604.24136</a></div>
+                <p class="pub-venue">arXiv preprint · 27 Apr 2026 · Revised <time datetime="2026-08-24">24 Aug 2026</time></p>
+                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2604.24136v3" target="_blank" rel="noopener">arXiv:2604.24136v3</a><a class="pub-project" href="diffusion-sr.html#one-step">Project: Real-World SR →</a><a class="pub-link" href="https://openalex.org/W7156913685" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">1 citation · OpenAlex</a></div>
+            </article>
+            <article class="pub" data-pub-id="ntire-2026">
+                <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
+                <h3 class="pub-title">The First Challenge on Mobile Real-World Image Super-Resolution at NTIRE 2026: Benchmark Results and Method Overview</h3>
+                <p class="pub-authors">Jiatong Li and 93 other authors, including <strong>Shyang-En Weng</strong></p>
+                <p class="pub-venue">arXiv preprint · 19 Apr 2026</p>
+                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2604.17306v1" target="_blank" rel="noopener">arXiv:2604.17306v1</a><a class="pub-project" href="diffusion-sr.html#mobile-sr-benchmark">Project: Real-World SR →</a><a class="pub-link" href="https://openalex.org/W7155065692" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">33 citations · OpenAlex</a></div>
             </article>
             <article class="pub" data-pub-id="zephir-2025">
                 <div class="pub-tags"><span class="chip is-neutral">Preprint</span></div>
                 <h3 class="pub-title">Learning Ordinal Degradation Representations with Textual Priors for Diffusion-Based Blind Image Super-Resolution</h3>
                 <p class="pub-authors">Yi-Cheng Liao, <strong>Shyang-En Weng</strong>, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang</p>
-                <p class="pub-venue">arXiv preprint · Dec 2025</p>
-                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">arXiv:2512.10340</a></div>
+                <p class="pub-venue">arXiv preprint · 11 Dec 2025 · Revised <time datetime="2026-08-06">6 Aug 2026</time></p>
+                <div class="pub-foot"><a class="pub-link" href="https://arxiv.org/abs/2512.10340v2" target="_blank" rel="noopener">arXiv:2512.10340v2</a><a class="pub-project" href="diffusion-sr.html#ordinal-degradation">Project: Real-World SR →</a><a class="pub-link" href="https://openalex.org/W4417295347" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">0 citations · OpenAlex</a></div>
             </article>
                 </section>
-                <nav class="pager" aria-label="More projects"><a class="next" href="dynamic-illuminance.html"><small>Next →</small><span>Dynamic Illuminance Enhancement for Diverse Scenes</span></a></nav>
+                <nav class="pager" aria-label="Related research"><a class="next" href="dynamic-illuminance.html"><small>Next →</small><span>Dynamic Exposure Enhancement</span></a></nav>
             </article>
 
             <aside class="project-aside">
                 <div class="aside-block">
                     <h2>At a glance</h2>
-                    <dl class="facts"><dt>Period</dt><dd>2025-2026</dd><dt>Setting</dt><dd>ACM Lab, NYCU, with MediaTek co-authors</dd><dt>Authorship</dt><dd>1st author (2604.24136), 2nd author (2512.10340)</dd></dl>
+                    <dl class="facts"><dt>Setting</dt><dd>ACM Lab, NYCU, with MediaTek collaborators</dd></dl>
                 </div>
                 <div class="aside-block toc-block">
                     <h2>On this page</h2>
                     <nav class="toc" aria-label="On this page" data-spy>
-                        <a href="#overview">Project overview</a>
-                        <a href="#ordinal-degradation">Ordinal degradation representations</a>
-                        <a href="#one-step">One-step diffusion with manifold inversion</a>
+                        <a href="#overview">Research focus</a>
+                        <a href="#ordinal-degradation">OD-CLIP</a>
+                        <a href="#one-step">One-step restoration</a>
+                        <a href="#mobile-sr-benchmark">IDaS-ESR at NTIRE 2026</a>
                         <a href="#publications">Related publications</a>
                     </nav>
-                </div>
-                <div class="aside-block">
-                    <h2>Keywords</h2>
-                    <div class="chips"><span class="chip is-neutral">Real-World Super-Resolution</span><span class="chip is-neutral">Diffusion Models</span><span class="chip is-neutral">Stable Diffusion</span><span class="chip is-neutral">One-Step Diffusion</span><span class="chip is-neutral">Degradation Representation</span><span class="chip is-neutral">CLIP</span></div>
                 </div>
             </aside>
         </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
-        <div class="lightbox-inner"><img src="" alt=""></div>
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
     </dialog>
     <footer class="site-footer">
         <div class="container">
@@ -169,8 +169,7 @@ fidelity-realism trade-off at inference.</li>
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": "2026-12-05", "author": {"h_index": 5, "citations": 92, "works": 12}, "works": {"osdiff-2026": {"id": "https://openalex.org/W7156913685", "citations": 1}, "ntire-2026": {"id": "https://openalex.org/W7155065692", "citations": 33}, "zephir-2025": {"id": "https://openalex.org/W4417295347", "citations": 0}, "ijprai-2025": {"id": "https://openalex.org/W4411295561", "citations": 39}, "jit-2025": {"id": "https://openalex.org/W4412644151", "citations": 1}, "cpganet-plus-2024": {"id": "https://openalex.org/W4403622385", "citations": 5}, "icce-2024": {"id": "https://openalex.org/W4402594302", "citations": 5}, "is3c-2023": {"id": "https://openalex.org/W4386105224", "citations": 2}, "icasi-2023": {"id": "https://openalex.org/W4384835232", "citations": 1}, "ssrn-2023": {"id": "https://openalex.org/W4387301579", "citations": 0}}}</script>
-    <script src="../script.js?v=e67b21fc"></script>
+    <script src="../script.js?v=72472c93"></script>
 </body>
 
 </html>

@@ -9,6 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {
                 var s = document.createElement('script');
                 s.async = true;
@@ -20,21 +21,20 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Image Generation (Thesis) | Shyang-En Weng</title>
-    <meta name="description" content="Weather Image Generation (Thesis) — End-to-End deep learning network using Triplet Content Loss for weather synthesis.">
+    <title>Weather Image Generation | Shyang-En Weng</title>
+    <meta name="description" content="Weather Image Generation — Generating fog, rain, and snow from clear images for training object detectors.">
     <link rel="canonical" href="https://shyandram.dev/projects/weather-generation.html">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Weather Image Generation (Thesis) | Shyang-En Weng">
-    <meta property="og:description" content="Weather Image Generation (Thesis) — End-to-End deep learning network using Triplet Content Loss for weather synthesis.">
+    <meta property="og:title" content="Weather Image Generation | Shyang-En Weng">
+    <meta property="og:description" content="Weather Image Generation — Generating fog, rain, and snow from clear images for training object detectors.">
     <meta property="og:url" content="https://shyandram.dev/projects/weather-generation.html">
     <meta property="og:image" content="https://shyandram.dev/images/selfie.jpg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="../style.css?v=c20cdca0">
+    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
 </head>
 
 <body class="">
@@ -45,9 +45,9 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
+                <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
                 <li><a href="../research.html#software">Software</a></li>
-                <li><a href="../about.html">About</a></li>
                 <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
@@ -57,43 +57,47 @@
     <main id="main">
         <header class="page-head">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">Weather generation</span></nav>
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Weather Generation</span></nav>
                 <p class="eyebrow">2024 · Generation</p>
-                <h1>Weather Image Generation (Thesis)</h1>
-                <p class="subtitle" lang="zh-TW">用於生成不同天氣影像的端到端深度學習生成網路</p>
-                <p class="page-lead">End-to-End deep learning network using Triplet Content Loss for weather synthesis.</p>
-                <div class="chips"><span class="chip">Master&#x27;s Thesis</span><span class="chip">Weakly Supervised Learning</span><span class="chip">Triplet Content Loss</span></div>
-                <div class="btn-row"><a href="https://hdl.handle.net/11296/xjgq5j" class="btn" target="_blank" rel="noopener">Master&#x27;s Thesis (Chinese)</a><a href="https://dx.doi.org/10.2139/ssrn.4591716" class="btn btn-outline" target="_blank" rel="noopener">English Version</a></div>
+                <h1>Weather Image Generation</h1>
+                <p class="subtitle" lang="zh-TW">多樣天氣影像生成</p>
+                <p class="page-lead">Generating fog, rain, and snow from clear images for training object detectors.</p>
+                <div class="chips"><span class="chip">Data augmentation</span><span class="chip">Weak supervision</span></div>
+                <div class="btn-row"><a href="https://hdl.handle.net/11296/xjgq5j" class="btn" target="_blank" rel="noopener">Thesis (Chinese)</a><a href="https://dx.doi.org/10.2139/ssrn.4591716" class="btn btn-outline" target="_blank" rel="noopener">Preprint (English)</a></div>
             </div>
         </header>
 
         <div class="container project-layout">
             <article class="prose">
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+                        <a href="#overview">Weather synthesis</a>
+                        <a href="#techniques">Learning to preserve scene content</a>
+                        <a href="#publications">Related publications</a>
+                    </nav>
+                </details>
                 <section id="overview">
-                    <h2>Project overview</h2>
+                    <h2>Weather synthesis</h2>
+<p>DGNDW creates adverse-weather variants of clear images to supplement scarce training data for driving scenes.</p>
                 <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: Weather Generation Visualization">
-                        <img src="../images/Weather%20Image%20Generation/master_thiesis.webp" alt="Weather Generation Visualization" width="446" height="188" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>Weather Generation Visualization</figcaption>
+                    <a href="../images/Weather%20Image%20Generation/master_thiesis_illust.webp" class="figure-frame" data-zoom aria-label="Open figure: Weather transfer example">
+                        <img src="../images/Weather%20Image%20Generation/master_thiesis_illust.webp" alt="Weather transfer example" width="339" height="127" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Weather transfer example</figcaption>
                 </figure>
-                <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: Network Architecture">
-                        <img src="../images/Weather%20Image%20Generation/master_thiesis_illust.webp" alt="Network Architecture" width="339" height="127" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>Network Architecture</figcaption>
-                </figure>
-<p>This project, conducted as my Master's Thesis, introduces <strong>DGNDW</strong>, an end-to-end deep learning
-framework designed to synthesize diverse weather conditions. It addresses the scarcity of adverse weather
-datasets (fog, rain, snow) for training robust autonomous driving systems.</p>
+
                 </section>
                 <section id="techniques">
-                    <h2>Core techniques</h2>
-<p>The framework leverages <strong>Weakly Supervised Learning</strong> to translate clear images into
-weather-degraded counterparts. A key contribution is the novel <strong>Triplet Content Loss</strong>, which
-preserves the semantic structure of the scene while realistically rendering weather effects.</p>
-<p>The generated data significantly improves the domain adaptation capabilities of downstream object detectors,
-bridging the gap between clear and adverse weather performance.</p>
+                    <h2>Learning to preserve scene content</h2>
+<p>The weakly supervised network uses triplet content loss to preserve scene structure while changing the weather. The study evaluates the generated images as augmentation for downstream object detection.</p>
+                <figure class="figure">
+                    <a href="../images/Weather%20Image%20Generation/master_thiesis.webp" class="figure-frame" data-zoom aria-label="Open figure: DGNDW architecture">
+                        <img src="../images/Weather%20Image%20Generation/master_thiesis.webp" alt="DGNDW architecture" width="446" height="188" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>DGNDW architecture</figcaption>
+                </figure>
+
                 </section>
                 <section id="publications">
                     <h2>Related publications</h2>
@@ -102,42 +106,39 @@ bridging the gap between clear and adverse weather performance.</p>
                 <h3 class="pub-title">A Non-Adversarial and End-to-End Deep Learning Generative Network for Generating Diverse Weather Images</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Shaou-Gang Miaou</p>
                 <p class="pub-venue">SSRN preprint · Jan 2023</p>
-                <div class="pub-foot"><a class="pub-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4591716" target="_blank" rel="noopener">SSRN: 4591716</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4591716" target="_blank" rel="noopener">SSRN: 4591716</a><a class="pub-project" href="weather-generation.html#techniques">Project: Weather Generation →</a><a class="pub-link" href="https://openalex.org/W4387301579" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">0 citations · OpenAlex</a></div>
             </article>
             <article class="pub" data-pub-id="thesis-2024">
                 <div class="pub-tags"><span class="chip is-neutral">Thesis</span></div>
                 <h3 class="pub-title">Weather Image Generation (DGNDW)</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong></p>
                 <p class="pub-venue">Master&#x27;s Thesis, CYCU · 2024</p>
-                <div class="pub-foot"><a class="pub-link" href="https://hdl.handle.net/11296/xjgq5j" target="_blank" rel="noopener">Thesis</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://hdl.handle.net/11296/xjgq5j" target="_blank" rel="noopener">Thesis</a><a class="pub-project" href="weather-generation.html#overview">Project: Weather Generation →</a></div>
             </article>
                 </section>
-                <nav class="pager" aria-label="More projects"><a class="prev" href="lightweight-enhancement.html"><small>← Previous</small><span>Lightweight Deep Learning for Image Enhancement</span></a><a class="next" href="dehazing-sr.html"><small>Next →</small><span>Image Dehazing using SR Networks</span></a></nav>
+                <nav class="pager" aria-label="Related research"><a class="prev" href="lightweight-enhancement.html"><small>← Previous</small><span>Lightweight Image Enhancement</span></a><a class="next" href="dehazing-sr.html"><small>Next →</small><span>Image Dehazing</span></a></nav>
             </article>
 
             <aside class="project-aside">
                 <div class="aside-block">
                     <h2>At a glance</h2>
-                    <dl class="facts"><dt>Type</dt><dd>Master's Thesis, CYCU</dd><dt>Academic background</dt><dd>Master of Science in Electronic Engineering (CYCU) & ECE (UWM)</dd></dl>
+                    <dl class="facts"><dt>Model</dt><dd>DGNDW</dd><dt>Application</dt><dd>Adverse-weather object detection</dd></dl>
                 </div>
                 <div class="aside-block toc-block">
                     <h2>On this page</h2>
                     <nav class="toc" aria-label="On this page" data-spy>
-                        <a href="#overview">Project overview</a>
-                        <a href="#techniques">Core techniques</a>
+                        <a href="#overview">Weather synthesis</a>
+                        <a href="#techniques">Learning to preserve scene content</a>
                         <a href="#publications">Related publications</a>
                     </nav>
-                </div>
-                <div class="aside-block">
-                    <h2>Keywords</h2>
-                    <div class="chips"><span class="chip is-neutral">Data Augmentation</span><span class="chip is-neutral">ADAS Robustness Testing</span><span class="chip is-neutral">Gaming &amp; VR/AR</span></div>
                 </div>
             </aside>
         </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
-        <div class="lightbox-inner"><img src="" alt=""></div>
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
     </dialog>
     <footer class="site-footer">
         <div class="container">
@@ -159,8 +160,7 @@ bridging the gap between clear and adverse weather performance.</p>
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": "2026-12-05", "author": {"h_index": 5, "citations": 92, "works": 12}, "works": {"osdiff-2026": {"id": "https://openalex.org/W7156913685", "citations": 1}, "ntire-2026": {"id": "https://openalex.org/W7155065692", "citations": 33}, "zephir-2025": {"id": "https://openalex.org/W4417295347", "citations": 0}, "ijprai-2025": {"id": "https://openalex.org/W4411295561", "citations": 39}, "jit-2025": {"id": "https://openalex.org/W4412644151", "citations": 1}, "cpganet-plus-2024": {"id": "https://openalex.org/W4403622385", "citations": 5}, "icce-2024": {"id": "https://openalex.org/W4402594302", "citations": 5}, "is3c-2023": {"id": "https://openalex.org/W4386105224", "citations": 2}, "icasi-2023": {"id": "https://openalex.org/W4384835232", "citations": 1}, "ssrn-2023": {"id": "https://openalex.org/W4387301579", "citations": 0}}}</script>
-    <script src="../script.js?v=e67b21fc"></script>
+    <script src="../script.js?v=72472c93"></script>
 </body>
 
 </html>

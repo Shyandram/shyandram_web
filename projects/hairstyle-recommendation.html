@@ -9,6 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {
                 var s = document.createElement('script');
                 s.async = true;
@@ -20,21 +21,20 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hairstyle Recommendation System | Shyang-En Weng</title>
-    <meta name="description" content="Hairstyle Recommendation System — Face Shape Classification and Swapping for personalized recommendation.">
+    <title>Hairstyle Recommendation | Shyang-En Weng</title>
+    <meta name="description" content="Hairstyle Recommendation — Recommending hairstyles by face shape and previewing cuts and colors on a portrait.">
     <link rel="canonical" href="https://shyandram.dev/projects/hairstyle-recommendation.html">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Hairstyle Recommendation System | Shyang-En Weng">
-    <meta property="og:description" content="Hairstyle Recommendation System — Face Shape Classification and Swapping for personalized recommendation.">
+    <meta property="og:title" content="Hairstyle Recommendation | Shyang-En Weng">
+    <meta property="og:description" content="Hairstyle Recommendation — Recommending hairstyles by face shape and previewing cuts and colors on a portrait.">
     <meta property="og:url" content="https://shyandram.dev/projects/hairstyle-recommendation.html">
     <meta property="og:image" content="https://shyandram.dev/images/Hairstyle%20Recommendation%20System/hair_recommendation.webp">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="../style.css?v=c20cdca0">
+    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
 </head>
 
 <body class="">
@@ -45,9 +45,9 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
+                <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
                 <li><a href="../research.html#software">Software</a></li>
-                <li><a href="../about.html">About</a></li>
                 <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
@@ -57,77 +57,75 @@
     <main id="main">
         <header class="page-head">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">Hairstyle recommendation</span></nav>
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Hairstyle Recommendation</span></nav>
                 <p class="eyebrow">2023 · Generation <span class="badge" style="margin-left:.6rem">1st Place Award</span></p>
-                <h1>Hairstyle Recommendation System</h1>
-                <p class="subtitle" lang="zh-TW">一個結合臉型分類、換臉和染髮影像處理技術的髮型推薦系統</p>
-                <p class="page-lead">Face Shape Classification and Swapping for personalized recommendation.</p>
-                <div class="chips"><span class="chip">1st Place Award</span><span class="chip">Face Swapping</span><span class="chip">Hair Dyeing</span></div>
-                <div class="btn-row"><a href="https://drive.google.com/file/d/1m5GMriR5bY0f0rRyLAGze6_Gpg2QH2Yc/view?usp=sharing" class="btn" target="_blank" rel="noopener">Conference Article (PDF)</a></div>
+                <h1>Hairstyle Recommendation</h1>
+                <p class="subtitle" lang="zh-TW">髮型推薦與試戴</p>
+                <p class="page-lead">Recommending hairstyles by face shape and previewing cuts and colors on a portrait.</p>
+                <div class="chips"><span class="chip">Face-shape analysis</span><span class="chip">Image editing</span></div>
+                <div class="btn-row"><a href="https://drive.google.com/file/d/1m5GMriR5bY0f0rRyLAGze6_Gpg2QH2Yc/view?usp=sharing" class="btn" target="_blank" rel="noopener">Conference paper (PDF)</a></div>
             </div>
         </header>
 
         <div class="container project-layout">
             <article class="prose">
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+                        <a href="#overview">Virtual try-on</a>
+                        <a href="#techniques">Recommendation and preview</a>
+                        <a href="#publications">Publication</a>
+                    </nav>
+                </details>
                 <section id="overview">
-                    <h2>Project overview</h2>
-                <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: System Interface">
-                        <img src="../images/Hairstyle%20Recommendation%20System/hair_recommendation.webp" alt="System Interface" width="321" height="137" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>System Interface</figcaption>
-                </figure>
-<p>Winner of the <strong>1st Place Award</strong> in the CYCU EL Undergraduate Project Competition, this system
-provides personalized hairstyle suggestions by integrating
-advanced computer vision techniques for facial analysis and image synthesis.</p>
+                    <h2>Virtual try-on</h2>
+<p>The interface brings hairstyle suggestions and visual previews into one workflow.</p>
+
                 </section>
                 <section id="techniques">
-                    <h2>Core techniques</h2>
-<p>The core of the recommended system is built upon three advanced modules:</p>
-<ul>
-<li><strong>Advanced FA (Face Attribute Analysis)</strong>: Precisely classifying face shapes to match suitable
-styles.</li>
-<li><strong>FS (Face Swapping)</strong>: enabling users to visualize different hairstyles on their own face
-realistically.</li>
-<li><strong>HDT (Hair Dyeing Transfer)</strong>: Simulating various hair colors to find the perfect look.</li>
-</ul>
+                    <h2>Recommendation and preview</h2>
+<p>Face-shape classification matches the portrait to candidate styles. Face swapping previews the chosen hairstyle, and color transfer simulates hair dye.</p>
+                <figure class="figure">
+                    <a href="../images/Hairstyle%20Recommendation%20System/hair_recommendation.webp" class="figure-frame" data-zoom aria-label="Open figure: Hairstyle recommendation and color preview pipeline">
+                        <img src="../images/Hairstyle%20Recommendation%20System/hair_recommendation.webp" alt="Hairstyle recommendation and color preview pipeline" width="321" height="137" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Hairstyle recommendation and color preview pipeline</figcaption>
+                </figure>
+
                 </section>
                 <section id="publications">
-                    <h2>Related publications</h2>
+                    <h2>Publication</h2>
             <article class="pub" data-pub-id="cvgip-2023">
                 <div class="pub-tags"><span class="chip is-neutral">Conference</span></div>
                 <h3 class="pub-title">Improving Hair Design Efficiency and Customer Satisfaction: A Hairstyle Recommendation System with Advanced Face Analysis, Face Swapping, and Hair Dyeing Techniques</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Yen-Cheng Chen, Chia-Hung Li, Shaou-Gang Miaou</p>
                 <p class="pub-venue">CVGIP 2023, Taiwan · Aug 2023</p>
-                <div class="pub-foot"><a class="pub-link" href="https://drive.google.com/file/d/1m5GMriR5bY0f0rRyLAGze6_Gpg2QH2Yc/view?usp=sharing" target="_blank" rel="noopener">PDF</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://drive.google.com/file/d/1m5GMriR5bY0f0rRyLAGze6_Gpg2QH2Yc/view?usp=sharing" target="_blank" rel="noopener">PDF</a><a class="pub-project" href="hairstyle-recommendation.html#techniques">Project: Hairstyle Recommendation →</a></div>
             </article>
                 </section>
-                <nav class="pager" aria-label="More projects"><a class="prev" href="dehazing-sr.html"><small>← Previous</small><span>Image Dehazing using SR Networks</span></a><a class="next" href="drone-survey.html"><small>Next →</small><span>Drone-based Aerial Image Super-Resolution</span></a></nav>
+                <nav class="pager" aria-label="Related research"><a class="prev" href="dehazing-sr.html"><small>← Previous</small><span>Image Dehazing</span></a><a class="next" href="drone-survey.html"><small>Next →</small><span>Aerial Image Super-Resolution</span></a></nav>
             </article>
 
             <aside class="project-aside">
                 <div class="aside-block">
                     <h2>At a glance</h2>
-                    <dl class="facts"><dt>Industry</dt><dd>Fashion Tech &amp; Intelligent Graphics</dd><dt>Period</dt><dd>2023</dd></dl>
+                    <dl class="facts"><dt>Recognition</dt><dd>CYCU EL Undergraduate Project Competition, 1st place</dd></dl>
                 </div>
                 <div class="aside-block toc-block">
                     <h2>On this page</h2>
                     <nav class="toc" aria-label="On this page" data-spy>
-                        <a href="#overview">Project overview</a>
-                        <a href="#techniques">Core techniques</a>
-                        <a href="#publications">Related publications</a>
+                        <a href="#overview">Virtual try-on</a>
+                        <a href="#techniques">Recommendation and preview</a>
+                        <a href="#publications">Publication</a>
                     </nav>
-                </div>
-                <div class="aside-block">
-                    <h2>Keywords</h2>
-                    <div class="chips"><span class="chip is-neutral">Face Attribute Analysis</span><span class="chip is-neutral">GAN-based Synthesis</span><span class="chip is-neutral">Image Editing</span></div>
                 </div>
             </aside>
         </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
-        <div class="lightbox-inner"><img src="" alt=""></div>
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
     </dialog>
     <footer class="site-footer">
         <div class="container">
@@ -149,8 +147,7 @@ realistically.</li>
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": "2026-12-05", "author": {"h_index": 5, "citations": 92, "works": 12}, "works": {"osdiff-2026": {"id": "https://openalex.org/W7156913685", "citations": 1}, "ntire-2026": {"id": "https://openalex.org/W7155065692", "citations": 33}, "zephir-2025": {"id": "https://openalex.org/W4417295347", "citations": 0}, "ijprai-2025": {"id": "https://openalex.org/W4411295561", "citations": 39}, "jit-2025": {"id": "https://openalex.org/W4412644151", "citations": 1}, "cpganet-plus-2024": {"id": "https://openalex.org/W4403622385", "citations": 5}, "icce-2024": {"id": "https://openalex.org/W4402594302", "citations": 5}, "is3c-2023": {"id": "https://openalex.org/W4386105224", "citations": 2}, "icasi-2023": {"id": "https://openalex.org/W4384835232", "citations": 1}, "ssrn-2023": {"id": "https://openalex.org/W4387301579", "citations": 0}}}</script>
-    <script src="../script.js?v=e67b21fc"></script>
+    <script src="../script.js?v=72472c93"></script>
 </body>
 
 </html>

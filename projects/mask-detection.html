@@ -9,6 +9,7 @@
         gtag('js', new Date());
         gtag('config', 'G-4WB2LLQP50');
         window.addEventListener('load', function () {
+            if (location.hostname !== 'shyandram.dev') return;
             var load = function () {
                 var s = document.createElement('script');
                 s.async = true;
@@ -20,21 +21,20 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mask Detection &amp; People Flow Systems | Shyang-En Weng</title>
-    <meta name="description" content="Mask Detection &amp; People Flow Systems — Real-time public safety monitoring with YOLO-based detection and tracking.">
+    <title>Mask Detection &amp; Crowd Counting | Shyang-En Weng</title>
+    <meta name="description" content="Mask Detection &amp; Crowd Counting — Classifying mask use and counting people in video using object detection and tracking.">
     <link rel="canonical" href="https://shyandram.dev/projects/mask-detection.html">
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Mask Detection &amp; People Flow Systems | Shyang-En Weng">
-    <meta property="og:description" content="Mask Detection &amp; People Flow Systems — Real-time public safety monitoring with YOLO-based detection and tracking.">
+    <meta property="og:title" content="Mask Detection &amp; Crowd Counting | Shyang-En Weng">
+    <meta property="og:description" content="Mask Detection &amp; Crowd Counting — Classifying mask use and counting people in video using object detection and tracking.">
     <meta property="og:url" content="https://shyandram.dev/projects/mask-detection.html">
     <meta property="og:image" content="https://shyandram.dev/images/Mask%20Detection%20%26%20People%20Flow%20Systems/mask_wearing_cls.webp">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>document.documentElement.classList.add('js')</script>
-    <link rel="stylesheet" href="../style.css?v=c20cdca0">
+    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
 </head>
 
 <body class="">
@@ -45,9 +45,9 @@
             <button class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span></button>
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
+                <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
                 <li><a href="../research.html#software">Software</a></li>
-                <li><a href="../about.html">About</a></li>
                 <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
                 </ul>
@@ -57,73 +57,75 @@
     <main id="main">
         <header class="page-head">
             <div class="container">
-                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html">Research</a><span aria-hidden="true">/</span><span aria-current="page">Mask detection</span></nav>
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../research.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Mask Detection and Counting</span></nav>
                 <p class="eyebrow">2022-2025 · Detection <span class="badge" style="margin-left:.6rem">Creativity Award</span></p>
-                <h1>Mask Detection &amp; People Flow Systems</h1>
-                <p class="subtitle" lang="zh-TW">基於深度學習網路之口罩配戴辨識</p>
-                <p class="page-lead">Real-time public safety monitoring with YOLO-based detection and tracking.</p>
-                <div class="chips"><span class="chip">Object Detection</span><span class="chip">Tracking</span><span class="chip">Creativity Award</span></div>
-                <div class="btn-row"><a href="https://drive.google.com/file/d/1aH6K4oJzWHm3O7tRLdsa136o_wgOWKWs/view?usp=sharing" class="btn" target="_blank" rel="noopener">Journal Article (PDF)</a></div>
+                <h1>Mask Detection &amp; Crowd Counting</h1>
+                <p class="subtitle" lang="zh-TW">口罩配戴辨識與人流計數</p>
+                <p class="page-lead">Classifying mask use and counting people in video using object detection and tracking.</p>
+                <div class="chips"><span class="chip">Object detection</span><span class="chip">Multi-object tracking</span></div>
+                <div class="btn-row"><a href="https://drive.google.com/file/d/1aH6K4oJzWHm3O7tRLdsa136o_wgOWKWs/view?usp=sharing" class="btn" target="_blank" rel="noopener">Journal paper (PDF)</a></div>
             </div>
         </header>
 
         <div class="container project-layout">
             <article class="prose">
+                <details class="mobile-project-toc">
+                    <summary>On this page</summary>
+                    <nav class="toc" aria-label="On this page">
+                        <a href="#overview">Counting under occlusion</a>
+                        <a href="#techniques">Detection and tracking</a>
+                        <a href="#publications">Publication</a>
+                    </nav>
+                </details>
                 <section id="overview">
-                    <h2>Project overview</h2>
+                    <h2>Counting under occlusion</h2>
+<p>People can be partially obscured in crowded scenes. This project combines mask classification with tracking to estimate people flow from video.</p>
                 <figure class="figure">
-                    <button type="button" class="figure-frame" data-zoom aria-label="Enlarge figure: Detection Results">
-                        <img src="../images/Mask%20Detection%20%26%20People%20Flow%20Systems/mask_wearing_cls.webp" alt="Detection Results" width="1400" height="419" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption>Detection Results</figcaption>
+                    <a href="../images/Mask%20Detection%20%26%20People%20Flow%20Systems/mask_wearing_cls.webp" class="figure-frame" data-zoom aria-label="Open figure: Mask classification and counting pipeline">
+                        <img src="../images/Mask%20Detection%20%26%20People%20Flow%20Systems/mask_wearing_cls.webp" alt="Mask classification and counting pipeline" width="1400" height="419" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Mask classification and counting pipeline</figcaption>
                 </figure>
-<p>This project focused on the development of an <strong>Integrated Mask Wearing Classification and People
-Counting System</strong> for public health monitoring. Recognized with the <em>CYCU College Student Research
-Creativity Award</em>, the system addresses the need for automated compliance checks in public spaces.</p>
+
                 </section>
                 <section id="techniques">
-                    <h2>Core techniques</h2>
-<p>The proposed solution utilizes <strong>YOLOv5s</strong> for high-speed object detection and mask
-classification (Correct, Incorrect, None), integrated with <strong>Deep SORT</strong> for robust multi-object
-tracking. This combination allows for accurate <strong>Crowd Counting</strong> and individual tracking even in
-dense environments.</p>
+                    <h2>Detection and tracking</h2>
+<p>YOLOv5s classifies mask use as correct, incorrect, or absent. Deep SORT tracks detections across frames for counting.</p>
+
                 </section>
                 <section id="publications">
-                    <h2>Related publications</h2>
+                    <h2>Publication</h2>
             <article class="pub" data-pub-id="jit-2025">
                 <div class="pub-tags"><span class="chip is-neutral">Journal</span></div>
                 <h3 class="pub-title">An Integrated Approach to Mask Wearing Classification and Crowd Counting in Public Spaces Using YOLOv5s and Deep SORT</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong>, Ying-Cheng Lin, Ming-Yao Liang, Shaou-Gang Miaou</p>
                 <p class="pub-venue">Journal of Internet Technology, vol. 26, no. 4, pp. 423-434 · Jul 2025</p>
-                <div class="pub-foot"><a class="pub-link" href="https://jit.ndhu.edu.tw/article/view/3181" target="_blank" rel="noopener">JIT article</a><a class="pub-link" href="https://drive.google.com/file/d/1aH6K4oJzWHm3O7tRLdsa136o_wgOWKWs/view?usp=sharing" target="_blank" rel="noopener">PDF</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://jit.ndhu.edu.tw/article/view/3181" target="_blank" rel="noopener">JIT article</a><a class="pub-link" href="https://drive.google.com/file/d/1aH6K4oJzWHm3O7tRLdsa136o_wgOWKWs/view?usp=sharing" target="_blank" rel="noopener">PDF</a><a class="pub-project" href="mask-detection.html#techniques">Project: Mask Detection and Counting →</a><a class="pub-link" href="https://openalex.org/W4412644151" target="_blank" rel="noopener" title="OpenAlex snapshot, retrieved 2026-12-05 (UTC)">1 citation · OpenAlex</a></div>
             </article>
                 </section>
-                <nav class="pager" aria-label="More projects"><a class="prev" href="drone-survey.html"><small>← Previous</small><span>Drone-based Aerial Image Super-Resolution</span></a></nav>
+                <nav class="pager" aria-label="Related research"><a class="prev" href="drone-survey.html"><small>← Previous</small><span>Aerial Image Super-Resolution</span></a></nav>
             </article>
 
             <aside class="project-aside">
                 <div class="aside-block">
                     <h2>At a glance</h2>
-                    <dl class="facts"><dt>Period</dt><dd>2022-2025</dd><dt>Recognition</dt><dd>CYCU College Student Research Creativity Award</dd></dl>
+                    <dl class="facts"><dt>Recognition</dt><dd>CYCU College Student Research Creativity Award</dd></dl>
                 </div>
                 <div class="aside-block toc-block">
                     <h2>On this page</h2>
                     <nav class="toc" aria-label="On this page" data-spy>
-                        <a href="#overview">Project overview</a>
-                        <a href="#techniques">Core techniques</a>
-                        <a href="#publications">Related publications</a>
+                        <a href="#overview">Counting under occlusion</a>
+                        <a href="#techniques">Detection and tracking</a>
+                        <a href="#publications">Publication</a>
                     </nav>
-                </div>
-                <div class="aside-block">
-                    <h2>Keywords</h2>
-                    <div class="chips"><span class="chip is-neutral">YOLO</span><span class="chip is-neutral">DeepSORT</span><span class="chip is-neutral">Deep Learning</span><span class="chip is-neutral">Public Safety Monitoring</span><span class="chip is-neutral">AI for Social Good</span><span class="chip is-neutral">Real-time Surveillance</span></div>
                 </div>
             </aside>
         </div>
     </main>
 
     <dialog id="lightbox" class="lightbox" aria-label="Enlarged figure">
-        <div class="lightbox-inner"><img src="" alt=""></div>
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" autofocus>Close</button>
+        <div class="lightbox-inner"><img alt=""></div>
     </dialog>
     <footer class="site-footer">
         <div class="container">
@@ -145,8 +147,7 @@ dense environments.</p>
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script id="openalex-data" type="application/json">{"source": "https://openalex.org/authors/A5113014816", "retrieved": "2026-12-05", "author": {"h_index": 5, "citations": 92, "works": 12}, "works": {"osdiff-2026": {"id": "https://openalex.org/W7156913685", "citations": 1}, "ntire-2026": {"id": "https://openalex.org/W7155065692", "citations": 33}, "zephir-2025": {"id": "https://openalex.org/W4417295347", "citations": 0}, "ijprai-2025": {"id": "https://openalex.org/W4411295561", "citations": 39}, "jit-2025": {"id": "https://openalex.org/W4412644151", "citations": 1}, "cpganet-plus-2024": {"id": "https://openalex.org/W4403622385", "citations": 5}, "icce-2024": {"id": "https://openalex.org/W4402594302", "citations": 5}, "is3c-2023": {"id": "https://openalex.org/W4386105224", "citations": 2}, "icasi-2023": {"id": "https://openalex.org/W4384835232", "citations": 1}, "ssrn-2023": {"id": "https://openalex.org/W4387301579", "citations": 0}}}</script>
-    <script src="../script.js?v=e67b21fc"></script>
+    <script src="../script.js?v=72472c93"></script>
 </body>
 
 </html>
