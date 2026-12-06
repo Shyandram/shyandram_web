@@ -396,8 +396,6 @@ def build_home(*, about_page=False):
             parts.append(f'                    <p lang="{"zh-TW" if "書卷獎" in extra else "en"}">{esc(extra)}</p>')
         awards.append(tl_item(d, "\n".join(parts)))
 
-    about_copy = "\n".join(f"                    <p>{esc(paragraph)}</p>"
-                           for paragraph in (C.ABOUT if about_page else C.HOME_ABOUT))
     selected = "\n".join(pub_html(pb, 0)
                          for pb in C.PUBLICATIONS if pb["selected"])
     contacts = [
@@ -432,8 +430,8 @@ def build_home(*, about_page=False):
                     <p class="eyebrow">Computer vision · PhD candidate at NYCU</p>
                     <h1>{C.NAME}</h1>
                     <p class="hero-name-zh" lang="zh-TW">{C.NAME_ZH}</p>
-                    <p class="hero-lead">Efficient vision. Faithful restoration, from low-light enhancement to real-world super-resolution.</p>
-                    <p class="hero-note">I study how image priors and learned representations can restore degraded images with less computation.</p>
+                    <p class="hero-lead">I build practical vision systems for images that are difficult to see, understand, or use.</p>
+                    <p class="hero-note">Image processing · Pattern recognition · Deep learning</p>
                     <div class="btn-row">
                         <a href="#research" class="btn">Explore research <span aria-hidden="true">↓</span></a>
                         <a href="#contact" class="text-link internal">Get in touch</a>
@@ -481,9 +479,7 @@ def build_home(*, about_page=False):
         <section id="about" class="section">
             <div class="container">
                 <h2 class="section-title">Biography</h2>
-                <div class="about-copy">
-{about_copy}
-                </div>
+                <p class="about-copy">{esc(C.ABOUT)}</p>
             </div>
         </section>
 
@@ -562,9 +558,7 @@ def build_home(*, about_page=False):
     about_summary = f'''        <section id="about" class="section home-about"><div class="container">
             <div>
                 <h2 class="section-title">About</h2>
-                <div class="about-copy">
-{about_copy}
-                </div>
+                <p class="about-copy">{esc(C.ABOUT)}</p>
             </div>
             <section id="education" class="academic-overview" aria-labelledby="academic-history">
                 <h3 id="academic-history">Education &amp; experience</h3>
@@ -582,7 +576,7 @@ def build_home(*, about_page=False):
     research_start = body.index('        <section id="research"')
     body = body[:research_start] + about_summary + body[research_start:about_start] + body[contact_start:]
     return page(
-        title=f"{C.NAME} | Computer Vision Researcher", desc="Personal website of Shyang-En Weng, Computer Vision and Deep Learning Researcher.",
+        title=f"{C.NAME} | Computer Vision Researcher", desc="Shyang-En Weng’s work in computer vision, image processing, pattern recognition, and deep learning.",
         path="", depth=0, body=body, nav_active="home", body_class="home-page",
         extra_head=f'\n    <script type="application/ld+json">{jsonld}</script>')
 
@@ -625,7 +619,7 @@ def build_research():
                 <div class="research-intro">
                 <p class="eyebrow">Research</p>
                 <h1>Research &amp; publications</h1>
-                <p class="page-lead">Explore how image priors, learned degradation models, and generative methods address different parts of image restoration.</p>
+                <p class="page-lead">Research in image processing, pattern recognition, and deep learning, with projects in image restoration, object detection and tracking, image generation, and edge deployment.</p>
                     <div class="section-actions page-links">
                         <a href="#publications" class="text-link internal">Browse publications</a>
                         <a href="{C.SCHOLAR}" class="text-link" target="_blank" rel="noopener">Google Scholar</a>
@@ -651,10 +645,6 @@ def build_research():
             <div class="container">
                 <h2 class="section-title">Research atlas</h2>
                 {theme_list()}
-                <div class="research-path">
-                    <p class="eyebrow">Research evolution</p>
-                    <p><a href="projects/dehazing-sr.html">Image dehazing</a> examines where to spend computation in a restoration pipeline. <a href="projects/lightweight-enhancement.html">Lightweight image enhancement</a> uses illumination priors to reduce that cost. <a href="projects/diffusion-sr.html">Real-world super-resolution</a> studies how degradation cues and controlled generation can recover detail.</p>
-                </div>
             </div>
         </section>
 
@@ -724,7 +714,7 @@ def build_research():
     </main>"""
     return page(
         title=f"Research & Publications | {C.NAME}".replace("&", "&amp;"),
-        desc="Research portfolio and publications of Shyang-En Weng: image restoration, low-light enhancement, super-resolution and object detection.",
+        desc="Shyang-En Weng’s research and publications in image processing, pattern recognition, image restoration, object detection, and image generation.",
         path="research.html", depth=0, body=body, nav_active="research", body_class="research-page")
 
 

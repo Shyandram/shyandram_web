@@ -1,10 +1,10 @@
-# Precision, Clarity & Restoration
+# Computer Vision Research Portfolio
 
-The site presents Shyang-En Weng’s public research in efficient, faithful image restoration. The home page introduces the researcher and academic background before representative work and publications. The Research page explains the relationships between projects and provides the complete archive. Each project page gives readers a direct path from the question to the method, evidence, and original publication.
+The site presents Shyang-En Weng’s public work in image processing, pattern recognition, and deep learning. The home page introduces the researcher and academic background before representative work and publications. The Research page covers restoration, recognition, generation, and deployment and provides the complete archive. Each project page gives readers a direct path from the question to the method, evidence, and original publication.
 
 ## Composition
 
-Keep the original homepage photograph, dark palette, round portrait, and efficient vision and faithful restoration identity. Use the photo crop and dark overlay to frame a readable introduction. Pair the biography with a combined education and experience timeline before Featured Research. Link to the full academic record on About. Pair Lightweight Image Enhancement with Real-World Super-Resolution. Develop each research direction in the Research Atlas and link to a public example. Place implementations, deployment examples, and academic tools under Projects in the Code & Tools section.
+Keep the original homepage photograph, dark palette, round portrait, and introduction to practical vision systems. Use the photo crop and dark overlay to frame the introduction. Pair the biography with a combined education and experience timeline before Featured Research. Link to the full academic record on About. Pair Lightweight Image Enhancement with Real-World Super-Resolution in the featured cards and include detection and generation in the selected publications. Develop each research direction in the Research Atlas and link to a public example. Place implementations, deployment examples, and academic tools under Projects in the Code & Tools section.
 
 The Scribble references are 009-portfolio-01 for the editorial home and 010-portfolio-02 for paper detail. Use the asymmetric grouping from 011-portfolio-03 selectively within research sections. An evidence-first gallery prototype helped test figure scale and reading order. The editorial home leaves space for name, affiliation, and actions on narrow screens while giving the research figure a dedicated place.
 
@@ -25,7 +25,7 @@ The Publications archive holds authors, publication status, citations, and origi
 | Typography | Self-hosted Geist for headings, prose, and UI, CJK system fallback for 翁祥恩, tabular numerals for values, monospace for BibTeX |
 | Scale | Home name 32–78 px across tested layouts, section headings 32–46 px, body 16 px at 1.65 line height, metadata generally 12–14 px |
 | Layout | Maximum container 1216 px with 20–36 px side gutters, 65–75 character reading columns where practical, consistent inner alignment across sections |
-| Research cards | Place the two featured projects in one desktop row. Give mobile visitors a horizontally scrollable row with the next card partially visible. Use task illustrations for previews and show architecture diagrams in the related method sections |
+| Research cards | Align card, illustration, and link rows in the featured projects. Give mobile visitors a horizontally scrollable row with the next card partially visible. Use task illustrations for previews and show architecture diagrams in the related method sections |
 | Project figures | Use a dark surround with a light background limited to the figure itself. Preserve aspect ratio, caption and attribute the original, link to the source image as a fallback, and provide keyboard-accessible dialog enlargement on project pages |
 | Restoration demo | Use the same generated scene for both sides of the slider. Create the low-resolution version by downsampling and label the demo separately from the published evaluation |
 | Tables and citations | Mark up headings, units and captions. Show reported conditions and link to the source table. Wrap BibTeX on narrow screens |

@@ -22,19 +22,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research &amp; Publications | Shyang-En Weng</title>
-    <meta name="description" content="Research portfolio and publications of Shyang-En Weng: image restoration, low-light enhancement, super-resolution and object detection.">
+    <meta name="description" content="Shyang-En Weng’s research and publications in image processing, pattern recognition, image restoration, object detection, and image generation.">
     <link rel="canonical" href="https://shyandram.dev/research.html">
     <meta name="theme-color" content="#151413">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Research &amp; Publications | Shyang-En Weng">
-    <meta property="og:description" content="Research portfolio and publications of Shyang-En Weng: image restoration, low-light enhancement, super-resolution and object detection.">
+    <meta property="og:description" content="Shyang-En Weng’s research and publications in image processing, pattern recognition, image restoration, object detection, and image generation.">
     <meta property="og:url" content="https://shyandram.dev/research.html">
     <meta property="og:image" content="https://shyandram.dev/images/selfie.jpg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="images/icons/icon-180.png">
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=d4c57d99">
+    <link rel="stylesheet" href="style.css?v=6925c28b">
 </head>
 
 <body class="research-page">
@@ -59,7 +59,7 @@
                 <div class="research-intro">
                 <p class="eyebrow">Research</p>
                 <h1>Research &amp; publications</h1>
-                <p class="page-lead">Explore how image priors, learned degradation models, and generative methods address different parts of image restoration.</p>
+                <p class="page-lead">Research in image processing, pattern recognition, and deep learning, with projects in image restoration, object detection and tracking, image generation, and edge deployment.</p>
                     <div class="section-actions page-links">
                         <a href="#publications" class="text-link internal">Browse publications</a>
                         <a href="https://scholar.google.com/citations?user=DBBIjHsAAAAJ" class="text-link" target="_blank" rel="noopener">Google Scholar</a>
@@ -97,24 +97,25 @@
             <div class="container">
                 <h2 class="section-title">Research atlas</h2>
                 <ul class="research-themes"><li>
-            <h3>Efficient restoration</h3>
-            <p>How much does a network need to learn when we already know something about the imaging problem? For low-light enhancement, channel and gamma priors let a compact model focus on correcting illumination.</p>
-            <a class="text-link internal" href="projects/lightweight-enhancement.html#cpga-net">Compact enhancement</a>
+            <h3>Restore</h3>
+            <p>Recover detail, color, and visibility from degraded imagery. My work includes low-light and exposure enhancement, dehazing, and real-world super-resolution.</p>
+            <a class="text-link internal" href="projects/lightweight-enhancement.html">Image enhancement</a>
         </li>
 <li>
-            <h3>Degradation modeling</h3>
-            <p>Real-world inputs rarely come with a known degradation model. OD-CLIP uses textual descriptions with ordered severity to learn a continuous representation that can guide blind super-resolution.</p>
-            <a class="text-link internal" href="projects/diffusion-sr.html#ordinal-degradation">Degradation representations</a>
+            <h3>Recognize</h3>
+            <p>Turn visual signals into reliable, useful information. I use object detection and tracking to classify mask use and count people in video, including scenes where people partly block one another.</p>
+            <a class="text-link internal" href="projects/mask-detection.html">Detection and tracking</a>
         </li>
 <li>
-            <h3>Controllable restoration</h3>
-            <p>A low-resolution input can admit several plausible high-resolution outputs. In one-step diffusion, a steering parameter lets us vary the trade-off between fidelity to the observation and generated detail.</p>
-            <a class="text-link internal" href="projects/diffusion-sr.html#one-step">Controllable one-step restoration</a>
+            <h3>Generate</h3>
+            <p>Change the appearance of an image while preserving the content that matters. I study how to generate fog, rain, and snow in clear scenes to augment training data for object detection.</p>
+            <a class="text-link internal" href="projects/weather-generation.html">Weather image generation</a>
+        </li>
+<li>
+            <h3>Deploy</h3>
+            <p>Keep models efficient enough for practical environments. My public implementations run lightweight vision models through Core ML, TensorRT, and OpenVINO on mobile and edge devices.</p>
+            <a class="text-link internal" href="projects/lightweight-enhancement.html#edge-ai">Edge deployment examples</a>
         </li></ul>
-                <div class="research-path">
-                    <p class="eyebrow">Research evolution</p>
-                    <p><a href="projects/dehazing-sr.html">Image dehazing</a> examines where to spend computation in a restoration pipeline. <a href="projects/lightweight-enhancement.html">Lightweight image enhancement</a> uses illumination priors to reduce that cost. <a href="projects/diffusion-sr.html">Real-world super-resolution</a> studies how degradation cues and controlled generation can recover detail.</p>
-                </div>
             </div>
         </section>
 

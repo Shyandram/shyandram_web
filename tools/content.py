@@ -21,13 +21,12 @@ SLIDES_URL = "https://drive.google.com/file/d/1j0LcNTCM60v78FmR7VG5Dv24tpJnl4ON/
 # ----------------------------------------------------------------------------
 # Home page
 # ----------------------------------------------------------------------------
-HOME_ABOUT = (
-    "I’m a PhD candidate in Computer Science and Engineering at National Yang Ming Chiao Tung University (NYCU). "
-    "Before joining NYCU, I completed a dual master’s program at the University of Wisconsin–Milwaukee and "
-    "Chung Yuan Christian University.",
-    "My background is in electronic engineering, image processing, and pattern recognition. I work on computer "
-    "vision and deep learning, with experience in image restoration, object detection, and deploying "
-    "lightweight models on edge devices.",
+ABOUT = (
+    "I’m a PhD candidate in Computer Science and Engineering at National Yang Ming Chiao Tung University (NYCU) "
+    "and hold dual master’s degrees from the University of Wisconsin–Milwaukee and Chung Yuan Christian University. "
+    "My research focuses on image processing, pattern recognition, and deep learning, with projects in image restoration, "
+    "object detection and tracking, and image generation. I care about the gap between a promising model "
+    "and a system that holds up in the real world."
 )
 
 HOME_ACADEMIC_TIMELINE = (
@@ -57,33 +56,24 @@ HOME_ACADEMIC_TIMELINE = (
     ),
 )
 
-ABOUT = (
-    "I’m a PhD candidate in Computer Science and Engineering at National Yang Ming Chiao Tung University (NYCU) "
-    "and a research assistant in the Applied Computing and Multimedia Lab. My background is in image processing, "
-    "pattern recognition, and deep learning, with research experience in image restoration and object detection.",
-    "I earned my bachelor’s degree in Electronic Engineering at Chung Yuan Christian University (CYCU). "
-    "Through a dual degree program, I went on to earn an MS in Engineering from the University of "
-    "Wisconsin–Milwaukee, with a concentration in electrical and computer engineering, and an MS in "
-    "Electronic Engineering from CYCU.",
-    "Before joining NYCU, I worked as a research assistant at CYCU’s MuCAT Lab on image enhancement and edge "
-    "deployment. I also mentored undergraduate design projects and served as a teaching assistant for Modern Physics. "
-    "I review for journals in image and signal processing.",
-)
-
 # Each research direction is connected to an example from a public project.
 RESEARCH_DIRECTIONS = (
-    ("Efficient restoration",
-     "How much does a network need to learn when we already know something about the imaging problem? "
-     "For low-light enhancement, channel and gamma priors let a compact model focus on correcting illumination.",
-     "Compact enhancement", "projects/lightweight-enhancement.html#cpga-net"),
-    ("Degradation modeling",
-     "Real-world inputs rarely come with a known degradation model. OD-CLIP uses textual descriptions with "
-     "ordered severity to learn a continuous representation that can guide blind super-resolution.",
-     "Degradation representations", "projects/diffusion-sr.html#ordinal-degradation"),
-    ("Controllable restoration",
-     "A low-resolution input can admit several plausible high-resolution outputs. In one-step diffusion, "
-     "a steering parameter lets us vary the trade-off between fidelity to the observation and generated detail.",
-     "Controllable one-step restoration", "projects/diffusion-sr.html#one-step"),
+    ("Restore",
+     "Recover detail, color, and visibility from degraded imagery. My work includes low-light and exposure enhancement, "
+     "dehazing, and real-world super-resolution.",
+     "Image enhancement", "projects/lightweight-enhancement.html"),
+    ("Recognize",
+     "Turn visual signals into reliable, useful information. I use object detection and tracking to classify mask use "
+     "and count people in video, including scenes where people partly block one another.",
+     "Detection and tracking", "projects/mask-detection.html"),
+    ("Generate",
+     "Change the appearance of an image while preserving the content that matters. I study how to generate fog, rain, "
+     "and snow in clear scenes to augment training data for object detection.",
+     "Weather image generation", "projects/weather-generation.html"),
+    ("Deploy",
+     "Keep models efficient enough for practical environments. My public implementations run lightweight vision models "
+     "through Core ML, TensorRT, and OpenVINO on mobile and edge devices.",
+     "Edge deployment examples", "projects/lightweight-enhancement.html#edge-ai"),
 )
 
 # Curated public research methods and their project sections.
@@ -327,7 +317,7 @@ PUBLICATIONS = [
                   ("arXiv:2402.18147v2", "https://arxiv.org/abs/2402.18147v2")],
     },
     {
-        "id": "jit-2025", "year": 2025, "type": "journal", "selected": False,
+        "id": "jit-2025", "year": 2025, "type": "journal", "selected": True,
         "project": "mask-detection", "project_section": "techniques",
         "title": "An Integrated Approach to Mask Wearing Classification and Crowd Counting in Public Spaces "
                  "Using YOLOv5s and Deep SORT",
@@ -337,7 +327,7 @@ PUBLICATIONS = [
                   ("PDF", "https://drive.google.com/file/d/1aH6K4oJzWHm3O7tRLdsa136o_wgOWKWs/view?usp=sharing")],
     },
     {
-        "id": "cpganet-plus-2024", "year": 2024, "type": "preprint", "selected": True,
+        "id": "cpganet-plus-2024", "year": 2024, "type": "preprint", "selected": False,
         "project": "lightweight-enhancement", "project_section": "cpga-net-plus",
         "title": "Rethinking Theoretical Illumination for Efficient Low-Light Image Enhancement",
         "authors": "Shyang-En Weng, Cheng-Yen Hsiao, Li-Wei Lu, Yu-Shen Huang, Tzu-Han Chen, Shaou-Gang Miaou, "
@@ -408,7 +398,7 @@ PUBLICATIONS = [
         "links": [("SSRN: 4591716", "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4591716")],
     },
     {
-        "id": "thesis-2024", "year": 2024, "type": "thesis", "selected": False,
+        "id": "thesis-2024", "year": 2024, "type": "thesis", "selected": True,
         "project": "weather-generation", "project_section": "overview",
         "title": "Weather Image Generation (DGNDW)",
         "authors": "Shyang-En Weng",
