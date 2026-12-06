@@ -21,44 +21,88 @@ SLIDES_URL = "https://drive.google.com/file/d/1j0LcNTCM60v78FmR7VG5Dv24tpJnl4ON/
 # ----------------------------------------------------------------------------
 # Home page
 # ----------------------------------------------------------------------------
-ABOUT = (
-    "I am a PhD candidate in Computer Science at NYCU, with dual Master's degrees from UWM and CYCU. "
-    "My research explores image priors, learned representations, and efficient models for image restoration, "
-    "from low-light enhancement to real-world super-resolution."
+HOME_ABOUT = (
+    "I’m a PhD candidate in Computer Science and Engineering at National Yang Ming Chiao Tung University (NYCU). "
+    "Before joining NYCU, I completed a dual master’s program at the University of Wisconsin–Milwaukee and "
+    "Chung Yuan Christian University.",
+    "My background is in electronic engineering, image processing, and pattern recognition. I work on computer "
+    "vision and deep learning, with experience in image restoration, object detection, and deploying "
+    "lightweight models on edge devices.",
 )
 
-FOCUS = [
-    ("01", "Efficient restoration", "Reduce the computation needed to restore degraded images."),
-    ("02", "Degradation modeling", "Represent degradation using image priors and learned features."),
-    ("03", "Controllable restoration", "Study how restoration and generation can balance fidelity and realism."),
-]
+HOME_ACADEMIC_TIMELINE = (
+    (
+        "2025–present",
+        "PhD candidate and research assistant",
+        "National Yang Ming Chiao Tung University · Applied Computing and Multimedia Lab",
+        "I’m pursuing a PhD in Computer Science and Engineering and work part-time as a research assistant "
+        "under Prof. Ching-Chun Huang. My work at the ACM Lab focuses on computer vision and image restoration, "
+        "including real-world super-resolution.",
+    ),
+    (
+        "2022–2024",
+        "Dual master’s degrees and research assistantship",
+        "University of Wisconsin–Milwaukee · Chung Yuan Christian University",
+        "I earned an MS in Engineering at UW–Milwaukee and an MS in Electronic Engineering at CYCU. "
+        "At CYCU’s MuCAT Lab, I worked on lightweight image enhancement, dynamic exposure correction, "
+        "and edge deployment under Prof. Shaou-Gang Miaou. I also mentored undergraduate engineering design projects.",
+    ),
+    (
+        "2017–2022",
+        "Electronic engineering and teaching",
+        "Chung Yuan Christian University",
+        "I earned a BS in Electronic Engineering and completed a cross-disciplinary certificate in Intelligent Robotics. "
+        "I was a teaching assistant for Modern Physics and worked on a student research project applying deep learning "
+        "to mask detection.",
+    ),
+)
 
-# Public examples that connect the research themes to papers or project sections.
-THEME_LINKS = [
-    ("Compact enhancement", "projects/lightweight-enhancement.html#cpga-net"),
-    ("OD-CLIP", "projects/diffusion-sr.html#ordinal-degradation"),
-    ("Controllable one-step restoration", "projects/diffusion-sr.html#one-step"),
-]
+ABOUT = (
+    "I’m a PhD candidate in Computer Science and Engineering at National Yang Ming Chiao Tung University (NYCU) "
+    "and a research assistant in the Applied Computing and Multimedia Lab. My background is in image processing, "
+    "pattern recognition, and deep learning, with research experience in image restoration and object detection.",
+    "I earned my bachelor’s degree in Electronic Engineering at Chung Yuan Christian University (CYCU). "
+    "Through a dual degree program, I went on to earn an MS in Engineering from the University of "
+    "Wisconsin–Milwaukee, with a concentration in electrical and computer engineering, and an MS in "
+    "Electronic Engineering from CYCU.",
+    "Before joining NYCU, I worked as a research assistant at CYCU’s MuCAT Lab on image enhancement and edge "
+    "deployment. I also mentored undergraduate design projects and served as a teaching assistant for Modern Physics. "
+    "I review for journals in image and signal processing.",
+)
+
+# Each research direction is connected to an example from a public project.
+RESEARCH_DIRECTIONS = (
+    ("Efficient restoration",
+     "How much does a network need to learn when we already know something about the imaging problem? "
+     "For low-light enhancement, channel and gamma priors let a compact model focus on correcting illumination.",
+     "Compact enhancement", "projects/lightweight-enhancement.html#cpga-net"),
+    ("Degradation modeling",
+     "Real-world inputs rarely come with a known degradation model. OD-CLIP uses textual descriptions with "
+     "ordered severity to learn a continuous representation that can guide blind super-resolution.",
+     "Degradation representations", "projects/diffusion-sr.html#ordinal-degradation"),
+    ("Controllable restoration",
+     "A low-resolution input can admit several plausible high-resolution outputs. In one-step diffusion, "
+     "a steering parameter lets us vary the trade-off between fidelity to the observation and generated detail.",
+     "Controllable one-step restoration", "projects/diffusion-sr.html#one-step"),
+)
 
 # Curated public research methods and their project sections.
-FEATURED_ENHANCEMENT = (
-    {
-        "name": "Compact enhancement", "section": "cpga-net",
-        "contribution": "Uses channel priors and learned gamma correction to enhance low-light images.",
-        "evidence": "25,000 parameters for the standard model (Table 2).",
-    },
-    {
-        "name": "Scalable enhancement", "section": "cpga-net-plus",
-        "contribution": "Extends the design with attention for local and global illumination.",
-        "evidence": "Compares variants for different compute budgets.",
-    },
+FEATURED_RESEARCH = (
+    ("lightweight-enhancement", "Using image priors to brighten low-light images with less computation.",
+     (("Compact model", "cpga-net"), ("Scalable model", "cpga-net-plus"))),
+    ("diffusion-sr", "Recovering fine detail from images with unknown degradations.",
+     (("Degradation modeling", "ordinal-degradation"), ("One-step method", "one-step"))),
 )
-FEATURED_SR = {
-    "project": "diffusion-sr",
-    "summary": "Degradation modeling, controllable restoration, and mobile super-resolution.",
-    "methods": (("OD-CLIP", "ordinal-degradation"), ("One-step restoration", "one-step"),
-                ("IDaS-ESR", "mobile-sr-benchmark")),
-}
+
+# Task previews are crops of the site's public exposure illustrations.
+LOW_LIGHT_TASK_PREVIEW = (
+    ("Underexposed", "images/Lightweight Image Enhancement/task-underexposed.webp", "A house and patio in shadow"),
+    ("Brighter exposure", "images/Lightweight Image Enhancement/task-brighter.webp", "The same house and patio at a higher exposure"),
+)
+EXPOSURE_RANGE_TASK_PREVIEW = (
+    ("Night scene", "images/Dynamic Illuminance Enhancement/task-night.webp", "A road lit by headlights and streetlights at night"),
+    ("Bright daylight", "images/Dynamic Illuminance Enhancement/task-daylight.webp", "A road under bright daytime light"),
+)
 
 # Figures already published on the site. Keep the unaltered architecture image
 # and its paper reference together wherever it is displayed as evidence.
@@ -80,6 +124,17 @@ CPGA_EVALUATION = {
     ),
     "note": "FLOPs use a 600 × 400 RGB input. The two variants are reported under the same paper’s evaluation protocol.",
 }
+
+# The two steering settings for the same IDaS-SR model reported in Table 2.
+IDAS_STEERING_EVALUATION = {
+    "source": "https://arxiv.org/html/2604.24136v3#S4",
+    "caption": "DRealSR · IDaS-SR steering settings",
+    "columns": ("Steering", "LPIPS ↓", "CLIPIQA ↑"),
+    "rows": (("s = 0", "0.285", "0.689"), ("s = 0.6", "0.329", "0.746")),
+    "note": "Table 2 reports that the default steering setting improves CLIPIQA on DRealSR while increasing LPIPS.",
+}
+IDAS_COMPARISON_FIGURE_URL = "https://arxiv.org/html/2604.24136v3/experiments1-Visualization2_compressed.png"
+SR_DEMO_IMAGES = ("images/Diffusion SR/demo-lq.webp", "images/Diffusion SR/demo-hq.webp")
 
 EDUCATION = [
     {
@@ -374,7 +429,7 @@ REVIEWING = [
     ("The Imaging Science Journal", 2025, 1),
 ]
 
-# Side projects shown on the home page: (name, summary, tags, primary url, [(link label, url), ...])
+# Public academic tools shown on the Research page.
 SIDE_PROJECTS = [
     {
         "name": "Conf DDL",
@@ -410,21 +465,25 @@ OVERVIEW_PAGES = [
         "year": "2025-2026", "short": "Real-World SR",
         "summary": "Recovering detail from images with unknown degradations, from controllable restoration to mobile super-resolution.",
         "chips": ["Blind super-resolution", "Degradation modeling", "Diffusion"],
-        "thumb": "images/Diffusion SR/concept.webp", "fit": "cover",
-        "thumb_note": "AI-generated conceptual illustration",
+        "task_preview": (
+            ("LQ", SR_DEMO_IMAGES[0], "Low-resolution view of a bicycle against a brick wall"),
+            ("HQ", SR_DEMO_IMAGES[1], "High-resolution view of the same bicycle and brick wall"),
+        ),
+        "thumb_note": "Generated demo",
         "links": [("OD-CLIP preprint", "https://arxiv.org/abs/2512.10340"),
                   ("IDaS-SR preprint", "https://arxiv.org/abs/2604.24136"),
                   ("NTIRE 2026 report", "https://arxiv.org/abs/2604.17306")],
         "facts": [("Setting", "ACM Lab, NYCU, with MediaTek collaborators")],
         "sections": [
             {"id": "overview", "title": "Research focus", "html": """
-<p>OD-CLIP represents unknown degradations, and IDaS-SR controls the balance between fidelity and generated detail. IDaS-ESR addresses mobile inference in the NTIRE 2026 challenge.</p>"""},
+<p>OD-CLIP represents unknown degradations, and IDaS-SR controls the balance between fidelity and generated detail.</p>
+<p id="mobile-sr-benchmark">Our ACM_HCC team also evaluated 4× real-world super-resolution on mobile devices with IDaS-ESR. The <a href="https://arxiv.org/abs/2604.17306" target="_blank" rel="noopener">NTIRE 2026 report</a> compares perceptual quality and inference speed on the MediaTek Dimensity 8400.</p>"""},
             {"id": "ordinal-degradation", "title": "OD-CLIP", "html": """
 <p>Textual priors help OD-CLIP learn a continuous representation of degradation severity. The <a href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">preprint</a> evaluates this representation in blind super-resolution.</p>"""},
-            {"id": "one-step", "title": "One-step restoration", "html": """
-<p>IDaS-SR uses one diffusion step and a steering parameter to balance input fidelity with generated detail. <a href="idas-sr.html">Method and evaluation</a>.</p>"""},
-            {"id": "mobile-sr-benchmark", "title": "IDaS-ESR at NTIRE 2026", "html": """
-<p>IDaS-ESR was the ACM_HCC team’s entry for 4× real-world super-resolution on mobile devices. The <a href="https://arxiv.org/abs/2604.17306" target="_blank" rel="noopener">NTIRE 2026 report</a> compares perceptual quality and inference speed on the MediaTek Dimensity 8400.</p>"""},
+            {"id": "one-step", "title": "One-step restoration", "sr_comparison": True,
+             "evaluation": IDAS_STEERING_EVALUATION, "html": f"""
+<p>IDaS-SR uses one diffusion step and a steering parameter to balance input fidelity with generated detail. <a href="idas-sr.html">Method and evaluation</a>.</p>
+<p><a href="{IDAS_COMPARISON_FIGURE_URL}" target="_blank" rel="noopener">Open the paper’s real-world image comparison (Figure 3) ↗</a></p>"""},
         ],
     },
     {
@@ -434,7 +493,7 @@ OVERVIEW_PAGES = [
         "year": "2024", "short": "Exposure Enhancement",
         "summary": "Correcting underexposure and overexposure across changing lighting conditions.",
         "chips": ["Exposure correction", "Gamma correction"],
-        "thumb": "images/Dynamic Illuminance Enhancement/CPGADIA.webp", "fit": "contain",
+        "thumb": EXPOSURE_RANGE_TASK_PREVIEW[0][1], "task_preview": EXPOSURE_RANGE_TASK_PREVIEW,
         "links": [("CPGA-DIA code", "https://github.com/Shyandram/CPGA-DIA.git")],
         "facts": [("Support", "NSTC Research Project and University Student Grant")],
         "sections": [
@@ -458,7 +517,7 @@ OVERVIEW_PAGES = [
         "year": "2024-2025", "short": "Lightweight Enhancement",
         "summary": "Using image priors to reduce the computation needed for low-light enhancement.",
         "chips": ["Low-light enhancement", "Image priors", "Edge deployment"],
-        "thumb": "images/Lightweight Image Enhancement/exposure.webp", "fit": "contain",
+        "thumb": "images/Lightweight Image Enhancement/exposure.webp", "task_preview": LOW_LIGHT_TASK_PREVIEW,
         "links": [("GitHub: CPGA-Net", "https://github.com/Shyandram/CPGA-Net-Pytorch.git"),
                   ("GitHub: CPGA-Net+", "https://github.com/Shyandram/CPGA-Net_Plus")],
         "facts": [("Deployment examples", "Core ML, TensorRT, OpenVINO")],
@@ -530,7 +589,6 @@ OVERVIEW_PAGES = [
         "year": "2023", "short": "Hairstyle Recommendation", "award": "1st Place Award",
         "summary": "Recommending hairstyles by face shape and previewing cuts and colors on a portrait.",
         "chips": ["Face-shape analysis", "Image editing"],
-        "thumb": "images/Hairstyle Recommendation System/hair_recommendation.webp", "fit": "contain",
         "links": [("Conference paper (PDF)",
                    "https://drive.google.com/file/d/1m5GMriR5bY0f0rRyLAGze6_Gpg2QH2Yc/view?usp=sharing")],
         "facts": [("Recognition", "CYCU EL Undergraduate Project Competition, 1st place")],
@@ -569,16 +627,15 @@ OVERVIEW_PAGES = [
         "year": "2022-2025", "short": "Mask Detection and Counting", "award": "Creativity Award",
         "summary": "Classifying mask use and counting people in video using object detection and tracking.",
         "chips": ["Object detection", "Multi-object tracking"],
-        "thumb": "images/Mask Detection & People Flow Systems/mask_wearing_cls.webp", "fit": "contain",
         "links": [("Journal paper (PDF)",
                    "https://drive.google.com/file/d/1aH6K4oJzWHm3O7tRLdsa136o_wgOWKWs/view?usp=sharing")],
         "facts": [("Recognition", "CYCU College Student Research Creativity Award")],
         "sections": [
-            {"id": "overview", "title": "Counting under occlusion", "figures": [
+            {"id": "overview", "title": "Counting under occlusion", "html": """
+<p>People can be partially obscured in crowded scenes. This project combines mask classification with tracking to estimate people flow from video.</p>"""},
+            {"id": "techniques", "title": "Detection and tracking", "figures": [
                 ("images/Mask Detection & People Flow Systems/mask_wearing_cls.webp", "Mask classification and counting pipeline")],
              "html": """
-<p>People can be partially obscured in crowded scenes. This project combines mask classification with tracking to estimate people flow from video.</p>"""},
-            {"id": "techniques", "title": "Detection and tracking", "html": """
 <p>YOLOv5s classifies mask use as correct, incorrect, or absent. Deep SORT tracks detections across frames for counting.</p>"""},
         ],
     },
@@ -601,7 +658,7 @@ CPGA_METHOD_PAGE = {
     "summary": "Low-light enhancement with a compact, prior-driven network.",
     "chips": ["Low-light enhancement", "Lightweight models"],
     "facts": [("Parameters", "25,000 (reported)"), ("Evaluation", "LOLv1 and LOLv2")],
-    "thumb": "images/Lightweight Image Enhancement/CPGAnet.webp",
+    "thumb": LOW_LIGHT_TASK_PREVIEW[1][1],
     "links": [("Paper", "https://www.worldscientific.com/doi/full/10.1142/S0218001425540138"),
               ("Code", "https://github.com/Shyandram/CPGA-Net-Pytorch")],
     "bibtex": """@article{weng2025cpganet,
@@ -631,7 +688,7 @@ CPGA_PLUS_METHOD_PAGE = {
     "summary": "Illumination attention for low-light enhancement at different compute budgets.",
     "chips": ["Low-light enhancement", "Illumination priors"],
     "facts": [("Evaluation", "LOLv1 and LOLv2"), ("Variants", "Standard and simplified inference")],
-    "thumb": CPGA_PLUS_FIGURE[0],
+    "thumb": LOW_LIGHT_TASK_PREVIEW[1][1],
     "links": [("Read the preprint", "https://arxiv.org/abs/2409.05274"),
               ("Code", "https://github.com/Shyandram/CPGA-Net_Plus")],
     "bibtex": """@article{weng2024rethinking,

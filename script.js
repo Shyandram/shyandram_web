@@ -3,6 +3,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+    const hero = $('.home-page .hero');
+    if (hero) playHeroOpening(hero);
+
+    $$('[data-sr-comparison]').forEach(comparison => {
+        const images = $$('img', comparison);
+        const slider = $('input[type="range"]', comparison);
+        const update = () => {
+            const value = Number(slider.value);
+            comparison.style.setProperty('--sr-reveal', `${value}%`);
+            comparison.classList.toggle('has-single-image', value === 0 || value === 100);
+            slider.setAttribute('aria-valuetext', `${value}% high-resolution image`);
+        };
+        const settle = () => {
+            const failed = images.findIndex(image => image.complete && !image.naturalWidth);
+            slider.disabled = failed >= 0 || images.some(image => !image.complete);
+            if (failed >= 0) slider.value = failed === 0 ? '100' : '0';
+            update();
+        };
+        for (const image of images) {
+            image.addEventListener('load', settle, { once: true });
+            image.addEventListener('error', settle, { once: true });
+        }
+        slider.addEventListener('input', update);
+        settle();
+    });
+
     // ---- Scroll spy: marks the link whose in-page target is currently in view ----
     // Used by the main nav (home), the research tabs and the project table of contents.
     const spy = (links) => {
@@ -145,3 +171,49 @@ document.addEventListener('DOMContentLoaded', () => {
         dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
     }
 });
+
+function playHeroOpening(hero) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const navigation = performance.getEntriesByType('navigation')[0]?.type;
+    if (motion.matches || document.hidden || location.hash || window.scrollY ||
+        document.referrer.startsWith(`${location.origin}/`) ||
+        navigation === 'reload' || navigation === 'back_forward') return;
+
+    const image = hero.querySelector('.hero-background img');
+    const controller = new AbortController();
+    const { signal } = controller;
+    let deadline;
+
+    const finish = () => {
+        clearTimeout(deadline);
+        controller.abort();
+        hero.classList.remove('is-opening');
+    };
+    const play = () => {
+        const firstPaint = performance.getEntriesByName('first-contentful-paint')[0];
+        if (!image.naturalWidth || (firstPaint && performance.now() - firstPaint.startTime > 180)) {
+            finish();
+            return;
+        }
+        clearTimeout(deadline);
+        hero.classList.add('is-opening');
+        deadline = setTimeout(finish, 1250);
+    };
+
+    for (const event of ['focusin', 'keydown', 'pointerdown', 'visibilitychange']) {
+        document.addEventListener(event, finish, { signal, passive: true });
+    }
+    for (const event of ['scroll', 'wheel', 'hashchange', 'pagehide']) {
+        window.addEventListener(event, finish, { signal, passive: true });
+    }
+    motion.addEventListener('change', finish, { signal });
+    image.addEventListener('animationend', finish, { signal });
+
+    if (image.complete) {
+        play();
+    } else {
+        image.addEventListener('load', play, { signal, once: true });
+        image.addEventListener('error', finish, { signal, once: true });
+        deadline = setTimeout(finish, 320);
+    }
+}

@@ -34,7 +34,7 @@
     <link rel="icon" href="images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="images/icons/icon-180.png">
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=1ab71ce1">
+    <link rel="stylesheet" href="style.css?v=d4c57d99">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Shyang-En Weng", "alternateName": "翁祥恩", "url": "https://shyandram.dev/", "image": "https://shyandram.dev/images/selfie.jpg", "jobTitle": "PhD candidate, Computer Vision", "affiliation": {"@type": "CollegeOrUniversity", "name": "National Yang Ming Chiao Tung University"}, "sameAs": ["https://github.com/Shyandram", "https://www.linkedin.com/in/Shyandram/", "https://blog.shyandram.dev/zh-tw/", "https://medium.com/@shyangen104", "https://scholar.google.com/citations?user=DBBIjHsAAAAJ", "https://orcid.org/0000-0002-4663-7846"]}</script>
 </head>
 
@@ -48,105 +48,138 @@
                 <ul class="nav-links" id="site-menu">
                 <li><a href="about.html">About</a></li>
                 <li><a href="#research">Research</a></li>
-                <li><a href="research.html#software">Software</a></li>
-                <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
-                <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
+                <li class="nav-utility"><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
+                <li class="nav-utility"><a href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV ↗</a></li>
                 </ul>
             </nav>
         </div>
     </header>
     <main id="main">
         <header class="hero">
+            <picture class="hero-background" aria-hidden="true">
+                <source media="(min-width: 900px)" srcset="images/IMG_4067.webp">
+                <img src="images/IMG_4067-800.webp" alt="" width="800" height="600" fetchpriority="high">
+            </picture>
             <div class="container hero-content">
                 <div class="hero-text">
                     <p class="eyebrow">Computer vision · PhD candidate at NYCU</p>
                     <h1>Shyang-En Weng</h1>
                     <p class="hero-name-zh" lang="zh-TW">翁祥恩</p>
-                    <p class="hero-lead">Efficient vision. Faithful restoration.</p>
+                    <p class="hero-lead">Efficient vision. Faithful restoration, from low-light enhancement to real-world super-resolution.</p>
                     <p class="hero-note">I study how image priors and learned representations can restore degraded images with less computation.</p>
                     <div class="btn-row">
                         <a href="#research" class="btn">Explore research <span aria-hidden="true">↓</span></a>
-                        <a href="#contact" class="btn btn-outline">Get in touch</a>
+                        <a href="#contact" class="text-link internal">Get in touch</a>
                     </div>
                 </div>
                 <div class="hero-photo">
-                    <img src="images/selfie-280.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 600px) 76px, (max-width: 860px) 132px, 204px" alt="Portrait of Shyang-En Weng" class="profile-pic" width="560" height="560" fetchpriority="high" decoding="async">
+                    <img src="images/selfie-280.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 600px) 76px, (max-width: 860px) 132px, 204px" alt="Portrait of Shyang-En Weng" class="profile-pic" width="560" height="560" decoding="async">
                 </div>
             </div>
         </header>
 
         <section id="about" class="section home-about"><div class="container">
-            <h2 class="section-title">About</h2><p class="about-copy">I’m a PhD candidate in Computer Science at NYCU. My research spans low-light enhancement and real-world super-resolution.</p>
-            <div class="about-more section-actions">
-                <a id="education" class="text-link internal" href="about.html#education">Education</a>
-                <a id="experience" class="text-link internal" href="about.html#experience">Experience</a>
-                <a id="awards" class="text-link internal" href="about.html#awards">Awards</a>
+            <div>
+                <h2 class="section-title">About</h2>
+                <div class="about-copy">
+                    <p>I’m a PhD candidate in Computer Science and Engineering at National Yang Ming Chiao Tung University (NYCU). Before joining NYCU, I completed a dual master’s program at the University of Wisconsin–Milwaukee and Chung Yuan Christian University.</p>
+                    <p>My background is in electronic engineering, image processing, and pattern recognition. I work on computer vision and deep learning, with experience in image restoration, object detection, and deploying lightweight models on edge devices.</p>
+                </div>
             </div>
+            <section id="education" class="academic-overview" aria-labelledby="academic-history">
+                <h3 id="academic-history">Education &amp; experience</h3>
+                <ol id="experience" class="academic-timeline" role="list">
+                    <li>
+                        <span class="academic-period">2025–present</span>
+                        <div>
+                            <h4>PhD candidate and research assistant</h4>
+                            <p class="academic-affiliation">National Yang Ming Chiao Tung University · Applied Computing and Multimedia Lab</p>
+                            <p>I’m pursuing a PhD in Computer Science and Engineering and work part-time as a research assistant under Prof. Ching-Chun Huang. My work at the ACM Lab focuses on computer vision and image restoration, including real-world super-resolution.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="academic-period">2022–2024</span>
+                        <div>
+                            <h4>Dual master’s degrees and research assistantship</h4>
+                            <p class="academic-affiliation">University of Wisconsin–Milwaukee · Chung Yuan Christian University</p>
+                            <p>I earned an MS in Engineering at UW–Milwaukee and an MS in Electronic Engineering at CYCU. At CYCU’s MuCAT Lab, I worked on lightweight image enhancement, dynamic exposure correction, and edge deployment under Prof. Shaou-Gang Miaou. I also mentored undergraduate engineering design projects.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="academic-period">2017–2022</span>
+                        <div>
+                            <h4>Electronic engineering and teaching</h4>
+                            <p class="academic-affiliation">Chung Yuan Christian University</p>
+                            <p>I earned a BS in Electronic Engineering and completed a cross-disciplinary certificate in Intelligent Robotics. I was a teaching assistant for Modern Physics and worked on a student research project applying deep learning to mask detection.</p>
+                        </div>
+                    </li>
+                </ol>
+                <div class="section-actions academic-links">
+                    <a class="text-link internal" href="about.html#education">Full academic background</a>
+                    <a id="awards" class="text-link internal" href="about.html#awards">Honors &amp; awards</a>
+                </div>
+            </section>
         </div></section>
 
         <section id="research" class="section">
             <div class="container">
                 <div class="section-head">
-                    <h2 class="section-title">Featured research</h2>
+                    <h2 class="section-title" id="featured-research">Featured research</h2>
                     <div class="section-actions">
-                        <a href="research.html#publications" class="btn btn-outline">All publications</a>
-                        <a href="https://scholar.google.com/citations?user=DBBIjHsAAAAJ" class="text-link" target="_blank" rel="noopener">Google Scholar</a>
+                        <a href="research.html#projects" class="text-link internal">All projects</a>
+                        <a href="research.html#publications" class="text-link internal">All publications</a>
                     </div>
                 </div>
-        <article class="featured-work featured-lead" aria-labelledby="featured-cpga">
+                <div class="featured-grid" role="region" aria-labelledby="featured-research" tabindex="0">
+        <article class="featured-work" aria-labelledby="feature-lightweight-enhancement">
             <div class="featured-copy">
-                <h3 id="featured-cpga"><a href="projects/lightweight-enhancement.html">Lightweight Image Enhancement</a></h3>
-                <p class="work-question">How can image priors make low-light enhancement more efficient?</p>
-                <ul class="featured-variants">
-                    <li>
-                        <h4><a href="projects/lightweight-enhancement.html#cpga-net" class="text-link internal">Compact enhancement</a></h4>
-                        <p>Uses channel priors and learned gamma correction to enhance low-light images.</p>
-                        <p class="work-evidence">25,000 parameters for the standard model (Table 2).</p>
-                    </li>
-                    <li>
-                        <h4><a href="projects/lightweight-enhancement.html#cpga-net-plus" class="text-link internal">Scalable enhancement</a></h4>
-                        <p>Extends the design with attention for local and global illumination.</p>
-                        <p class="work-evidence">Compares variants for different compute budgets.</p>
-                    </li>
-                </ul>
+                <h3 id="feature-lightweight-enhancement"><a href="projects/lightweight-enhancement.html">Lightweight Image Enhancement</a></h3>
+                <p>Using image priors to brighten low-light images with less computation.</p>
             </div>
-            <figure class="feature-figure">
-                <img src="images/Lightweight%20Image%20Enhancement/CPGAnet.webp" alt="CPGA-Net architecture" width="544" height="278" loading="lazy" decoding="async">
-                <figcaption>CPGA-Net architecture · <a href="https://arxiv.org/html/2402.18147v2#S3" target="_blank" rel="noopener">Paper §3 ↗</a></figcaption>
+            <figure class="featured-evidence feature-figure">
+                <div class="featured-task-preview task-preview">
+                    <div>
+                        <img src="images/Lightweight%20Image%20Enhancement/task-underexposed.webp" alt="A house and patio in shadow" width="496" height="338" loading="lazy" decoding="async">
+                        <span>Underexposed</span>
+                    </div>
+                    <div>
+                        <img src="images/Lightweight%20Image%20Enhancement/task-brighter.webp" alt="The same house and patio at a higher exposure" width="496" height="338" loading="lazy" decoding="async">
+                        <span>Brighter exposure</span>
+                    </div>
+                </div>
+                <figcaption>Same scene at two exposure levels · <a href="projects/lightweight-enhancement.html#overview">Full illustration</a></figcaption>
             </figure>
+            <div class="section-actions featured-links">
+                <a class="text-link internal" href="projects/lightweight-enhancement.html#cpga-net">Compact model</a>
+                <a class="text-link internal" href="projects/lightweight-enhancement.html#cpga-net-plus">Scalable model</a>
+            </div>
         </article>
-        <article class="featured-work">
+        <article class="featured-work" aria-labelledby="feature-diffusion-sr">
             <div class="featured-copy">
-                <h3><a href="projects/diffusion-sr.html">Real-World Super-Resolution</a></h3>
-                <p>Degradation modeling, controllable restoration, and mobile super-resolution.</p>
-                <div class="section-actions">
-                    <a class="text-link internal" href="projects/diffusion-sr.html#ordinal-degradation">OD-CLIP</a>
-                    <a class="text-link internal" href="projects/diffusion-sr.html#one-step">One-step restoration</a>
-                    <a class="text-link internal" href="projects/diffusion-sr.html#mobile-sr-benchmark">IDaS-ESR</a>
+                <h3 id="feature-diffusion-sr"><a href="projects/diffusion-sr.html">Real-World Super-Resolution</a></h3>
+                <p>Recovering fine detail from images with unknown degradations.</p>
+            </div>
+            <figure class="sr-comparison" data-sr-comparison>
+                <div class="sr-comparison-frame">
+                    <img src="images/Diffusion%20SR/demo-lq.webp" alt="Low-resolution view of a bicycle against a brick wall" width="960" height="544" loading="lazy" decoding="async">
+                    <img class="sr-comparison-hq" src="images/Diffusion%20SR/demo-hq.webp" alt="High-resolution view of the same scene with clearer wheel spokes and brick texture" width="960" height="544" loading="lazy" decoding="async">
+                    <span class="sr-comparison-divider" aria-hidden="true"></span>
+                </div>
+                <div class="sr-comparison-control">
+                    <span aria-hidden="true">LQ</span>
+                    <input type="range" min="0" max="100" value="50" aria-label="Reveal the high-resolution image" aria-valuetext="50% high-resolution image" disabled>
+                    <span aria-hidden="true">HQ</span>
+                </div>
+                <figcaption>Generated demo · LQ created by 8× downsampling.</figcaption>
+            </figure>
+            <div class="section-actions featured-links">
+                <a class="text-link internal" href="projects/diffusion-sr.html#ordinal-degradation">Degradation modeling</a>
+                <a class="text-link internal" href="projects/diffusion-sr.html#one-step">One-step method</a>
+            </div>
+        </article>
                 </div>
             </div>
-        </article>
-            </div>
         </section>
-
-        <section id="themes" class="section home-themes"><div class="container">
-            <h2 class="section-title">Research directions</h2>
-            <ul class="research-themes"><li>
-            <h3>Efficient restoration</h3>
-            <p>Reduce the computation needed to restore degraded images.</p>
-            <a class="text-link internal" href="projects/lightweight-enhancement.html#cpga-net">Compact enhancement</a>
-        </li>
-<li>
-            <h3>Degradation modeling</h3>
-            <p>Represent degradation using image priors and learned features.</p>
-            <a class="text-link internal" href="projects/diffusion-sr.html#ordinal-degradation">OD-CLIP</a>
-        </li>
-<li>
-            <h3>Controllable restoration</h3>
-            <p>Study how restoration and generation can balance fidelity and realism.</p>
-            <a class="text-link internal" href="projects/diffusion-sr.html#one-step">Controllable one-step restoration</a>
-        </li></ul>
-        </div></section>
 
         <section id="publications" class="section">
             <div class="container">
@@ -177,14 +210,6 @@
             </div>
         </section>
 
-        <section id="research-software" class="section">
-            <div class="container entry-panel">
-                <div><h2>Research software</h2>
-                <p>Restoration implementations, deployment examples, and academic tools.</p></div>
-                <a href="research.html#software" class="text-link internal">Browse software</a>
-            </div>
-        </section>
-
         <section id="learning" class="section">
             <div class="container learning-panel">
                 <p class="eyebrow">Learning &amp; education</p>
@@ -207,8 +232,8 @@
             <a href="https://orcid.org/0000-0002-4663-7846" target="_blank" rel="noopener" class="contact-card"><img src="images/icons/orcid.svg" alt="" class="contact-icon is-color" width="24" height="24" loading="lazy"><h3>ORCID</h3><p>orcid.org/0000-0002-4663-7846</p></a>
                 </div>
                 <div class="contact-actions">
-                    <a href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" class="btn btn-outline" target="_blank" rel="noopener">Download CV</a>
-                    <a href="https://drive.google.com/file/d/1j0LcNTCM60v78FmR7VG5Dv24tpJnl4ON/view" class="btn btn-outline" target="_blank" rel="noopener">Research slides</a>
+                    <a href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" class="text-link" target="_blank" rel="noopener">Download CV</a>
+                    <a href="https://drive.google.com/file/d/1j0LcNTCM60v78FmR7VG5Dv24tpJnl4ON/view" class="text-link" target="_blank" rel="noopener">Research slides</a>
                 </div>
             </div>
         </section>
@@ -233,7 +258,7 @@
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script src="script.js?v=72472c93"></script>
+    <script src="script.js?v=b93e1362"></script>
 </body>
 
 </html>

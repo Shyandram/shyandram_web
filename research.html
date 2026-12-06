@@ -34,7 +34,7 @@
     <link rel="icon" href="images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="images/icons/icon-180.png">
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=1ab71ce1">
+    <link rel="stylesheet" href="style.css?v=d4c57d99">
 </head>
 
 <body class="research-page">
@@ -47,9 +47,8 @@
                 <ul class="nav-links" id="site-menu">
                 <li><a href="about.html">About</a></li>
                 <li><a href="research.html" aria-current="page">Research</a></li>
-                <li><a href="research.html#software">Software</a></li>
-                <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
-                <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
+                <li class="nav-utility"><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
+                <li class="nav-utility"><a href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV ↗</a></li>
                 </ul>
             </nav>
         </div>
@@ -61,11 +60,9 @@
                 <p class="eyebrow">Research</p>
                 <h1>Research &amp; publications</h1>
                 <p class="page-lead">Explore how image priors, learned degradation models, and generative methods address different parts of image restoration.</p>
-                    <div class="btn-row">
-                        <a href="#publications" class="btn">Browse publications</a>
-                        <a href="https://scholar.google.com/citations?user=DBBIjHsAAAAJ" class="btn btn-outline" target="_blank" rel="noopener">Google Scholar ↗</a>
-                    </div>
-                    <div class="section-actions profile-links">
+                    <div class="section-actions page-links">
+                        <a href="#publications" class="text-link internal">Browse publications</a>
+                        <a href="https://scholar.google.com/citations?user=DBBIjHsAAAAJ" class="text-link" target="_blank" rel="noopener">Google Scholar</a>
                         <a href="https://orcid.org/0000-0002-4663-7846" class="text-link" target="_blank" rel="noopener">ORCID</a>
                         <a href="https://github.com/Shyandram" class="text-link" target="_blank" rel="noopener">GitHub</a>
                     </div>
@@ -92,7 +89,6 @@
                     <a href="#directions">Directions</a>
                     <a href="#projects">Projects</a>
                     <a href="#publications">Publications</a>
-                    <a href="#software">Software</a>
                 </nav>
             </div>
         </div>
@@ -102,17 +98,17 @@
                 <h2 class="section-title">Research atlas</h2>
                 <ul class="research-themes"><li>
             <h3>Efficient restoration</h3>
-            <p>Reduce the computation needed to restore degraded images.</p>
+            <p>How much does a network need to learn when we already know something about the imaging problem? For low-light enhancement, channel and gamma priors let a compact model focus on correcting illumination.</p>
             <a class="text-link internal" href="projects/lightweight-enhancement.html#cpga-net">Compact enhancement</a>
         </li>
 <li>
             <h3>Degradation modeling</h3>
-            <p>Represent degradation using image priors and learned features.</p>
-            <a class="text-link internal" href="projects/diffusion-sr.html#ordinal-degradation">OD-CLIP</a>
+            <p>Real-world inputs rarely come with a known degradation model. OD-CLIP uses textual descriptions with ordered severity to learn a continuous representation that can guide blind super-resolution.</p>
+            <a class="text-link internal" href="projects/diffusion-sr.html#ordinal-degradation">Degradation representations</a>
         </li>
 <li>
             <h3>Controllable restoration</h3>
-            <p>Study how restoration and generation can balance fidelity and realism.</p>
+            <p>A low-resolution input can admit several plausible high-resolution outputs. In one-step diffusion, a steering parameter lets us vary the trade-off between fidelity to the observation and generated detail.</p>
             <a class="text-link internal" href="projects/diffusion-sr.html#one-step">Controllable one-step restoration</a>
         </li></ul>
                 <div class="research-path">
@@ -131,6 +127,17 @@
                 <div class="filters" role="group" aria-label="Filter projects" data-filter-group="category" data-target="project-list" hidden><button type="button" class="filter" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter" data-filter="enhancement" aria-pressed="false">Enhancement</button><button type="button" class="filter" data-filter="restoration" aria-pressed="false">Restoration & SR</button><button type="button" class="filter" data-filter="detection" aria-pressed="false">Detection</button><button type="button" class="filter" data-filter="generation" aria-pressed="false">Generation</button></div>
                 <div class="card-grid is-3" id="project-list">
             <article class="project-card" data-category="restoration">
+                <div class="card-thumb task-preview">
+                    <div>
+                        <img src="images/Diffusion%20SR/demo-lq.webp" alt="Low-resolution view of a bicycle against a brick wall" width="120" height="68" loading="lazy" decoding="async">
+                        <span>LQ</span>
+                    </div>
+                    <div>
+                        <img src="images/Diffusion%20SR/demo-hq.webp" alt="High-resolution view of the same bicycle and brick wall" width="960" height="544" loading="lazy" decoding="async">
+                        <span>HQ</span>
+                    </div>
+                    <span class="task-preview-note">Generated demo</span>
+                </div>
                 <div class="card-body">
                     <p class="card-meta">2025-2026 · Restoration & SR</p>
                     <h3><a href="projects/diffusion-sr.html">Real-World Super-Resolution</a></h3>
@@ -139,8 +146,15 @@
                 </div>
             </article>
             <article class="project-card" data-category="enhancement">
-                <div class="card-thumb">
-                    <img src="images/Dynamic%20Illuminance%20Enhancement/CPGADIA.webp" alt="" width="1400" height="1060" loading="lazy" decoding="async">
+                <div class="card-thumb task-preview">
+                    <div>
+                        <img src="images/Dynamic%20Illuminance%20Enhancement/task-night.webp" alt="A road lit by headlights and streetlights at night" width="108" height="108" loading="lazy" decoding="async">
+                        <span>Night scene</span>
+                    </div>
+                    <div>
+                        <img src="images/Dynamic%20Illuminance%20Enhancement/task-daylight.webp" alt="A road under bright daytime light" width="108" height="108" loading="lazy" decoding="async">
+                        <span>Bright daylight</span>
+                    </div>
                 </div>
                 <div class="card-body">
                     <p class="card-meta">2024 · Enhancement</p>
@@ -150,8 +164,15 @@
                 </div>
             </article>
             <article class="project-card" data-category="enhancement">
-                <div class="card-thumb">
-                    <img src="images/Lightweight%20Image%20Enhancement/exposure.webp" alt="" width="1400" height="768" loading="lazy" decoding="async">
+                <div class="card-thumb task-preview">
+                    <div>
+                        <img src="images/Lightweight%20Image%20Enhancement/task-underexposed.webp" alt="A house and patio in shadow" width="496" height="338" loading="lazy" decoding="async">
+                        <span>Underexposed</span>
+                    </div>
+                    <div>
+                        <img src="images/Lightweight%20Image%20Enhancement/task-brighter.webp" alt="The same house and patio at a higher exposure" width="496" height="338" loading="lazy" decoding="async">
+                        <span>Brighter exposure</span>
+                    </div>
                 </div>
                 <div class="card-body">
                     <p class="card-meta">2024-2025 · Enhancement</p>
@@ -177,9 +198,6 @@
                 </div>
             </article>
             <article class="project-card" data-category="generation">
-                <div class="card-thumb">
-                    <img src="images/Hairstyle%20Recommendation%20System/hair_recommendation.webp" alt="" width="321" height="137" loading="lazy" decoding="async">
-                </div>
                 <div class="card-body">
                     <p class="card-meta"><span class="badge">1st Place Award</span> 2023 · Generation</p>
                     <h3><a href="projects/hairstyle-recommendation.html">Hairstyle Recommendation</a></h3>
@@ -196,9 +214,6 @@
                 </div>
             </article>
             <article class="project-card" data-category="detection">
-                <div class="card-thumb">
-                    <img src="images/Mask%20Detection%20%26%20People%20Flow%20Systems/mask_wearing_cls.webp" alt="" width="1400" height="419" loading="lazy" decoding="async">
-                </div>
                 <div class="card-body">
                     <p class="card-meta"><span class="badge">Creativity Award</span> 2022-2025 · Detection</p>
                     <h3><a href="projects/mask-detection.html">Mask Detection &amp; Crowd Counting</a></h3>
@@ -207,6 +222,33 @@
                 </div>
             </article>
                 </div>
+                <section id="software" class="project-resources" aria-labelledby="code-and-tools">
+                    <h3 id="code-and-tools">Code &amp; tools</h3>
+                    <div class="resource-columns">
+                        <div>
+                            <h4>Implementations &amp; deployment</h4>
+                            <ul class="resource-list">
+                                <li><h5>Lightweight image enhancement</h5>
+                                    <div class="resource-links">
+                                        <a class="text-link" href="https://github.com/Shyandram/CPGA-Net-Pytorch" target="_blank" rel="noopener">CPGA-Net</a>
+                                        <a class="text-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">CPGA-Net+</a>
+                                        <a class="text-link internal" href="projects/lightweight-enhancement.html#edge-ai">Edge deployment</a>
+                                    </div>
+                                </li>
+                                <li><h5>Dynamic exposure enhancement</h5>
+                                    <div class="resource-links">
+                                        <a class="text-link" href="https://github.com/Shyandram/CPGA-DIA" target="_blank" rel="noopener">CPGA-DIA</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Academic tools</h4>
+                            <ul class="resource-list"><li><h5>Conf DDL</h5><p>Live countdowns to computer vision, ML, AI and NLP conference deadlines. Each countdown follows a paper from submission through rebuttal to the decision, with search, filters, a planner and calendar feeds.</p><div class="resource-links"><a class="text-link" href="https://conf-ddl.shyandram.dev/" target="_blank" rel="noopener">Live site</a><a class="text-link" href="https://github.com/Shyandram/Conf-DDL" target="_blank" rel="noopener">GitHub</a></div></li>
+<li><h5>Academic Paper Reviewer</h5><p>A multi-perspective peer-review skill for Codex and Claude, tuned for computer vision and ML papers: five simulated reviewers, reproducible score aggregation and a prioritized revision roadmap.</p><div class="resource-links"><a class="text-link" href="https://github.com/Shyandram/academic-paper-reviewer.skill" target="_blank" rel="noopener">GitHub</a></div></li></ul>
+                        </div>
+                    </div>
+                </section>
             </div>
         </section>
 
@@ -351,24 +393,6 @@
                 </div>
             </div>
         </section>
-        <section id="software" class="section">
-            <div class="container">
-                <div class="section-head"><div><p class="eyebrow">Open source</p><h2 class="section-title">Software</h2></div></div>
-                <p class="software-intro">Public implementations for restoration research and tools for academic workflows.</p>
-                <h3 class="software-heading">Research models</h3>
-                <ul class="side-list software-list">
-                    <li class="side-item"><div class="side-main"><h4>CPGA-Net &amp; CPGA-Net+</h4><p>Research models for lightweight low-light image enhancement.</p></div><div class="side-links"><a class="text-link" href="https://github.com/Shyandram/CPGA-Net-Pytorch" target="_blank" rel="noopener">CPGA-Net</a><a class="text-link" href="https://github.com/Shyandram/CPGA-Net_Plus" target="_blank" rel="noopener">CPGA-Net+</a><a class="text-link internal" href="projects/lightweight-enhancement.html">Research</a></div></li>
-                    <li class="side-item"><div class="side-main"><h4>CPGA-DIA</h4><p>Research code for dynamic illuminance adjustment.</p></div><div class="side-links"><a class="text-link" href="https://github.com/Shyandram/CPGA-DIA" target="_blank" rel="noopener">GitHub</a><a class="text-link internal" href="projects/dynamic-illuminance.html">Research</a></div></li>
-                </ul>
-                <h3 class="software-heading">Tools</h3>
-                <ul class="side-list software-list"><li class="side-item"><div class="side-main"><h4>Conf DDL</h4><p>Live countdowns to computer vision, ML, AI and NLP conference deadlines. Each countdown follows a paper from submission through rebuttal to the decision, with search, filters, a planner and calendar feeds.</p></div><div class="side-links"><a class="text-link" href="https://conf-ddl.shyandram.dev/" target="_blank" rel="noopener">Live site</a><a class="text-link" href="https://github.com/Shyandram/Conf-DDL" target="_blank" rel="noopener">GitHub</a></div></li>
-<li class="side-item"><div class="side-main"><h4>Academic Paper Reviewer</h4><p>A multi-perspective peer-review skill for Codex and Claude, tuned for computer vision and ML papers: five simulated reviewers, reproducible score aggregation and a prioritized revision roadmap.</p></div><div class="side-links"><a class="text-link" href="https://github.com/Shyandram/academic-paper-reviewer.skill" target="_blank" rel="noopener">GitHub</a></div></li></ul>
-                <h3 class="software-heading">Deployment examples</h3>
-                <p class="software-intro">See the <a class="text-link internal" href="projects/lightweight-enhancement.html#edge-ai">lightweight enhancement project</a> for deployment implementations.</p>
-                <h3 class="software-heading">Learning resources</h3>
-                <p class="software-intro"><a class="text-link" href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Pixels → Perception</a> · Computer vision and machine learning notes.</p>
-            </div>
-        </section>
     </main>
     <footer class="site-footer">
         <div class="container">
@@ -390,7 +414,7 @@
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script src="script.js?v=72472c93"></script>
+    <script src="script.js?v=b93e1362"></script>
 </body>
 
 </html>

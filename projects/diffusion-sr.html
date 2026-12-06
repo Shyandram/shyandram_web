@@ -34,7 +34,7 @@
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
+    <link rel="stylesheet" href="../style.css?v=d4c57d99">
 </head>
 
 <body class="">
@@ -47,9 +47,8 @@
                 <ul class="nav-links" id="site-menu">
                 <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
-                <li><a href="../research.html#software">Software</a></li>
-                <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
-                <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
+                <li class="nav-utility"><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
+                <li class="nav-utility"><a href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV ↗</a></li>
                 </ul>
             </nav>
         </div>
@@ -62,8 +61,8 @@
                 <h1>Real-World Super-Resolution</h1>
                 <p class="subtitle" lang="zh-TW">真實世界影像超解析度</p>
                 <p class="page-lead">Recovering detail from images with unknown degradations, from controllable restoration to mobile super-resolution.</p>
-                <div class="chips"><span class="chip">Blind super-resolution</span><span class="chip">Degradation modeling</span><span class="chip">Diffusion</span></div>
-                <div class="btn-row"><a href="https://arxiv.org/abs/2512.10340" class="btn" target="_blank" rel="noopener">OD-CLIP preprint</a><a href="https://arxiv.org/abs/2604.24136" class="btn btn-outline" target="_blank" rel="noopener">IDaS-SR preprint</a><a href="https://arxiv.org/abs/2604.17306" class="btn btn-outline" target="_blank" rel="noopener">NTIRE 2026 report</a></div>
+                <ul class="project-tags" aria-label="Project topics"><li>Blind super-resolution</li><li>Degradation modeling</li><li>Diffusion</li></ul>
+                <nav class="section-actions page-links" aria-label="Project resources"><a href="https://arxiv.org/abs/2512.10340" class="text-link" target="_blank" rel="noopener">OD-CLIP preprint</a><a href="https://arxiv.org/abs/2604.24136" class="text-link" target="_blank" rel="noopener">IDaS-SR preprint</a><a href="https://arxiv.org/abs/2604.17306" class="text-link" target="_blank" rel="noopener">NTIRE 2026 report</a></nav>
             </div>
         </header>
 
@@ -75,13 +74,13 @@
                         <a href="#overview">Research focus</a>
                         <a href="#ordinal-degradation">OD-CLIP</a>
                         <a href="#one-step">One-step restoration</a>
-                        <a href="#mobile-sr-benchmark">IDaS-ESR at NTIRE 2026</a>
                         <a href="#publications">Related publications</a>
                     </nav>
                 </details>
                 <section id="overview">
                     <h2>Research focus</h2>
-<p>OD-CLIP represents unknown degradations, and IDaS-SR controls the balance between fidelity and generated detail. IDaS-ESR addresses mobile inference in the NTIRE 2026 challenge.</p>
+<p>OD-CLIP represents unknown degradations, and IDaS-SR controls the balance between fidelity and generated detail.</p>
+<p id="mobile-sr-benchmark">Our ACM_HCC team also evaluated 4× real-world super-resolution on mobile devices with IDaS-ESR. The <a href="https://arxiv.org/abs/2604.17306" target="_blank" rel="noopener">NTIRE 2026 report</a> compares perceptual quality and inference speed on the MediaTek Dimensity 8400.</p>
 
                 </section>
                 <section id="ordinal-degradation">
@@ -92,12 +91,28 @@
                 <section id="one-step">
                     <h2>One-step restoration</h2>
 <p>IDaS-SR uses one diffusion step and a steering parameter to balance input fidelity with generated detail. <a href="idas-sr.html">Method and evaluation</a>.</p>
-
-                </section>
-                <section id="mobile-sr-benchmark">
-                    <h2>IDaS-ESR at NTIRE 2026</h2>
-<p>IDaS-ESR was the ACM_HCC team’s entry for 4× real-world super-resolution on mobile devices. The <a href="https://arxiv.org/abs/2604.17306" target="_blank" rel="noopener">NTIRE 2026 report</a> compares perceptual quality and inference speed on the MediaTek Dimensity 8400.</p>
-
+<p><a href="https://arxiv.org/html/2604.24136v3/experiments1-Visualization2_compressed.png" target="_blank" rel="noopener">Open the paper’s real-world image comparison (Figure 3) ↗</a></p>
+<figure class="sr-comparison" data-sr-comparison>
+                <div class="sr-comparison-frame">
+                    <img src="../images/Diffusion%20SR/demo-lq.webp" alt="Low-resolution view of a bicycle against a brick wall" width="960" height="544" loading="lazy" decoding="async">
+                    <img class="sr-comparison-hq" src="../images/Diffusion%20SR/demo-hq.webp" alt="High-resolution view of the same scene with clearer wheel spokes and brick texture" width="960" height="544" loading="lazy" decoding="async">
+                    <span class="sr-comparison-divider" aria-hidden="true"></span>
+                </div>
+                <div class="sr-comparison-control">
+                    <span aria-hidden="true">LQ</span>
+                    <input type="range" min="0" max="100" value="50" aria-label="Reveal the high-resolution image" aria-valuetext="50% high-resolution image" disabled>
+                    <span aria-hidden="true">HQ</span>
+                </div>
+                <figcaption>Generated demo · LQ created by 8× downsampling.</figcaption>
+            </figure>
+<table class="evaluation-table">
+        <caption>DRealSR · IDaS-SR steering settings</caption>
+        <thead><tr><th scope="col">Steering</th><th scope="col">LPIPS ↓</th><th scope="col">CLIPIQA ↑</th></tr></thead>
+        <tbody><tr><th scope="row">s = 0</th><td>0.285</td><td>0.689</td></tr>
+<tr><th scope="row">s = 0.6</th><td>0.329</td><td>0.746</td></tr></tbody>
+    </table>
+    <p class="evidence-source">Table 2 reports that the default steering setting improves CLIPIQA on DRealSR while increasing LPIPS.
+        <a href="https://arxiv.org/html/2604.24136v3#S4" target="_blank" rel="noopener">See the evaluation and visual examples ↗</a></p>
                 </section>
                 <section id="publications">
                     <h2>Related publications</h2>
@@ -137,7 +152,6 @@
                         <a href="#overview">Research focus</a>
                         <a href="#ordinal-degradation">OD-CLIP</a>
                         <a href="#one-step">One-step restoration</a>
-                        <a href="#mobile-sr-benchmark">IDaS-ESR at NTIRE 2026</a>
                         <a href="#publications">Related publications</a>
                     </nav>
                 </div>
@@ -169,7 +183,7 @@
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script src="../script.js?v=72472c93"></script>
+    <script src="../script.js?v=b93e1362"></script>
 </body>
 
 </html>

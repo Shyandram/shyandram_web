@@ -29,12 +29,12 @@
     <meta property="og:title" content="Mask Detection &amp; Crowd Counting | Shyang-En Weng">
     <meta property="og:description" content="Mask Detection &amp; Crowd Counting — Classifying mask use and counting people in video using object detection and tracking.">
     <meta property="og:url" content="https://shyandram.dev/projects/mask-detection.html">
-    <meta property="og:image" content="https://shyandram.dev/images/Mask%20Detection%20%26%20People%20Flow%20Systems/mask_wearing_cls.webp">
+    <meta property="og:image" content="https://shyandram.dev/images/selfie.jpg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=1ab71ce1">
+    <link rel="stylesheet" href="../style.css?v=d4c57d99">
 </head>
 
 <body class="">
@@ -47,9 +47,8 @@
                 <ul class="nav-links" id="site-menu">
                 <li><a href="../about.html">About</a></li>
                 <li><a href="../research.html" aria-current="page">Research</a></li>
-                <li><a href="../research.html#software">Software</a></li>
-                <li><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
-                <li><a class="btn btn-outline" href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV</a></li>
+                <li class="nav-utility"><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
+                <li class="nav-utility"><a href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV ↗</a></li>
                 </ul>
             </nav>
         </div>
@@ -62,8 +61,8 @@
                 <h1>Mask Detection &amp; Crowd Counting</h1>
                 <p class="subtitle" lang="zh-TW">口罩配戴辨識與人流計數</p>
                 <p class="page-lead">Classifying mask use and counting people in video using object detection and tracking.</p>
-                <div class="chips"><span class="chip">Object detection</span><span class="chip">Multi-object tracking</span></div>
-                <div class="btn-row"><a href="https://drive.google.com/file/d/1aH6K4oJzWHm3O7tRLdsa136o_wgOWKWs/view?usp=sharing" class="btn" target="_blank" rel="noopener">Journal paper (PDF)</a></div>
+                <ul class="project-tags" aria-label="Project topics"><li>Object detection</li><li>Multi-object tracking</li></ul>
+                <nav class="section-actions page-links" aria-label="Project resources"><a href="https://drive.google.com/file/d/1aH6K4oJzWHm3O7tRLdsa136o_wgOWKWs/view?usp=sharing" class="text-link" target="_blank" rel="noopener">Journal paper (PDF)</a></nav>
             </div>
         </header>
 
@@ -80,17 +79,17 @@
                 <section id="overview">
                     <h2>Counting under occlusion</h2>
 <p>People can be partially obscured in crowded scenes. This project combines mask classification with tracking to estimate people flow from video.</p>
+
+                </section>
+                <section id="techniques">
+                    <h2>Detection and tracking</h2>
+<p>YOLOv5s classifies mask use as correct, incorrect, or absent. Deep SORT tracks detections across frames for counting.</p>
                 <figure class="figure">
                     <a href="../images/Mask%20Detection%20%26%20People%20Flow%20Systems/mask_wearing_cls.webp" class="figure-frame" data-zoom aria-label="Open figure: Mask classification and counting pipeline">
                         <img src="../images/Mask%20Detection%20%26%20People%20Flow%20Systems/mask_wearing_cls.webp" alt="Mask classification and counting pipeline" width="1400" height="419" loading="lazy" decoding="async">
                     </a>
                     <figcaption>Mask classification and counting pipeline</figcaption>
                 </figure>
-
-                </section>
-                <section id="techniques">
-                    <h2>Detection and tracking</h2>
-<p>YOLOv5s classifies mask use as correct, incorrect, or absent. Deep SORT tracks detections across frames for counting.</p>
 
                 </section>
                 <section id="publications">
@@ -147,7 +146,7 @@
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script src="../script.js?v=72472c93"></script>
+    <script src="../script.js?v=b93e1362"></script>
 </body>
 
 </html>
