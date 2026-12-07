@@ -135,6 +135,7 @@ def nav(p, active):
     items = [
         ("about", "About", f"{p}about.html"),
         ("research", "Research & publications", f"{p}research.html"),
+        ("contact", "Contact", "#contact" if active == "home" else f"{p}index.html#contact"),
     ]
     links = []
     for key, label, href in items:
