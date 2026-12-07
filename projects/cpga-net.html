@@ -34,7 +34,7 @@
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=4af95857">
+    <link rel="stylesheet" href="../style.css?v=c13dd968">
 </head>
 
 <body class="">
@@ -85,7 +85,8 @@
                 </section>
                 <section id="approach">
                     <h2>Method</h2>
-<p>The network combines bright and dark channel priors with learned gamma correction. The follow-up <a href="cpga-net-plus.html">CPGA-Net+</a> uses these priors in attention for local and global processing.</p>
+<p>Bright and dark channel priors provide cues about illumination. A small network combines those cues with learned gamma correction to adjust brightness. The study also distills interpretable factors into a smaller model to test how much computation it can save.</p>
+<p>The follow-up <a href="cpga-net-plus.html">Scalable Low-Light Enhancement</a> uses these priors in attention for local and global processing.</p>
                 <figure class="figure">
                     <a href="../images/Lightweight%20Image%20Enhancement/CPGAnet.webp" class="figure-frame" data-zoom aria-label="Open figure: CPGA-Net architecture">
                         <img src="../images/Lightweight%20Image%20Enhancement/CPGAnet.webp" alt="CPGA-Net architecture" width="544" height="278" loading="lazy" decoding="async">
@@ -96,7 +97,7 @@
                 </section>
                 <section id="evidence">
                     <h2>Evaluation</h2>
-<p>The <a href="https://arxiv.org/html/2402.18147" target="_blank" rel="noopener">preprint</a> evaluates LOLv1 and LOLv2 and lists an NVIDIA GeForce RTX 3090. Its abstract and efficiency table report different inference times.</p>
+<p>On LOLv1, the distilled variant uses fewer parameters and operations, with lower PSNR than the full model. The <a href="https://arxiv.org/html/2402.18147v2#S4" target="_blank" rel="noopener">preprint ↗</a> also evaluates LOLv2 and lists an NVIDIA GeForce RTX 3090. Its abstract and efficiency table report different inference times.</p>
 <table class="evaluation-table">
         <caption>CPGA-Net variants on LOLv1. Image quality from Table 1 and complexity from Table 2.</caption>
         <thead><tr><th scope="col">Model</th><th scope="col">PSNR (dB) ↑</th><th scope="col">Parameters</th><th scope="col">FLOPs ↓</th></tr></thead>

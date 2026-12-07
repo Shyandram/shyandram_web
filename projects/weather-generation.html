@@ -34,7 +34,7 @@
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=4af95857">
+    <link rel="stylesheet" href="../style.css?v=c13dd968">
 </head>
 
 <body class="">
@@ -78,7 +78,7 @@
                 </details>
                 <section id="overview">
                     <h2>Weather synthesis</h2>
-<p>DGNDW creates adverse-weather variants of clear images to supplement scarce training data for driving scenes.</p>
+<p>Collecting driving images across fog, rain and snow can leave gaps in object detection training data. DGNDW generates variants of a clear driving scene so the same scene can appear under several weather conditions.</p>
                 <figure class="figure">
                     <a href="../images/Weather%20Image%20Generation/master_thiesis_illust.webp" class="figure-frame" data-zoom aria-label="Open figure: Weather transfer example">
                         <img src="../images/Weather%20Image%20Generation/master_thiesis_illust.webp" alt="Weather transfer example" width="339" height="127" loading="lazy" decoding="async">
@@ -89,7 +89,8 @@
                 </section>
                 <section id="techniques">
                     <h2>Learning to preserve scene content</h2>
-<p>The weakly supervised network uses triplet content loss to preserve scene structure while changing the weather. The study evaluates the generated images as augmentation for downstream object detection.</p>
+<p>The weakly supervised method uses a triplet content loss to retain scene structure while changing the weather. Keeping the layout matters because the generated images are intended for object detection training.</p>
+<p>The thesis evaluates the generated images as training augmentation for a downstream object detector.</p>
                 <figure class="figure">
                     <a href="../images/Weather%20Image%20Generation/master_thiesis.webp" class="figure-frame" data-zoom aria-label="Open figure: DGNDW architecture">
                         <img src="../images/Weather%20Image%20Generation/master_thiesis.webp" alt="DGNDW architecture" width="446" height="188" loading="lazy" decoding="async">

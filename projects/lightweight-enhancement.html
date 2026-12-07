@@ -34,7 +34,7 @@
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=4af95857">
+    <link rel="stylesheet" href="../style.css?v=c13dd968">
 </head>
 
 <body class="">
@@ -81,7 +81,7 @@
                 </details>
                 <section id="overview">
                     <h2>Research focus</h2>
-<p>Channel priors and adaptive gamma correction let compact models account for illumination structure. This project studies how to use those priors at different compute budgets.</p>
+<p>Low-light images need brightness correction without losing detail. This project tests how much computation can be saved by building image priors into the model, then studies when additional local and global processing is worth the cost.</p>
                 <figure class="figure">
                     <a href="../images/Lightweight%20Image%20Enhancement/exposure.webp" class="figure-frame" data-zoom aria-label="Open figure: Examples of different image exposures">
                         <img src="../images/Lightweight%20Image%20Enhancement/exposure.webp" alt="Examples of different image exposures" width="1400" height="768" loading="lazy" decoding="async">
@@ -92,21 +92,22 @@
                 </section>
                 <section id="cpga-net">
                     <h2>Compact enhancement</h2>
-<p>CPGA-Net combines bright and dark channel priors with learned gamma correction in a compact network. <a href="cpga-net.html">Method and evaluation</a>.</p>
+<p>CPGA-Net combines bright and dark channel priors with learned gamma correction. The paper compares its 25,000-parameter model with an 18,000-parameter distilled version. The <a href="cpga-net.html#evidence">evaluation</a> shows how the smaller variant reduces cost and how that affects image quality on LOLv1.</p>
 
                 </section>
                 <section id="cpga-net-plus">
                     <h2>Scalable enhancement</h2>
-<p>CPGA-Net+ adds attention for local and global illumination and evaluates a simplified inference variant. <a href="cpga-net-plus.html">Method and evaluation</a>.</p>
+<p>CPGA-Net+ extends the same priors with attention for local detail and global illumination. Its simplified inference variant removes local blocks. In the <a href="cpga-net-plus.html#evidence">reported LOLv1 comparison</a>, that version used fewer operations and achieved the same PSNR as the full CPGA-Net+ model.</p>
 
                 </section>
                 <section id="driving">
                     <h2>Exposure correction for driving</h2>
-<p>This study applies an atmospheric scattering model to exposure correction in driving scenes and evaluates the effect on object detection under difficult lighting.</p>
+<p>This study uses an atmospheric scattering model to correct exposure in driving scenes. The downstream test is object detection under difficult lighting, where brightening the image is useful only if the detector can make use of the recovered cues.</p>
 
                 </section>
                 <section id="edge-ai">
                     <h2>Edge deployment</h2>
+<p>The public implementations cover mobile and embedded inference on three platforms.</p>
 <ul>
 <li><a href="https://github.com/Shyandram/CPGA-Net-IOS" target="_blank" rel="noopener">iOS implementation</a> (Core ML)</li>
 <li><a href="https://github.com/Shyandram/EdgeAI_LLIE-Jetson-Nano.git" target="_blank" rel="noopener">Jetson Nano</a> (TensorRT)</li>

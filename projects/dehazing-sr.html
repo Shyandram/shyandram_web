@@ -34,7 +34,7 @@
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=4af95857">
+    <link rel="stylesheet" href="../style.css?v=c13dd968">
 </head>
 
 <body class="">
@@ -79,12 +79,12 @@
                 </details>
                 <section id="overview">
                     <h2>Research focus</h2>
-<p>The project studies two questions in dehazing: how to reduce restoration compute, and how depth can help estimate haze transmission.</p>
+<p>The two studies tackle different parts of dehazing. One uses joint training with super-resolution to reduce restoration cost. The other estimates how much haze attenuates the scene using depth and LiDAR cues.</p>
 
                 </section>
                 <section id="efficient">
                     <h2>Joint dehazing and super-resolution</h2>
-<p>The first study trains the two tasks jointly to reduce the computation needed for restoration.</p>
+<p>The joint-training study pairs dehazing with super-resolution to reduce the computational requirements of restoration. The <a href="https://ieeexplore.ieee.org/document/10219494" target="_blank" rel="noopener">IS3C paper ↗</a> describes the pipeline and its evaluation.</p>
                 <figure class="figure">
                     <a href="../images/DHSR/DHSR.webp" class="figure-frame" data-zoom aria-label="Open figure: Joint dehazing and super-resolution pipeline">
                         <img src="../images/DHSR/DHSR.webp" alt="Joint dehazing and super-resolution pipeline" width="438" height="202" loading="lazy" decoding="async">
@@ -95,7 +95,8 @@
                 </section>
                 <section id="depth">
                     <h2>Depth-assisted dehazing</h2>
-<p>The second study combines stereo depth estimation with LiDAR-assisted images to estimate transmission through haze.</p>
+<p>The second study estimates scene depth with a stereo network and uses the LiDAR point cloud to estimate the scattering coefficient. These estimates feed an atmospheric scattering model to recover the dehazed image.</p>
+<p>The <a href="https://ieeexplore.ieee.org/document/10179550" target="_blank" rel="noopener">ICASI paper ↗</a> reports improved object detection relative to the dehazing methods it tested.</p>
 
                 </section>
                 <section id="publications">

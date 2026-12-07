@@ -34,7 +34,7 @@
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=4af95857">
+    <link rel="stylesheet" href="../style.css?v=c13dd968">
 </head>
 
 <body class="">
@@ -79,7 +79,7 @@
                 </details>
                 <section id="overview">
                     <h2>Exposure range</h2>
-<p>Night scenes and bright daylight can both obscure image detail. This work studies one model for both exposure extremes and a scene-guided approach for adapting to different conditions.</p>
+<p>A road scene can lose detail in deep shadows at night or bright highlights in daylight. This project studies two ways to handle those conditions: a shared model for both exposure extremes and a scene-guided method that adapts to different lighting.</p>
                 <figure class="figure">
                     <a href="../images/Dynamic%20Illuminance%20Enhancement/Illumination_Spectrum.webp" class="figure-frame" data-zoom aria-label="Open figure: Illumination spectrum from dark to bright scenes">
                         <img src="../images/Dynamic%20Illuminance%20Enhancement/Illumination_Spectrum.webp" alt="Illumination spectrum from dark to bright scenes" width="731" height="512" loading="lazy" decoding="async">
@@ -90,7 +90,8 @@
                 </section>
                 <section id="cpga-dia">
                     <h2>CPGA-DIA</h2>
-<p>CPGA-DIA uses channel priors and explicit gamma correction in a shared model for low-light enhancement and overexposure correction.</p>
+<p>CPGA-DIA uses feature selection and gamma correction to handle underexposure and overexposure in one end-to-end model. Gamma controls the brightness response, and the method estimates lighting-related factors that can be adjusted explicitly.</p>
+<p>The <a href="https://doi.org/10.1007/s11760-024-03519-0" target="_blank" rel="noopener">journal study ↗</a> evaluates the shared model across varied lighting conditions in driving scenes.</p>
                 <figure class="figure">
                     <a href="../images/Dynamic%20Illuminance%20Enhancement/CPGADIA.webp" class="figure-frame" data-zoom aria-label="Open figure: CPGA-DIA architecture diagram">
                         <img src="../images/Dynamic%20Illuminance%20Enhancement/CPGADIA.webp" alt="CPGA-DIA architecture diagram" width="1400" height="1060" loading="lazy" decoding="async">
@@ -101,7 +102,7 @@
                 </section>
                 <section id="sgie">
                     <h2>Scene-guided enhancement</h2>
-<p>SGIE uses scene cues and transfer learning to adapt a gamma-based enhancement model to different lighting conditions.</p>
+<p>SGIE studies how to reuse a gamma-based enhancement model across different illumination environments. It uses scene cues and transfer learning to make the adjustment depend on the scene. The study focuses on adaptation across lighting environments, while CPGA-DIA focuses on handling both exposure extremes in one model.</p>
                 <figure class="figure">
                     <a href="../images/Dynamic%20Illuminance%20Enhancement/SGIE-CPGA.webp" class="figure-frame" data-zoom aria-label="Open figure: Scene-guided image enhancement architecture">
                         <img src="../images/Dynamic%20Illuminance%20Enhancement/SGIE-CPGA.webp" alt="Scene-guided image enhancement architecture" width="1155" height="538" loading="lazy" decoding="async">

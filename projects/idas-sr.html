@@ -34,7 +34,7 @@
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=4af95857">
+    <link rel="stylesheet" href="../style.css?v=c13dd968">
 </head>
 
 <body class="">
@@ -80,17 +80,19 @@
                 </details>
                 <section id="question">
                     <h2>Research question</h2>
-<p>Can a single diffusion step preserve control over fidelity and perceptual realism?</p>
+<p>Multi-step diffusion can generate convincing details, but repeated sampling is costly. This study asks whether a single diffusion step can keep enough control to adjust the balance between preserving the input and generating plausible detail.</p>
 
                 </section>
                 <section id="approach">
                     <h2>Method</h2>
-<p>Manifold inversion aligns the low-quality latent with the pretrained diffusion trajectory. A steering parameter adjusts the amount of stochasticity during sampling.</p>
+<p><strong>Manifold anchoring.</strong> The method estimates where the low-quality latent belongs on the pretrained diffusion trajectory and uses inversion to align it to that point.</p>
+<p><strong>Degradation-aware sampling.</strong> From that anchor, a single steering parameter adjusts the sampling position and interpolates the noise together. This controls how much stochastic detail the model generates in one step.</p>
 
                 </section>
                 <section id="evidence">
                     <h2>Evaluation and limitations</h2>
-<p>Evaluation uses paired RealSR and DRealSR and unpaired RealPhoto60. The main comparison sets steering to 0.6. Auxiliary modules add inference cost relative to simpler one-step models.</p>
+<p>The paper evaluates paired images from RealSR and DRealSR and unpaired images from RealPhoto60. In the <a href="diffusion-sr.html#one-step">DRealSR steering comparison</a>, the default setting of 0.6 raises the no-reference quality score CLIPIQA but also increases LPIPS, indicating a larger perceptual distance from the reference.</p>
+<p>The method still has an efficiency cost: auxiliary modules add inference overhead relative to simpler one-step models.</p>
 <p><a href="https://arxiv.org/html/2604.24136v3#S4" target="_blank" rel="noopener">Evaluation settings and examples ↗</a> · <a href="https://arxiv.org/html/2604.24136v3#S1" target="_blank" rel="noopener">Steering comparison in Figure 1 ↗</a></p>
 
                 </section>

@@ -294,6 +294,7 @@ main { display: block; }
 .project-layout { align-items: start; display: grid; gap: 4rem; grid-template-columns: minmax(0, 1fr) 280px; padding-top: 3.5rem; }
 .prose > section { margin-bottom: 3rem; }
 .prose h2 { font-size: 1.7rem; line-height: 1.15; margin-bottom: 1rem; }
+.prose > section > h3 { font-size: 1.08rem; margin: 1.2rem 0 .45rem; }
 .prose p, .prose li { color: var(--muted); }
 .prose p + p { margin-top: .9rem; }
 .prose ul { list-style: disc; margin: 1rem 0 0 1.3rem; }

@@ -34,7 +34,7 @@
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=4af95857">
+    <link rel="stylesheet" href="../style.css?v=c13dd968">
 </head>
 
 <body class="">
@@ -78,12 +78,12 @@
                 </details>
                 <section id="overview">
                     <h2>Counting under occlusion</h2>
-<p>People can be partially obscured in crowded scenes. This project combines mask classification with tracking to estimate people flow from video.</p>
+<p>The system answers two questions from the same video: how people are wearing masks and how many people are moving through the scene. Crowds make the second task harder when people partially obscure one another.</p>
 
                 </section>
                 <section id="techniques">
                     <h2>Detection and tracking</h2>
-<p>YOLOv5s classifies mask use as correct, incorrect, or absent. Deep SORT tracks detections across frames for counting.</p>
+<p>YOLOv5s classifies mask use as correct, incorrect, or absent. Deep SORT links detections across adjacent frames so repeated sightings can be associated with the same person for counting. The <a href="https://jit.ndhu.edu.tw/article/view/3181" target="_blank" rel="noopener">journal article ↗</a> describes the combined system.</p>
                 <figure class="figure">
                     <a href="../images/Mask%20Detection%20%26%20People%20Flow%20Systems/mask_wearing_cls.webp" class="figure-frame" data-zoom aria-label="Open figure: Mask classification and counting pipeline">
                         <img src="../images/Mask%20Detection%20%26%20People%20Flow%20Systems/mask_wearing_cls.webp" alt="Mask classification and counting pipeline" width="1400" height="419" loading="lazy" decoding="async">

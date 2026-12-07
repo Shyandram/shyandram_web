@@ -87,7 +87,7 @@ FEATURED_RESEARCH = (
     ("lightweight-enhancement", "Using image priors to brighten low-light images with less computation.",
      (("Compact model", "cpga-net"), ("Scalable model", "cpga-net-plus"))),
     ("diffusion-sr", "Recovering fine detail from images with unknown degradations.",
-     (("Degradation modeling", "ordinal-degradation"), ("One-step method", "one-step"))),
+     (("OD-CLIP", "ordinal-degradation"), ("One-step method", "one-step"))),
     ("dynamic-illuminance", "Correcting underexposure and overexposure across changing lighting conditions.",
      (("Exposure correction", "cpga-dia"), ("Scene guidance", "sgie"))),
 )
@@ -132,6 +132,8 @@ IDAS_STEERING_EVALUATION = {
     "note": "Table 2 reports that the default steering setting improves CLIPIQA on DRealSR while increasing LPIPS.",
 }
 IDAS_COMPARISON_FIGURE_URL = "https://arxiv.org/html/2604.24136v3/experiments1-Visualization2_compressed.png"
+OD_CLIP_PREPRINT_URL = "https://arxiv.org/abs/2512.10340v2"
+NTIRE_MOBILE_SR_REPORT_URL = "https://arxiv.org/abs/2604.17306v1"
 SR_DEMO_IMAGES = ("images/Diffusion SR/demo-lq.webp", "images/Diffusion SR/demo-hq.webp")
 
 EDUCATION = [
@@ -303,7 +305,7 @@ PUBLICATIONS = [
                  "Benchmark Results and Method Overview",
         "authors": "Jiatong Li and 93 other authors, including Shyang-En Weng",
         "venue": "arXiv preprint", "date": "19 Apr 2026",
-        "links": [("arXiv:2604.17306v1", "https://arxiv.org/abs/2604.17306v1")],
+        "links": [("arXiv:2604.17306v1", NTIRE_MOBILE_SR_REPORT_URL)],
     },
     {
         "project": "diffusion-sr", "project_section": "ordinal-degradation",
@@ -312,7 +314,7 @@ PUBLICATIONS = [
                  "Blind Image Super-Resolution",
         "authors": "Yi-Cheng Liao, Shyang-En Weng, Yu-Syuan Xu, Chia-Hung Yuan, Wei-Chen Chiu, Ching-Chun Huang",
         "venue": "arXiv preprint", "date": "11 Dec 2025", "arxiv_revised": "2026-08-06",
-        "links": [("arXiv:2512.10340v2", "https://arxiv.org/abs/2512.10340v2")],
+        "links": [("arXiv:2512.10340v2", OD_CLIP_PREPRINT_URL)],
     },
     {
         "project": "lightweight-enhancement", "project_section": "cpga-net",
@@ -468,20 +470,26 @@ OVERVIEW_PAGES = [
             ("HQ", SR_DEMO_IMAGES[1], "High-resolution view of the same bicycle and brick wall"),
         ),
         "thumb_note": "Generated demo",
-        "links": [("OD-CLIP preprint", "https://arxiv.org/abs/2512.10340"),
+        "links": [("OD-CLIP preprint", OD_CLIP_PREPRINT_URL),
                   ("IDaS-SR preprint", "https://arxiv.org/abs/2604.24136"),
-                  ("NTIRE 2026 report", "https://arxiv.org/abs/2604.17306")],
+                  ("NTIRE 2026 report", NTIRE_MOBILE_SR_REPORT_URL)],
         "facts": [("Setting", "ACM Lab, NYCU, with MediaTek collaborators")],
         "sections": [
-            {"id": "overview", "title": "Research focus", "html": """
-<p>OD-CLIP represents unknown degradations, and IDaS-SR controls the balance between fidelity and generated detail.</p>
-<p id="mobile-sr-benchmark">Our ACM_HCC team also evaluated 4× real-world super-resolution on mobile devices with IDaS-ESR. The <a href="https://arxiv.org/abs/2604.17306" target="_blank" rel="noopener">NTIRE 2026 report</a> compares perceptual quality and inference speed on the MediaTek Dimensity 8400.</p>"""},
-            {"id": "ordinal-degradation", "title": "OD-CLIP", "html": """
-<p>Textual priors help OD-CLIP learn a continuous representation of degradation severity. The <a href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">preprint</a> evaluates this representation in blind super-resolution.</p>"""},
-            {"id": "one-step", "title": "One-step restoration", "sr_comparison": True,
+            {"id": "overview", "title": "Research focus", "html": f"""
+<p>Low-resolution images can lose detail through multiple unknown degradations. This project studies two parts of the problem: how to represent what happened to the input and how to control the detail generated during restoration.</p>
+<h3 id="mobile-sr-benchmark">Mobile super-resolution at NTIRE 2026</h3>
+<p>The challenge asked teams to upscale real-world images by a factor of four while keeping inference practical on a mobile device. Our ACM_HCC team participated in the benchmark on the MediaTek Dimensity 8400. The <a href="{NTIRE_MOBILE_SR_REPORT_URL}" target="_blank" rel="noopener">challenge report ↗</a> explains how the track weighed image quality and speed.</p>"""},
+            {"id": "ordinal-degradation", "title": "OD-CLIP", "html": f"""
+<p>Blind super-resolution starts with a low-resolution image whose degradation is unknown. Mild and heavy blur remove different amounts of detail, so estimating severity can help guide restoration. Real inputs can also combine several degradations.</p>
+<h3>Modeling degradation type and severity</h3>
+<p>Ordinal Degradation CLIP (OD-CLIP) uses textual priors to learn a continuous representation from low-quality images. It captures the degradation type and its relative severity. The continuous scale lets it interpolate between severity levels seen during training. A diffusion model uses this information to guide restoration.</p>
+<h3>What the evaluation found</h3>
+<p>The authors report that OD-CLIP ranked degradation levels and modeled perceptual distances more accurately than the tested baselines. On real-world super-resolution benchmarks, conditioning on OD-CLIP helped preserve scene structure and fidelity for inputs with unknown or mixed degradations.</p>
+<p><a href="{OD_CLIP_PREPRINT_URL}" target="_blank" rel="noopener">Read the OD-CLIP preprint ↗</a></p>"""},
+            {"id": "one-step", "title": "IDaS-SR · One-step restoration", "sr_comparison": True,
              "evaluation": IDAS_STEERING_EVALUATION, "html": f"""
-<p>IDaS-SR uses one diffusion step and a steering parameter to balance input fidelity with generated detail. <a href="idas-sr.html">Method and evaluation</a>.</p>
-<p><a href="{IDAS_COMPARISON_FIGURE_URL}" target="_blank" rel="noopener">Open the paper’s real-world image comparison (Figure 3) ↗</a></p>"""},
+<p>One-step diffusion speeds up super-resolution, but a fixed restoration mapping limits how much new detail the model can generate. IDaS-SR anchors the degraded input to the pretrained diffusion trajectory and uses a single steering parameter to control generation in one inference step.</p>
+<p>The DRealSR comparison below shows the trade-off between no steering and the default setting. See the <a href="idas-sr.html">method and evaluation</a> for how the control works, or open the <a href="{IDAS_COMPARISON_FIGURE_URL}" target="_blank" rel="noopener">paper’s real-world image comparison (Figure 3) ↗</a>.</p>"""},
         ],
     },
     {
@@ -498,14 +506,15 @@ OVERVIEW_PAGES = [
             {"id": "overview", "title": "Exposure range", "figures": [
                 ("images/Dynamic Illuminance Enhancement/Illumination_Spectrum.webp",
                  "Illumination spectrum from dark to bright scenes")], "html": """
-<p>Night scenes and bright daylight can both obscure image detail. This work studies one model for both exposure extremes and a scene-guided approach for adapting to different conditions.</p>"""},
+<p>A road scene can lose detail in deep shadows at night or bright highlights in daylight. This project studies two ways to handle those conditions: a shared model for both exposure extremes and a scene-guided method that adapts to different lighting.</p>"""},
             {"id": "cpga-dia", "title": "CPGA-DIA", "figures": [
                 ("images/Dynamic Illuminance Enhancement/CPGADIA.webp", "CPGA-DIA architecture diagram")], "html": """
-<p>CPGA-DIA uses channel priors and explicit gamma correction in a shared model for low-light enhancement and overexposure correction.</p>"""},
+<p>CPGA-DIA uses feature selection and gamma correction to handle underexposure and overexposure in one end-to-end model. Gamma controls the brightness response, and the method estimates lighting-related factors that can be adjusted explicitly.</p>
+<p>The <a href="https://doi.org/10.1007/s11760-024-03519-0" target="_blank" rel="noopener">journal study ↗</a> evaluates the shared model across varied lighting conditions in driving scenes.</p>"""},
             {"id": "sgie", "title": "Scene-guided enhancement", "figures": [
                 ("images/Dynamic Illuminance Enhancement/SGIE-CPGA.webp",
                  "Scene-guided image enhancement architecture")], "html": """
-<p>SGIE uses scene cues and transfer learning to adapt a gamma-based enhancement model to different lighting conditions.</p>"""},
+<p>SGIE studies how to reuse a gamma-based enhancement model across different illumination environments. It uses scene cues and transfer learning to make the adjustment depend on the scene. The study focuses on adaptation across lighting environments, while CPGA-DIA focuses on handling both exposure extremes in one model.</p>"""},
         ],
     },
     {
@@ -522,14 +531,15 @@ OVERVIEW_PAGES = [
         "sections": [
             {"id": "overview", "title": "Research focus", "figures": [
                 ("images/Lightweight Image Enhancement/exposure.webp", "Examples of different image exposures")], "html": """
-<p>Channel priors and adaptive gamma correction let compact models account for illumination structure. This project studies how to use those priors at different compute budgets.</p>"""},
+<p>Low-light images need brightness correction without losing detail. This project tests how much computation can be saved by building image priors into the model, then studies when additional local and global processing is worth the cost.</p>"""},
             {"id": "cpga-net", "title": "Compact enhancement", "html": """
-<p>CPGA-Net combines bright and dark channel priors with learned gamma correction in a compact network. <a href="cpga-net.html">Method and evaluation</a>.</p>"""},
+<p>CPGA-Net combines bright and dark channel priors with learned gamma correction. The paper compares its 25,000-parameter model with an 18,000-parameter distilled version. The <a href="cpga-net.html#evidence">evaluation</a> shows how the smaller variant reduces cost and how that affects image quality on LOLv1.</p>"""},
             {"id": "cpga-net-plus", "title": "Scalable enhancement", "html": """
-<p>CPGA-Net+ adds attention for local and global illumination and evaluates a simplified inference variant. <a href="cpga-net-plus.html">Method and evaluation</a>.</p>"""},
+<p>CPGA-Net+ extends the same priors with attention for local detail and global illumination. Its simplified inference variant removes local blocks. In the <a href="cpga-net-plus.html#evidence">reported LOLv1 comparison</a>, that version used fewer operations and achieved the same PSNR as the full CPGA-Net+ model.</p>"""},
             {"id": "driving", "title": "Exposure correction for driving", "html": """
-<p>This study applies an atmospheric scattering model to exposure correction in driving scenes and evaluates the effect on object detection under difficult lighting.</p>"""},
+<p>This study uses an atmospheric scattering model to correct exposure in driving scenes. The downstream test is object detection under difficult lighting, where brightening the image is useful only if the detector can make use of the recovered cues.</p>"""},
             {"id": "edge-ai", "title": "Edge deployment", "html": """
+<p>The public implementations cover mobile and embedded inference on three platforms.</p>
 <ul>
 <li><a href="https://github.com/Shyandram/CPGA-Net-IOS" target="_blank" rel="noopener">iOS implementation</a> (Core ML)</li>
 <li><a href="https://github.com/Shyandram/EdgeAI_LLIE-Jetson-Nano.git" target="_blank" rel="noopener">Jetson Nano</a> (TensorRT)</li>
@@ -552,10 +562,11 @@ OVERVIEW_PAGES = [
         "sections": [
             {"id": "overview", "title": "Weather synthesis", "figures": [
                 ("images/Weather Image Generation/master_thiesis_illust.webp", "Weather transfer example")], "html": """
-<p>DGNDW creates adverse-weather variants of clear images to supplement scarce training data for driving scenes.</p>"""},
+<p>Collecting driving images across fog, rain and snow can leave gaps in object detection training data. DGNDW generates variants of a clear driving scene so the same scene can appear under several weather conditions.</p>"""},
             {"id": "techniques", "title": "Learning to preserve scene content", "figures": [
                 ("images/Weather Image Generation/master_thiesis.webp", "DGNDW architecture")], "html": """
-<p>The weakly supervised network uses triplet content loss to preserve scene structure while changing the weather. The study evaluates the generated images as augmentation for downstream object detection.</p>"""},
+<p>The weakly supervised method uses a triplet content loss to retain scene structure while changing the weather. Keeping the layout matters because the generated images are intended for object detection training.</p>
+<p>The thesis evaluates the generated images as training augmentation for a downstream object detector.</p>"""},
         ],
     },
     {
@@ -572,12 +583,13 @@ OVERVIEW_PAGES = [
         "facts": [("Context", "Undergraduate Research Excellence")],
         "sections": [
             {"id": "overview", "title": "Research focus", "html": """
-<p>The project studies two questions in dehazing: how to reduce restoration compute, and how depth can help estimate haze transmission.</p>"""},
+<p>The two studies tackle different parts of dehazing. One uses joint training with super-resolution to reduce restoration cost. The other estimates how much haze attenuates the scene using depth and LiDAR cues.</p>"""},
             {"id": "efficient", "title": "Joint dehazing and super-resolution", "figures": [
                 ("images/DHSR/DHSR.webp", "Joint dehazing and super-resolution pipeline")], "html": """
-<p>The first study trains the two tasks jointly to reduce the computation needed for restoration.</p>"""},
+<p>The joint-training study pairs dehazing with super-resolution to reduce the computational requirements of restoration. The <a href="https://ieeexplore.ieee.org/document/10219494" target="_blank" rel="noopener">IS3C paper ↗</a> describes the pipeline and its evaluation.</p>"""},
             {"id": "depth", "title": "Depth-assisted dehazing", "html": """
-<p>The second study combines stereo depth estimation with LiDAR-assisted images to estimate transmission through haze.</p>"""},
+<p>The second study estimates scene depth with a stereo network and uses the LiDAR point cloud to estimate the scattering coefficient. These estimates feed an atmospheric scattering model to recover the dehazed image.</p>
+<p>The <a href="https://ieeexplore.ieee.org/document/10179550" target="_blank" rel="noopener">ICASI paper ↗</a> reports improved object detection relative to the dehazing methods it tested.</p>"""},
         ],
     },
     {
@@ -592,10 +604,10 @@ OVERVIEW_PAGES = [
         "facts": [("Recognition", "CYCU EL Undergraduate Project Competition, 1st place")],
         "sections": [
             {"id": "overview", "title": "Virtual try-on", "html": """
-<p>The interface brings hairstyle suggestions and visual previews into one workflow.</p>"""},
+<p>The system helps a user choose a candidate hairstyle and see how the cut and color might look on their own portrait.</p>"""},
             {"id": "techniques", "title": "Recommendation and preview", "figures": [
                 ("images/Hairstyle Recommendation System/hair_recommendation.webp", "Hairstyle recommendation and color preview pipeline")], "html": """
-<p>Face-shape classification matches the portrait to candidate styles. Face swapping previews the chosen hairstyle, and color transfer simulates hair dye.</p>"""},
+<p>Face-shape classification narrows the list of styles. After the user picks a candidate, face swapping previews the cut on the portrait and color transfer previews the effect of dye.</p>"""},
         ],
     },
     {
@@ -611,9 +623,9 @@ OVERVIEW_PAGES = [
         "facts": [("Role", "Undergraduate project lead")],
         "sections": [
             {"id": "overview", "title": "Survey scope", "html": """
-<p>The survey asks whether increasing image resolution can make small objects easier to detect in aerial views.</p>"""},
+<p>Small objects can occupy only a few pixels in a drone image. This survey examines whether super-resolution can make those objects easier to detect.</p>"""},
             {"id": "focus", "title": "Deployment constraints", "html": """
-<p>The survey considers onboard compute, transmission bandwidth, and the feasibility of processing images in real time on edge hardware.</p>"""},
+<p>The survey considers where super-resolution could run. Onboard processing is constrained by compute and real-time latency, while sending imagery elsewhere is constrained by bandwidth.</p>"""},
             {"id": "context", "title": "Research context", "html": """
 <p>Part of the NSTC project <span lang="zh-TW">「基於深度學習的多任務超解析成像技術－以衛星、空拍及路側影像應用為例」</span>.</p>"""},
         ],
@@ -630,11 +642,11 @@ OVERVIEW_PAGES = [
         "facts": [("Recognition", "CYCU College Student Research Creativity Award")],
         "sections": [
             {"id": "overview", "title": "Counting under occlusion", "html": """
-<p>People can be partially obscured in crowded scenes. This project combines mask classification with tracking to estimate people flow from video.</p>"""},
+<p>The system answers two questions from the same video: how people are wearing masks and how many people are moving through the scene. Crowds make the second task harder when people partially obscure one another.</p>"""},
             {"id": "techniques", "title": "Detection and tracking", "figures": [
                 ("images/Mask Detection & People Flow Systems/mask_wearing_cls.webp", "Mask classification and counting pipeline")],
              "html": """
-<p>YOLOv5s classifies mask use as correct, incorrect, or absent. Deep SORT tracks detections across frames for counting.</p>"""},
+<p>YOLOv5s classifies mask use as correct, incorrect, or absent. Deep SORT links detections across adjacent frames so repeated sightings can be associated with the same person for counting. The <a href="https://jit.ndhu.edu.tw/article/view/3181" target="_blank" rel="noopener">journal article ↗</a> describes the combined system.</p>"""},
         ],
     },
 ]
@@ -672,9 +684,10 @@ CPGA_METHOD_PAGE = {
         {"id": "question", "title": "Research question", "html": """
 <p>How much learned computation does low-light enhancement need when we build image priors into the model?</p>"""},
         {"id": "approach", "title": "Method", "figures": [CPGA_FIGURE], "html": """
-<p>The network combines bright and dark channel priors with learned gamma correction. The follow-up <a href="cpga-net-plus.html">CPGA-Net+</a> uses these priors in attention for local and global processing.</p>"""},
+<p>Bright and dark channel priors provide cues about illumination. A small network combines those cues with learned gamma correction to adjust brightness. The study also distills interpretable factors into a smaller model to test how much computation it can save.</p>
+<p>The follow-up <a href="cpga-net-plus.html">Scalable Low-Light Enhancement</a> uses these priors in attention for local and global processing.</p>"""},
         {"id": "evidence", "title": "Evaluation", "html": """
-<p>The <a href="https://arxiv.org/html/2402.18147" target="_blank" rel="noopener">preprint</a> evaluates LOLv1 and LOLv2 and lists an NVIDIA GeForce RTX 3090. Its abstract and efficiency table report different inference times.</p>"""},
+<p>On LOLv1, the distilled variant uses fewer parameters and operations, with lower PSNR than the full model. The <a href="https://arxiv.org/html/2402.18147v2#S4" target="_blank" rel="noopener">preprint ↗</a> also evaluates LOLv2 and lists an NVIDIA GeForce RTX 3090. Its abstract and efficiency table report different inference times.</p>"""},
     ],
     "evaluation": CPGA_EVALUATION,
 }
@@ -700,9 +713,9 @@ CPGA_PLUS_METHOD_PAGE = {
         {"id": "question", "title": "Research question", "html": """
 <p>Can we simplify local processing at inference while keeping enhancement quality?</p>"""},
         {"id": "approach", "title": "Method", "figures": [CPGA_PLUS_FIGURE], "html": """
-<p>CPGA-Net+ extends <a href="cpga-net.html">CPGA-Net</a> with attention for local detail and global illumination. Its Block Design Simplification variant removes local blocks at inference.</p>"""},
+<p>CPGA-Net+ adds separate processing for local detail and global illumination to the <a href="cpga-net.html">compact model</a>. Block Design Simplification tests whether the local blocks can act as an auxiliary branch and be dropped at inference to reduce computation.</p>"""},
         {"id": "evidence", "title": "Evaluation", "html": """
-<p>The preprint evaluates paired LOLv1 and LOLv2 images and uses NIQE for unpaired images. The experiments used an NVIDIA GeForce RTX 3090.</p>"""},
+<p>The table compares the full and simplified variants on the same paired LOLv1 benchmark. The preprint also evaluates paired LOLv2 images and uses the no-reference metric NIQE on unpaired images. The experiments used an NVIDIA GeForce RTX 3090.</p>"""},
     ],
     "evaluation": {
         "source": "https://arxiv.org/html/2409.05274v4#S4",
@@ -733,11 +746,13 @@ IDAS_METHOD_PAGE = {
 }""",
     "sections": [
         {"id": "question", "title": "Research question", "html": """
-<p>Can a single diffusion step preserve control over fidelity and perceptual realism?</p>"""},
+<p>Multi-step diffusion can generate convincing details, but repeated sampling is costly. This study asks whether a single diffusion step can keep enough control to adjust the balance between preserving the input and generating plausible detail.</p>"""},
         {"id": "approach", "title": "Method", "html": """
-<p>Manifold inversion aligns the low-quality latent with the pretrained diffusion trajectory. A steering parameter adjusts the amount of stochasticity during sampling.</p>"""},
+<p><strong>Manifold anchoring.</strong> The method estimates where the low-quality latent belongs on the pretrained diffusion trajectory and uses inversion to align it to that point.</p>
+<p><strong>Degradation-aware sampling.</strong> From that anchor, a single steering parameter adjusts the sampling position and interpolates the noise together. This controls how much stochastic detail the model generates in one step.</p>"""},
         {"id": "evidence", "title": "Evaluation and limitations", "html": """
-<p>Evaluation uses paired RealSR and DRealSR and unpaired RealPhoto60. The main comparison sets steering to 0.6. Auxiliary modules add inference cost relative to simpler one-step models.</p>
+<p>The paper evaluates paired images from RealSR and DRealSR and unpaired images from RealPhoto60. In the <a href="diffusion-sr.html#one-step">DRealSR steering comparison</a>, the default setting of 0.6 raises the no-reference quality score CLIPIQA but also increases LPIPS, indicating a larger perceptual distance from the reference.</p>
+<p>The method still has an efficiency cost: auxiliary modules add inference overhead relative to simpler one-step models.</p>
 <p><a href="https://arxiv.org/html/2604.24136v3#S4" target="_blank" rel="noopener">Evaluation settings and examples ↗</a> · <a href="https://arxiv.org/html/2604.24136v3#S1" target="_blank" rel="noopener">Steering comparison in Figure 1 ↗</a></p>"""},
     ],
 }

@@ -34,7 +34,7 @@
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=4af95857">
+    <link rel="stylesheet" href="../style.css?v=c13dd968">
 </head>
 
 <body class="">
@@ -85,7 +85,7 @@
                 </section>
                 <section id="approach">
                     <h2>Method</h2>
-<p>CPGA-Net+ extends <a href="cpga-net.html">CPGA-Net</a> with attention for local detail and global illumination. Its Block Design Simplification variant removes local blocks at inference.</p>
+<p>CPGA-Net+ adds separate processing for local detail and global illumination to the <a href="cpga-net.html">compact model</a>. Block Design Simplification tests whether the local blocks can act as an auxiliary branch and be dropped at inference to reduce computation.</p>
                 <figure class="figure">
                     <a href="../images/Lightweight%20Image%20Enhancement/CPGAnet%2B.webp" class="figure-frame" data-zoom aria-label="Open figure: CPGA-Net+ architecture">
                         <img src="../images/Lightweight%20Image%20Enhancement/CPGAnet%2B.webp" alt="CPGA-Net+ architecture" width="1400" height="421" loading="lazy" decoding="async">
@@ -96,7 +96,7 @@
                 </section>
                 <section id="evidence">
                     <h2>Evaluation</h2>
-<p>The preprint evaluates paired LOLv1 and LOLv2 images and uses NIQE for unpaired images. The experiments used an NVIDIA GeForce RTX 3090.</p>
+<p>The table compares the full and simplified variants on the same paired LOLv1 benchmark. The preprint also evaluates paired LOLv2 images and uses the no-reference metric NIQE on unpaired images. The experiments used an NVIDIA GeForce RTX 3090.</p>
 <table class="evaluation-table">
         <caption>CPGA-Net+ and its simplified variant on LOLv1, as reported in Table I.</caption>
         <thead><tr><th scope="col">Model</th><th scope="col">PSNR (dB)</th><th scope="col">Parameters (M)</th><th scope="col">FLOPs (G)</th></tr></thead>

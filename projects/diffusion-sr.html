@@ -34,7 +34,7 @@
     <link rel="icon" href="../images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="../images/icons/icon-180.png">
     <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=4af95857">
+    <link rel="stylesheet" href="../style.css?v=c13dd968">
 </head>
 
 <body class="">
@@ -62,7 +62,7 @@
                 <p class="subtitle" lang="zh-TW">真實世界影像超解析度</p>
                 <p class="page-lead">Recovering detail from images with unknown degradations, from controllable restoration to mobile super-resolution.</p>
                 <ul class="project-tags" aria-label="Project topics"><li>Blind super-resolution</li><li>Degradation modeling</li><li>Diffusion</li></ul>
-                <nav class="section-actions page-links" aria-label="Project resources"><a href="https://arxiv.org/abs/2512.10340" class="text-link" target="_blank" rel="noopener">OD-CLIP preprint</a><a href="https://arxiv.org/abs/2604.24136" class="text-link" target="_blank" rel="noopener">IDaS-SR preprint</a><a href="https://arxiv.org/abs/2604.17306" class="text-link" target="_blank" rel="noopener">NTIRE 2026 report</a></nav>
+                <nav class="section-actions page-links" aria-label="Project resources"><a href="https://arxiv.org/abs/2512.10340v2" class="text-link" target="_blank" rel="noopener">OD-CLIP preprint</a><a href="https://arxiv.org/abs/2604.24136" class="text-link" target="_blank" rel="noopener">IDaS-SR preprint</a><a href="https://arxiv.org/abs/2604.17306v1" class="text-link" target="_blank" rel="noopener">NTIRE 2026 report</a></nav>
             </div>
         </header>
 
@@ -73,25 +73,31 @@
                     <nav class="toc" aria-label="On this page">
                         <a href="#overview">Research focus</a>
                         <a href="#ordinal-degradation">OD-CLIP</a>
-                        <a href="#one-step">One-step restoration</a>
+                        <a href="#one-step">IDaS-SR · One-step restoration</a>
                         <a href="#publications">Related publications</a>
                     </nav>
                 </details>
                 <section id="overview">
                     <h2>Research focus</h2>
-<p>OD-CLIP represents unknown degradations, and IDaS-SR controls the balance between fidelity and generated detail.</p>
-<p id="mobile-sr-benchmark">Our ACM_HCC team also evaluated 4× real-world super-resolution on mobile devices with IDaS-ESR. The <a href="https://arxiv.org/abs/2604.17306" target="_blank" rel="noopener">NTIRE 2026 report</a> compares perceptual quality and inference speed on the MediaTek Dimensity 8400.</p>
+<p>Low-resolution images can lose detail through multiple unknown degradations. This project studies two parts of the problem: how to represent what happened to the input and how to control the detail generated during restoration.</p>
+<h3 id="mobile-sr-benchmark">Mobile super-resolution at NTIRE 2026</h3>
+<p>The challenge asked teams to upscale real-world images by a factor of four while keeping inference practical on a mobile device. Our ACM_HCC team participated in the benchmark on the MediaTek Dimensity 8400. The <a href="https://arxiv.org/abs/2604.17306v1" target="_blank" rel="noopener">challenge report ↗</a> explains how the track weighed image quality and speed.</p>
 
                 </section>
                 <section id="ordinal-degradation">
                     <h2>OD-CLIP</h2>
-<p>Textual priors help OD-CLIP learn a continuous representation of degradation severity. The <a href="https://arxiv.org/abs/2512.10340" target="_blank" rel="noopener">preprint</a> evaluates this representation in blind super-resolution.</p>
+<p>Blind super-resolution starts with a low-resolution image whose degradation is unknown. Mild and heavy blur remove different amounts of detail, so estimating severity can help guide restoration. Real inputs can also combine several degradations.</p>
+<h3>Modeling degradation type and severity</h3>
+<p>Ordinal Degradation CLIP (OD-CLIP) uses textual priors to learn a continuous representation from low-quality images. It captures the degradation type and its relative severity. The continuous scale lets it interpolate between severity levels seen during training. A diffusion model uses this information to guide restoration.</p>
+<h3>What the evaluation found</h3>
+<p>The authors report that OD-CLIP ranked degradation levels and modeled perceptual distances more accurately than the tested baselines. On real-world super-resolution benchmarks, conditioning on OD-CLIP helped preserve scene structure and fidelity for inputs with unknown or mixed degradations.</p>
+<p><a href="https://arxiv.org/abs/2512.10340v2" target="_blank" rel="noopener">Read the OD-CLIP preprint ↗</a></p>
 
                 </section>
                 <section id="one-step">
-                    <h2>One-step restoration</h2>
-<p>IDaS-SR uses one diffusion step and a steering parameter to balance input fidelity with generated detail. <a href="idas-sr.html">Method and evaluation</a>.</p>
-<p><a href="https://arxiv.org/html/2604.24136v3/experiments1-Visualization2_compressed.png" target="_blank" rel="noopener">Open the paper’s real-world image comparison (Figure 3) ↗</a></p>
+                    <h2>IDaS-SR · One-step restoration</h2>
+<p>One-step diffusion speeds up super-resolution, but a fixed restoration mapping limits how much new detail the model can generate. IDaS-SR anchors the degraded input to the pretrained diffusion trajectory and uses a single steering parameter to control generation in one inference step.</p>
+<p>The DRealSR comparison below shows the trade-off between no steering and the default setting. See the <a href="idas-sr.html">method and evaluation</a> for how the control works, or open the <a href="https://arxiv.org/html/2604.24136v3/experiments1-Visualization2_compressed.png" target="_blank" rel="noopener">paper’s real-world image comparison (Figure 3) ↗</a>.</p>
 <figure class="sr-comparison" data-sr-comparison>
                 <div class="sr-comparison-frame">
                     <img src="../images/Diffusion%20SR/demo-lq.webp" alt="Low-resolution view of a bicycle against a brick wall" width="960" height="544" loading="lazy" decoding="async">
@@ -151,7 +157,7 @@
                     <nav class="toc" aria-label="On this page" data-spy>
                         <a href="#overview">Research focus</a>
                         <a href="#ordinal-degradation">OD-CLIP</a>
-                        <a href="#one-step">One-step restoration</a>
+                        <a href="#one-step">IDaS-SR · One-step restoration</a>
                         <a href="#publications">Related publications</a>
                     </nav>
                 </div>
