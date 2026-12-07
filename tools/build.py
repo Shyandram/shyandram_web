@@ -134,12 +134,12 @@ def page(*, title, desc, path, depth, body, nav_active="", extra_head="", body_c
 def nav(p, active):
     items = [
         ("about", "About", f"{p}about.html"),
-        ("research", "Research", "#research" if active == "home" else f"{p}research.html"),
+        ("research", "Research & publications", f"{p}research.html"),
     ]
     links = []
     for key, label, href in items:
         cur = ' aria-current="page"' if key == active else ""
-        links.append(f'                <li><a href="{href}"{cur}>{label}</a></li>')
+        links.append(f'                <li><a href="{href}"{cur}>{esc(label)}</a></li>')
     links.append(f'                <li class="nav-utility"><a href="{C.BLOG}" target="_blank" rel="noopener">Learning ↗</a></li>')
     links.append(f'                <li class="nav-utility"><a href="{C.CV_URL}" target="_blank" rel="noopener">CV ↗</a></li>')
     return f"""    <header class="site-nav">
@@ -232,6 +232,7 @@ def pub_html(pub, depth, *, show_project=True, attrs="", heading="h3"):
     if pub.get("award"):
         tags.append(f'<span class="badge">{esc(pub["award"])}</span>')
     tag_row = f'\n                <div class="pub-tags">{"".join(tags)}</div>' if tags else ""
+    title_language = f' lang="{esc(pub["lang"])}"' if pub.get("lang") else ""
     links = "".join(
         f'<a class="pub-link" href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>' for n, u in pub["links"])
     revision = ""
@@ -248,7 +249,7 @@ def pub_html(pub, depth, *, show_project=True, attrs="", heading="h3"):
         label = "Research topic" if pr.get("is_topic") else "Project"
         proj = f'<a class="pub-project" href="{href}">{label}: {esc(pr["short"])} →</a>'
     return f"""            <article class="pub" data-pub-id="{esc(pub["id"])}"{attrs}>{tag_row}
-                <{heading} class="pub-title">{esc(pub["title"])}</{heading}>
+                <{heading} class="pub-title"{title_language}>{esc(pub["title"])}</{heading}>
                 <p class="pub-authors">{authors_html(pub["authors"])}</p>
                 <p class="pub-venue">{esc(pub["venue"])} · {esc(pub["date"])}{revision}</p>
                 <div class="pub-foot">{links}{proj}{citation_link(pub["id"])}</div>
@@ -329,6 +330,10 @@ def featured_research():
                 <figcaption>Same scene at two exposure levels · <a href="projects/lightweight-enhancement.html#overview">Full illustration</a></figcaption>
             </figure>""",
         "diffusion-sr": sr_comparison(),
+        "dynamic-illuminance": f"""<figure class="featured-evidence feature-figure">
+                {task_preview(C.EXPOSURE_RANGE_TASK_PREVIEW, "featured-task-preview")}
+                <figcaption>Road scenes under different lighting · <a href="projects/dynamic-illuminance.html#overview">Exposure range</a></figcaption>
+            </figure>""",
     }
     cards = []
     for slug, summary, methods in C.FEATURED_RESEARCH:
@@ -433,12 +438,12 @@ def build_home(*, about_page=False):
                     <p class="hero-lead">{esc(C.PROFESSIONAL_TITLE)}</p>
                     <p class="hero-note hero-detail">Image processing · Pattern recognition · Deep learning</p>
                     <div class="btn-row">
-                        <a href="#research" class="btn">Explore research <span aria-hidden="true">↓</span></a>
+                        <a href="research.html" class="btn">Research &amp; publications <span aria-hidden="true">→</span></a>
                         <a href="#contact" class="text-link internal">Get in touch</a>
                     </div>
                 </div>
                 <div class="hero-photo">
-                    <img src="images/selfie-280.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 600px) 76px, (max-width: 860px) 132px, 204px" alt="Portrait of {C.NAME}" class="profile-pic" width="560" height="560" decoding="async">
+                    <img src="images/selfie-280.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 600px) 76px, (max-width: 860px) 132px, clamp(204px, 18vw, 240px)" alt="Portrait of {C.NAME}" class="profile-pic" width="560" height="560" decoding="async">
                 </div>
             </div>
         </header>
@@ -606,8 +611,8 @@ def build_research():
         f'<button type="button" class="filter" data-filter="{k}" aria-pressed="false">{v}</button>'
         for k, v in C.PUB_TYPES.items())
 
-    review_chips = "".join(
-        f'<span class="chip is-neutral">{esc(j)}</span>' for j, _y, _n in C.REVIEWING)
+    review_journals = "\n".join(f"                        <li>{esc(journal)}</li>"
+                                for journal, _year, _count in C.REVIEWING)
     academic_tools = "\n".join(
         f'<li><h5>{esc(sp["name"])}</h5><p>{esc(sp["summary"])}</p><div class="resource-links">'
         + "".join(f'<a class="text-link" href="{esc(url)}" target="_blank" rel="noopener">{esc(label)}</a>'
@@ -636,6 +641,7 @@ def build_research():
                 <nav class="tabs" aria-label="Sections" data-spy>
                     <a href="#directions">Directions</a>
                     <a href="#projects">Projects</a>
+                    <a href="#service">Peer review</a>
                     <a href="#publications">Publications</a>
                 </nav>
             </div>
@@ -687,6 +693,23 @@ def build_research():
             </div>
         </section>
 
+        <section id="service" class="section" aria-labelledby="peer-review-title">
+            <div class="container">
+                <div class="peer-review-panel">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Academic service</p>
+                            <h2 class="section-title" id="peer-review-title">Peer review</h2>
+                        </div>
+                        <a href="{C.ORCID}" class="text-link" target="_blank" rel="noopener">ORCID record</a>
+                    </div>
+                    <ul class="peer-review-journals" role="list">
+{review_journals}
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <section id="publications" class="section">
             <div class="container">
                 <div class="section-head">
@@ -704,10 +727,6 @@ def build_research():
                 </div>
                 <div id="pub-list">
 {chr(10).join(groups)}
-                </div>
-                <div class="service" id="service">
-                    <h3>Peer review <a href="{C.ORCID}" class="text-link" target="_blank" rel="noopener">ORCID</a></h3>
-                    <div class="chips">{review_chips}</div>
                 </div>
             </div>
         </section>

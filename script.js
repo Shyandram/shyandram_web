@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ---- Scroll spy: marks the link whose in-page target is currently in view ----
-    // Used by the main nav (home), the research tabs and the project table of contents.
+    // Used by the research tabs and the project table of contents.
     const spy = (links) => {
         const pairs = links
             .map(link => [link, document.getElementById((link.getAttribute('href').split('#')[1] || ''))])
@@ -48,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
         pairs.forEach(([, target]) => io.observe(target));
     };
-    spy($$('.nav-links a[href^="#"]'));
     spy($$('[data-spy] a[href^="#"]'));
 
     // ---- Header: scrolled state, mobile menu, back-to-top (single passive, rAF-throttled handler) ----

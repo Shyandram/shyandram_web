@@ -18,6 +18,7 @@ EMAIL = "shyangen104@gmail.com"
 CV_URL = "https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view"
 BLOG = "https://blog.shyandram.dev/zh-tw/"
 SLIDES_URL = "https://drive.google.com/file/d/1j0LcNTCM60v78FmR7VG5Dv24tpJnl4ON/view"
+WEATHER_THESIS_URL = "https://www.airitilibrary.com/Article/Detail/U0017-1812202411462301"
 
 # ----------------------------------------------------------------------------
 # Home page
@@ -87,6 +88,8 @@ FEATURED_RESEARCH = (
      (("Compact model", "cpga-net"), ("Scalable model", "cpga-net-plus"))),
     ("diffusion-sr", "Recovering fine detail from images with unknown degradations.",
      (("Degradation modeling", "ordinal-degradation"), ("One-step method", "one-step"))),
+    ("dynamic-illuminance", "Correcting underexposure and overexposure across changing lighting conditions.",
+     (("Exposure correction", "cpga-dia"), ("Scene guidance", "sgie"))),
 )
 
 # Task previews are crops of the site's public exposure illustrations.
@@ -405,10 +408,10 @@ PUBLICATIONS = [
     {
         "id": "thesis-2024", "year": 2024, "type": "thesis", "selected": True,
         "project": "weather-generation", "project_section": "overview",
-        "title": "Weather Image Generation (DGNDW)",
+        "title": "用於生成不同天氣影像的端到端深度學習生成網路", "lang": "zh-TW",
         "authors": "Shyang-En Weng",
         "venue": "Master's Thesis, CYCU", "date": "2024",
-        "links": [("Thesis", "https://hdl.handle.net/11296/xjgq5j")],
+        "links": [("Thesis on Airiti Library", WEATHER_THESIS_URL)],
     },
 ]
 
@@ -543,7 +546,7 @@ OVERVIEW_PAGES = [
         "chips": ["Data augmentation", "Weak supervision"],
         "thumb": "images/Weather Image Generation/concept.webp", "fit": "cover",
         "thumb_note": "AI-generated conceptual illustration",
-        "links": [("Thesis (Chinese)", "https://hdl.handle.net/11296/xjgq5j"),
+        "links": [("Thesis on Airiti Library", WEATHER_THESIS_URL),
                   ("Preprint (English)", "https://dx.doi.org/10.2139/ssrn.4591716")],
         "facts": [("Model", "DGNDW"), ("Application", "Adverse-weather object detection")],
         "sections": [

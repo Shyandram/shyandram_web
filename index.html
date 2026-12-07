@@ -34,7 +34,7 @@
     <link rel="icon" href="images/icons/icon-48.png" type="image/png">
     <link rel="apple-touch-icon" href="images/icons/icon-180.png">
     <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=8ae0111c">
+    <link rel="stylesheet" href="style.css?v=4af95857">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Shyang-En Weng", "alternateName": "翁祥恩", "url": "https://shyandram.dev/", "image": "https://shyandram.dev/images/selfie.jpg", "jobTitle": "PhD candidate, Computer Vision", "affiliation": {"@type": "CollegeOrUniversity", "name": "National Yang Ming Chiao Tung University"}, "sameAs": ["https://github.com/Shyandram", "https://www.linkedin.com/in/Shyandram/", "https://blog.shyandram.dev/zh-tw/", "https://medium.com/@shyangen104", "https://scholar.google.com/citations?user=DBBIjHsAAAAJ", "https://orcid.org/0000-0002-4663-7846"]}</script>
 </head>
 
@@ -47,7 +47,7 @@
             <nav aria-label="Primary">
                 <ul class="nav-links" id="site-menu">
                 <li><a href="about.html">About</a></li>
-                <li><a href="#research">Research</a></li>
+                <li><a href="research.html">Research &amp; publications</a></li>
                 <li class="nav-utility"><a href="https://blog.shyandram.dev/zh-tw/" target="_blank" rel="noopener">Learning ↗</a></li>
                 <li class="nav-utility"><a href="https://drive.google.com/file/d/1rs0FKCtK_leqRvLHzdSkleJ6Lxe3RcTZ/view" target="_blank" rel="noopener">CV ↗</a></li>
                 </ul>
@@ -68,12 +68,12 @@
                     <p class="hero-lead">Computer Vision Engineer and Researcher</p>
                     <p class="hero-note hero-detail">Image processing · Pattern recognition · Deep learning</p>
                     <div class="btn-row">
-                        <a href="#research" class="btn">Explore research <span aria-hidden="true">↓</span></a>
+                        <a href="research.html" class="btn">Research &amp; publications <span aria-hidden="true">→</span></a>
                         <a href="#contact" class="text-link internal">Get in touch</a>
                     </div>
                 </div>
                 <div class="hero-photo">
-                    <img src="images/selfie-280.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 600px) 76px, (max-width: 860px) 132px, 204px" alt="Portrait of Shyang-En Weng" class="profile-pic" width="560" height="560" decoding="async">
+                    <img src="images/selfie-280.webp" srcset="images/selfie-280.webp 280w, images/selfie-560.webp 560w" sizes="(max-width: 600px) 76px, (max-width: 860px) 132px, clamp(204px, 18vw, 240px)" alt="Portrait of Shyang-En Weng" class="profile-pic" width="560" height="560" decoding="async">
                 </div>
             </div>
         </header>
@@ -174,6 +174,29 @@
                 <a class="text-link internal" href="projects/diffusion-sr.html#one-step">One-step method</a>
             </div>
         </article>
+        <article class="featured-work" aria-labelledby="feature-dynamic-illuminance">
+            <div class="featured-copy">
+                <h3 id="feature-dynamic-illuminance"><a href="projects/dynamic-illuminance.html">Dynamic Exposure Enhancement</a></h3>
+                <p>Correcting underexposure and overexposure across changing lighting conditions.</p>
+            </div>
+            <figure class="featured-evidence feature-figure">
+                <div class="featured-task-preview task-preview">
+                    <div>
+                        <img src="images/Dynamic%20Illuminance%20Enhancement/task-night.webp" alt="A road lit by headlights and streetlights at night" width="108" height="108" loading="lazy" decoding="async">
+                        <span>Night scene</span>
+                    </div>
+                    <div>
+                        <img src="images/Dynamic%20Illuminance%20Enhancement/task-daylight.webp" alt="A road under bright daytime light" width="108" height="108" loading="lazy" decoding="async">
+                        <span>Bright daylight</span>
+                    </div>
+                </div>
+                <figcaption>Road scenes under different lighting · <a href="projects/dynamic-illuminance.html#overview">Exposure range</a></figcaption>
+            </figure>
+            <div class="section-actions featured-links">
+                <a class="text-link internal" href="projects/dynamic-illuminance.html#cpga-dia">Exposure correction</a>
+                <a class="text-link internal" href="projects/dynamic-illuminance.html#sgie">Scene guidance</a>
+            </div>
+        </article>
                 </div>
             </div>
         </section>
@@ -205,10 +228,10 @@
             </article>
             <article class="pub" data-pub-id="thesis-2024">
                 <div class="pub-tags"><span class="chip is-neutral">Thesis</span></div>
-                <h3 class="pub-title">Weather Image Generation (DGNDW)</h3>
+                <h3 class="pub-title" lang="zh-TW">用於生成不同天氣影像的端到端深度學習生成網路</h3>
                 <p class="pub-authors"><strong>Shyang-En Weng</strong></p>
                 <p class="pub-venue">Master&#x27;s Thesis, CYCU · 2024</p>
-                <div class="pub-foot"><a class="pub-link" href="https://hdl.handle.net/11296/xjgq5j" target="_blank" rel="noopener">Thesis</a><a class="pub-project" href="projects/weather-generation.html#overview">Project: Weather Generation →</a></div>
+                <div class="pub-foot"><a class="pub-link" href="https://www.airitilibrary.com/Article/Detail/U0017-1812202411462301" target="_blank" rel="noopener">Thesis on Airiti Library</a><a class="pub-project" href="projects/weather-generation.html#overview">Project: Weather Generation →</a></div>
             </article>
                 </div>
             </div>
@@ -262,7 +285,7 @@
             <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    <script src="script.js?v=b93e1362"></script>
+    <script src="script.js?v=367c9c6e"></script>
 </body>
 
 </html>
